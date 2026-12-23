@@ -45,7 +45,7 @@ table { width: 100%; border-collapse: collapse; margin: 0 0 3mm; font-size: 8.8p
 th, td { text-align: left; padding: 0.8mm 1mm; border-bottom: 0.5pt solid #d8d1c3; vertical-align: top; }
 tr { break-inside: avoid; }
 table { break-inside: avoid; }
-.short { white-space: nowrap; }
+td.short, th.short { white-space: nowrap; }
 td i { font-style: normal; }
 .maze th { width: 6mm; }
 .maze th, .maze td { padding: 0.4mm 1mm; }

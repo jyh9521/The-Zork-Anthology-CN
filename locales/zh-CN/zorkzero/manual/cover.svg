@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 725 900" font-family="Microsoft YaHei">
+<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#062a4a"/><stop offset=".6" stop-color="#1784b8"/><stop offset="1" stop-color="#a9dcec"/></linearGradient></defs>
+<rect width="725" height="900" fill="#0a3b63"/><rect x="38" y="24" width="650" height="716" fill="url(#s)"/>
+<g fill="#e9f7ff"><circle cx="90" cy="70" r="2"/><circle cx="170" cy="112" r="1.6"/><circle cx="640" cy="90" r="2"/><circle cx="560" cy="60" r="1.5"/><circle cx="612" cy="190" r="1.6"/><circle cx="82" cy="220" r="1.8"/><circle cx="660" cy="300" r="1.5"/></g>
+<text x="363" y="84" text-anchor="middle" font-size="22" font-weight="bold" fill="#d6f0fb">早在三部曲之前，诅咒就已经开始。</text>
+<text x="363" y="214" text-anchor="middle" font-size="112" font-weight="bold" letter-spacing="14" fill="#fff" stroke="#062a4a" stroke-width="4" paint-order="stroke">佐克零</text>
+<text x="363" y="266" text-anchor="middle" font-size="30" letter-spacing="8" fill="#ffe08a">梅加博兹的复仇</text>
+<g transform="matrix(1 0 0 .89 0 81.4)"><g fill="#0a2c49"><path d="M60 740V560H100V500H88V478H100V488H112V478H126V488H138V478H150V500H138V560H190V430H176V404H190V416H206V404H222V416H238V404H254V430H240V520H290V360L320 300L350 360V500H380V340L415 270L450 340V520H490V420H476V394H490V406H506V394H522V406H538V394H554V420H540V560H590V490H578V468H590V478H604V468H618V478H632V468H644V490H632V560H668V740Z"/></g>
+<g fill="#ffe08a"><path d="M314 390h12v24h-12zM408 372h14v28h-14zM210 460h10v20h-10zM510 450h10v20h-10zM114 526h8v16h-8zM608 516h8v16h-8zM314 450h12v24h-12zM408 446h14v28h-14z"/></g>
+<path d="M320 300V270L346 278L320 286M415 270V238L443 247L415 256" fill="#d8443c" stroke="#0a2c49" stroke-width="3"/></g>
+<g stroke="#08233b" stroke-width="3" stroke-linejoin="round">
+<path d="M268 740C270 660 300 618 363 612C426 618 456 660 458 740Z" fill="#d8443c"/><path d="M363 612C426 618 456 660 458 740H363Z" fill="#f2c230"/>
+<path d="M296 640L318 676L340 634L363 684L386 634L408 676L430 640C410 612 316 612 296 640Z" fill="#f7f3e6"/>
+<ellipse cx="363" cy="566" rx="46" ry="56" fill="#f6d9b8"/>
+<path d="M317 552C300 500 252 500 236 548C262 536 276 556 290 582C300 560 340 536 363 536Z" fill="#d8443c"/><path d="M409 552C426 500 474 500 490 548C464 536 450 556 436 582C426 560 386 536 363 536Z" fill="#f2c230"/><path d="M330 544C326 500 346 470 363 456C380 470 400 500 396 544C376 532 350 532 330 544Z" fill="#2f9a6b"/>
+<circle cx="234" cy="556" r="9" fill="#ffe08a"/><circle cx="492" cy="556" r="9" fill="#ffe08a"/><circle cx="363" cy="452" r="9" fill="#ffe08a"/>
+<path d="M334 590Q363 620 392 590Q363 604 334 590Z" fill="#8d1f1a"/></g>
+<g fill="#08233b"><path d="M338 562q8-9 16 0q-8 6-16 0zM372 562q8-9 16 0q-8 6-16 0z"/><circle cx="363" cy="740" r="0"/></g><path d="M334 552l18-6M392 552l-18-6" stroke="#08233b" stroke-width="3"/>
+<g fill="#08233b"><circle cx="363" cy="704" r="5"/><circle cx="363" cy="726" r="5"/></g>
+<text x="38" y="791" font-size="19" font-weight="bold" fill="#fff">说明书　简体中文版</text>
+<text x="688" y="791" text-anchor="end" font-size="16" fill="#fff">互动小说</text><text x="688" y="835" text-anchor="end" font-size="16" fill="#fff">奇幻与谜题</text>
+<text x="38" y="880" font-size="13" fill="#a9dcec">非官方翻译</text>
+</svg>

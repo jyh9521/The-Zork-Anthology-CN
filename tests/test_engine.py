@@ -73,19 +73,34 @@ def manual(game):
         return check(game + " 说明书", False, "还没有编写")
     text = open(os.path.join(folder, "manual.md"), encoding="utf-8").read()
     lines = [x for _, x in commands(text) if x]
-    bad = misunderstood(lines, game)
-    check("%s 说明书里的 %d 条示例都能听懂" % (game, len(lines)), not bad, bad)
+    if lines:  # 《佐克II》《佐克III》的示例沿用第一部，由第一部测试
+        bad = misunderstood(lines, game)
+        check("%s 说明书里的 %d 条示例都能听懂" % (game, len(lines)), not bad, bad)
     guide = open(os.path.join(folder, "walkthrough.md"), encoding="utf-8").read()
+    lines = [x for _, a in commands(guide[guide.index("{#route}"):guide.index("{#more}")]) for x in a.split("。")]
+    path = os.path.join(HERE, "scripts", game + "-walkthrough.txt")
+    script = [x.strip().lstrip("~") for x in open(path, encoding="utf-8")] if os.path.exists(path) else []
+    script = [x.split(None, 1)[1].split("|")[0] if x.startswith("@repeat") else x for x in script if x and not re.match("#|@(?!repeat)", x)]
     if game == "beyondzork":  # 每局的地形和物品不同，攻略不能照着输入，只检查每句话都在通关脚本里
-        lines = [x for _, a in commands(guide[guide.index("{#route}"):guide.index("{#more}")]) for x in a.split("。")]
-        script = {x.strip("~").strip() for x in open(os.path.join(HERE, "scripts", game + "-walkthrough.txt"), encoding="utf-8")}
-        script |= {x.split()[1].split("|")[0] for x in script if x.startswith("@repeat")}
         bad = [x for x in lines if x not in script]
         return check("%s 攻略里的 %d 句指令都在通关脚本里" % (game, len(lines)), not bad, bad)
-    lines = [x for _, x in commands(guide[guide.index("{#route}"):guide.index("{#more}")])]
-    code, text, _ = play(lines, GUIDE_SEEDS.get(game, seed), game)
-    end = text.rstrip().splitlines()[-1]
-    check("%s 攻略照着输入能通关并得到 %d 分" % (game, full), code == 0 and ending in text, end)
+    if game == "zorkzero":  # 图形谜题要按键，攻略只能和拿满分的通关脚本逐句对照，脚本里多看几眼的地方可以省略
+        steps = [m.group(1) for x in lines for m in [re.match(r"(.*?)(?: ×(\d+))?$", x)] for _ in range(int(m.group(2) or 1))]
+        optional = {"看", "读漫画报", "唱摇篮曲", "摘下小丑鼻子"}
+        i, bad = 0, None
+        for n, x in enumerate(steps):
+            while i < len(script) and script[i] != x and script[i] in optional:
+                i += 1
+            if i >= len(script) or script[i] != x:
+                bad = steps[max(0, n - 5):n + 1], script[max(0, i - 5):i + 1]
+                break
+            i += 1
+        check("%s 攻略里的 %d 步与拿满分的通关脚本一致" % (game, len(steps)), bad is None and i == len(script), bad or script[i:])
+    else:
+        lines = [x for _, x in commands(guide[guide.index("{#route}"):guide.index("{#more}")])]
+        code, text, _ = play(lines, GUIDE_SEEDS.get(game, seed), game)
+        end = text.rstrip().splitlines()[-1]
+        check("%s 攻略照着输入能通关并得到 %d 分" % (game, full), code == 0 and ending in text, end)
     maps, maze = read_maps(os.path.join(folder, "maps.txt"))
     real = exits(Story(open(story(game), "rb").read()))
     bad = [(a, d, b) for m in maps for a, da, _, b, db, _ in m["edges"] for a, d, b in ((a, da, b), (b, db, a)) if d != "-" and real[a].get(d) not in (b, 0)]

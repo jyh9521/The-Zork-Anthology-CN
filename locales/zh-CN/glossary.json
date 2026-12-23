@@ -2854,6 +2854,156 @@
    ],
    "status": "confirmed",
    "match": "ottobur"
+  },
+  {
+   "category": "地名",
+   "en": "Festeron",
+   "target": "费斯特伦",
+   "games": [
+    "zork2"
+   ],
+   "status": "proposed",
+   "note": "只出现在说明书里"
+  },
+  {
+   "category": "地名",
+   "en": "Grayslopes",
+   "target": "灰坡滑雪场",
+   "games": [
+    "zork2"
+   ],
+   "status": "proposed",
+   "note": "只出现在说明书里"
+  },
+  {
+   "category": "地名",
+   "en": "Frostham",
+   "target": "弗罗斯特姆",
+   "games": [
+    "zork2"
+   ],
+   "status": "proposed",
+   "note": "只出现在说明书里"
+  },
+  {
+   "category": "地名",
+   "en": "Peltoid Valley",
+   "target": "佩尔托伊德山谷",
+   "games": [
+    "zork2"
+   ],
+   "status": "proposed",
+   "note": "只出现在说明书里"
+  },
+  {
+   "category": "地名",
+   "en": "Marba",
+   "target": "马尔巴",
+   "games": [
+    "zork2"
+   ],
+   "status": "proposed",
+   "note": "只出现在说明书里"
+  },
+  {
+   "category": "地名",
+   "en": "Mithicus",
+   "target": "米西库斯",
+   "games": [
+    "zork2"
+   ],
+   "status": "proposed",
+   "note": "只出现在说明书里"
+  },
+  {
+   "category": "地名",
+   "en": "Lake Dinge",
+   "target": "丁吉湖",
+   "games": [
+    "zork2"
+   ],
+   "status": "proposed",
+   "note": "只出现在说明书里"
+  },
+  {
+   "category": "机构",
+   "en": "Spellbound",
+   "target": "着魔公司",
+   "games": [
+    "zork2"
+   ],
+   "status": "proposed",
+   "note": "只出现在说明书里"
+  },
+  {
+   "category": "机构",
+   "en": "United Thaumaturgy",
+   "target": "联合奇术公司",
+   "games": [
+    "zork2"
+   ],
+   "status": "proposed",
+   "note": "只出现在说明书里"
+  },
+  {
+   "category": "生物",
+   "en": "greech",
+   "target": "格里奇兽",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "proposed",
+   "note": "只出现在说明书里"
+  },
+  {
+   "category": "人物",
+   "en": "Zot Brastar",
+   "target": "佐特·布拉斯塔",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "proposed",
+   "note": "只出现在说明书里"
+  },
+  {
+   "category": "生物",
+   "en": "trash imp",
+   "target": "垃圾小鬼",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "proposed",
+   "note": "只出现在说明书里"
+  },
+  {
+   "category": "地名",
+   "en": "Gruntburg",
+   "target": "格伦特堡",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "proposed",
+   "note": "只出现在说明书里"
+  },
+  {
+   "category": "生物",
+   "en": "Dungeon Imp",
+   "target": "地牢小鬼",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "proposed",
+   "note": "只出现在说明书里"
+  },
+  {
+   "category": "物品",
+   "en": "Widgeefuss wand",
+   "target": "威吉法斯魔杖",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "proposed",
+   "note": "只出现在说明书里"
   }
  ]
 }

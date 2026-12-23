@@ -194,7 +194,7 @@ def body(text, folder, pages):
             out.append("<b>&gt; %s</b>" % t(commands(line)[0][0]))
         elif line.startswith("|"):
             to("play")
-            out.append("<span>%s</span>" % re.sub(r"(?<!\*)\*\*([^*]+)\*\*(?!\*)", r"<strong>\1</strong>", html.escape(line[2:], quote=False)))
+            out.append("<span>%s</span>" % re.sub(r"(?<!\*)\*\*([^*]+)\*\*(?!\*)", r"<strong>\1</strong>", re.sub(r"\[\[(\w+)\]\]", lambda m: str(pages.get(m.group(1), 0)), html.escape(line[2:], quote=False))))
         elif line.startswith(":: "):
             if state == "dl":
                 out.append("</dd>")

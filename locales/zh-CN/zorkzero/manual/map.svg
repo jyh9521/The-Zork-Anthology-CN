@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -6 330 256" font-family="Microsoft YaHei" font-size="12" fill="#24211d" text-anchor="middle">
+<g fill="none" stroke="#24211d" stroke-width="1.6"><path d="M150 12V-2M190 30H212M150 78V48" /><path d="M150 48V78" stroke-dasharray="4 3"/><path d="M191 97H222M150 114V143M250 115L190 146M191 161H214M109 161H92M150 178V206" /></g>
+<path d="M150 178V206M109 161H92" stroke="#fff" stroke-width="3"/><path d="M150 178V206M109 161H92" stroke="#24211d" stroke-width="1.6" stroke-dasharray="4 3"/><path d="M150 48V78" stroke="#fff" stroke-width="3"/><path d="M150 48V78" stroke="#24211d" stroke-width="1.6" stroke-dasharray="4 3"/>
+<g fill="#fff" stroke="#24211d" stroke-width="1.5"><path d="M110 13L190 11L191 47L109 48Z"/><path d="M109 79L191 78L190 114L110 115Z"/><path d="M222 78L304 80L303 116L221 114Z"/><path d="M109 144L190 143L191 178L110 179Z"/><path d="M9 143L91 145L92 179L10 178Z"/><path d="M110 207L191 206L190 241L109 242Z"/></g>
+<text x="150" y="34">大厅</text><text x="150" y="101">食人魔的房间</text><text x="262" y="101">厨房</text><text x="150" y="165">裂缝边缘</text><text x="50" y="165">裂缝另一边</text><text x="150" y="228">肉类储藏室</text>
+<g font-size="9" fill="#5c564c"><text x="78" y="34">烫伤膏</text><text x="82" y="100">食人魔</text><text x="262" y="72">食谱、面团、烤炉</text><text x="250" y="152">缆车、一罐番茄酱</text><text x="50" y="134">魔杖（一堆奶酪）</text><text x="72" y="192">（乘缆车）</text><text x="236" y="228">意大利辣香肠</text></g>
+<path d="M30 74V32M23 42L30 30L37 42" fill="none" stroke="#24211d" stroke-width="1.8"/><text x="30" y="24">北</text>
+</svg>

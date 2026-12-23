@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 440" font-family="Microsoft YaHei" text-anchor="middle">
+<rect width="460" height="440" fill="#1f4f8a"/>
+<g stroke="#eaf2ff" stroke-width="2.2">
+<path d="M238 134L238 82"/>
+<path d="M82 238L82 186"/>
+<path d="M290 238L290 186"/>
+<path d="M30 290L30 238"/>
+<path d="M342 290L342 238"/>
+<path d="M30 342L30 290"/>
+<path d="M134 342L134 290"/>
+<path d="M394 342L394 290"/>
+<path d="M186 394L186 342"/>
+<path d="M290 394L290 342"/>
+<path d="M238 82L290 30"/>
+<path d="M290 82L342 30"/>
+<path d="M342 82L394 30"/>
+<path d="M238 134L290 82"/>
+<path d="M342 134L394 82"/>
+<path d="M186 186L238 134"/>
+<path d="M238 186L290 134"/>
+<path d="M290 186L342 134"/>
+<path d="M82 238L134 186"/>
+<path d="M238 238L290 186"/>
+<path d="M82 290L134 238"/>
+<path d="M186 290L238 238"/>
+<path d="M342 290L394 238"/>
+<path d="M82 342L134 290"/>
+<path d="M134 342L186 290"/>
+<path d="M290 342L342 290"/>
+<path d="M342 342L394 290"/>
+<path d="M290 30L342 30"/>
+<path d="M342 30L394 30"/>
+<path d="M238 82L290 82"/>
+<path d="M342 134L394 134"/>
+<path d="M134 186L186 186"/>
+<path d="M342 186L394 186"/>
+<path d="M134 238L186 238"/>
+<path d="M342 238L394 238"/>
+<path d="M134 290L186 290"/>
+<path d="M238 290L290 290"/>
+<path d="M186 342L238 342"/>
+<path d="M30 394L82 394"/>
+<path d="M82 394L134 394"/>
+<path d="M290 394L342 394"/>
+<path d="M342 394L394 394"/>
+<path d="M82 134L134 186"/>
+<path d="M30 290L82 342"/>
+<path d="M186 290L238 342"/>
+<path d="M30 342L82 394"/>
+<path d="M186 342L238 394"/>
+<path d="M342 342L394 394"/>
+<path d="M394 290H452"/></g>
+<g fill="#1f4f8a" stroke="#eaf2ff" stroke-width="1.4">
+<path d="M24 16h12l8 8v12l-8 8h-12l-8-8v-12z"/>
+<path d="M76 16h12l8 8v12l-8 8h-12l-8-8v-12z"/>
+<path d="M128 16h12l8 8v12l-8 8h-12l-8-8v-12z"/>
+<path d="M180 16h12l8 8v12l-8 8h-12l-8-8v-12z"/>
+<path d="M232 16h12l8 8v12l-8 8h-12l-8-8v-12z"/>
+<path d="M284 16h12l8 8v12l-8 8h-12l-8-8v-12z"/>
+<path d="M336 16h12l8 8v12l-8 8h-12l-8-8v-12z"/>
+<path d="M388 16h12l8 8v12l-8 8h-12l-8-8v-12z"/>
+<path d="M24 68h12l8 8v12l-8 8h-12l-8-8v-12z"/>
+<path d="M76 68h12l8 8v12l-8 8h-12l-8-8v-12z"/>
+<path d="M128 68h12l8 8v12l-8 8h-12l-8-8v-12z"/>
+<path d="M180 68h12l8 8v12l-8 8h-12l-8-8v-12z"/>
+<path d="M232 68h12l8 8v12l-8 8h-12l-8-8v-12z"/>
+<path d="M284 68h12l8 8v12l-8 8h-12l-8-8v-12z"/>
+<path d="M336 68h12l8 8v12l-8 8h-12l-8-8v-12z"/>
+<path d="M388 68h12l8 8v12l-8 8h-12l-8-8v-12z"/>
+<path d="M24 120h12l8 8v12l-8 8h-12l-8-8v-12z"/>
+<path d="M76 120h12l8 8v12l-8 8h-12l-8-8v-12z"/>
+<path d="M128 120h12l8 8v12l-8 8h-12l-8-8v-12z"/>
+<path d="M180 120h12l8 8v12l-8 8h-12l-8-8v-12z"/>
+<path d="M232 120h12l8 8v12l-8 8h-12l-8-8v-12z"/>
+<path d="M284 120h12l8 8v12l-8 8h-12l-8-8v-12z"/>
+<path d="M336 120h12l8 8v12l-8 8h-12l-8-8v-12z"/>
+<path d="M388 120h12l8 8v12l-8 8h-12l-8-8v-12z"/>
+<path d="M24 172h12l8 8v12l-8 8h-12l-8-8v-12z"/>
+<path d="M76 172h12l8 8v12l-8 8h-12l-8-8v-12z"/>
+<path d="M128 172h12l8 8v12l-8 8h-12l-8-8v-12z"/>
+<path d="M180 172h12l8 8v12l-8 8h-12l-8-8v-12z"/>
+<path d="M232 172h12l8 8v12l-8 8h-12l-8-8v-12z"/>
+<path d="M284 172h12l8 8v12l-8 8h-12l-8-8v-12z"/>
+<path d="M336 172h12l8 8v12l-8 8h-12l-8-8v-12z"/>
+<path d="M388 172h12l8 8v12l-8 8h-12l-8-8v-12z"/>
+<path d="M24 224h12l8 8v12l-8 8h-12l-8-8v-12z"/>
+<path d="M76 224h12l8 8v12l-8 8h-12l-8-8v-12z"/>
+<path d="M128 224h12l8 8v12l-8 8h-12l-8-8v-12z"/>
+<path d="M180 224h12l8 8v12l-8 8h-12l-8-8v-12z"/>
+<path d="M232 224h12l8 8v12l-8 8h-12l-8-8v-12z"/>
+<path d="M284 224h12l8 8v12l-8 8h-12l-8-8v-12z"/>
+<path d="M336 224h12l8 8v12l-8 8h-12l-8-8v-12z"/>
+<path d="M388 224h12l8 8v12l-8 8h-12l-8-8v-12z"/>
+<path d="M24 276h12l8 8v12l-8 8h-12l-8-8v-12z"/>
+<path d="M76 276h12l8 8v12l-8 8h-12l-8-8v-12z"/>
+<path d="M128 276h12l8 8v12l-8 8h-12l-8-8v-12z"/>
+<path d="M180 276h12l8 8v12l-8 8h-12l-8-8v-12z"/>
+<path d="M232 276h12l8 8v12l-8 8h-12l-8-8v-12z"/>
+<path d="M284 276h12l8 8v12l-8 8h-12l-8-8v-12z"/>
+<path d="M336 276h12l8 8v12l-8 8h-12l-8-8v-12z"/>
+<path d="M388 276h12l8 8v12l-8 8h-12l-8-8v-12z"/>
+<path d="M24 328h12l8 8v12l-8 8h-12l-8-8v-12z"/>
+<path d="M76 328h12l8 8v12l-8 8h-12l-8-8v-12z"/>
+<path d="M128 328h12l8 8v12l-8 8h-12l-8-8v-12z"/>
+<path d="M180 328h12l8 8v12l-8 8h-12l-8-8v-12z"/>
+<path d="M232 328h12l8 8v12l-8 8h-12l-8-8v-12z"/>
+<path d="M284 328h12l8 8v12l-8 8h-12l-8-8v-12z"/>
+<path d="M336 328h12l8 8v12l-8 8h-12l-8-8v-12z"/>
+<path d="M388 328h12l8 8v12l-8 8h-12l-8-8v-12z"/>
+<path d="M24 380h12l8 8v12l-8 8h-12l-8-8v-12z"/>
+<path d="M76 380h12l8 8v12l-8 8h-12l-8-8v-12z"/>
+<path d="M128 380h12l8 8v12l-8 8h-12l-8-8v-12z"/>
+<path d="M180 380h12l8 8v12l-8 8h-12l-8-8v-12z"/>
+<path d="M232 380h12l8 8v12l-8 8h-12l-8-8v-12z"/>
+<path d="M284 380h12l8 8v12l-8 8h-12l-8-8v-12z"/>
+<path d="M336 380h12l8 8v12l-8 8h-12l-8-8v-12z"/>
+<path d="M388 380h12l8 8v12l-8 8h-12l-8-8v-12z"/>
+</g><g fill="#eaf2ff" font-size="11">
+<text x="30" y="34">0</text>
+<text x="82" y="34">1</text>
+<text x="134" y="34">2</text>
+<text x="186" y="34">3</text>
+<text x="238" y="34">4</text>
+<text x="290" y="34">5</text>
+<text x="342" y="34">6</text>
+<text x="394" y="34">7</text>
+<text x="30" y="86">8</text>
+<text x="82" y="86">9</text>
+<text x="134" y="86">10</text>
+<text x="186" y="86">11</text>
+<text x="238" y="86">12</text>
+<text x="290" y="86">13</text>
+<text x="342" y="86">14</text>
+<text x="394" y="86">15</text>
+<text x="30" y="138">16</text>
+<text x="82" y="138">17</text>
+<text x="134" y="138">18</text>
+<text x="186" y="138">19</text>
+<text x="238" y="138">20</text>
+<text x="290" y="138">21</text>
+<text x="342" y="138">22</text>
+<text x="394" y="138">23</text>
+<text x="30" y="190">24</text>
+<text x="82" y="190">25</text>
+<text x="134" y="190">26</text>
+<text x="186" y="190">27</text>
+<text x="238" y="190">28</text>
+<text x="290" y="190">29</text>
+<text x="342" y="190">30</text>
+<text x="394" y="190">31</text>
+<text x="30" y="242">32</text>
+<text x="82" y="242">33</text>
+<text x="134" y="242">34</text>
+<text x="186" y="242">35</text>
+<text x="238" y="242">36</text>
+<text x="290" y="242">37</text>
+<text x="342" y="242">38</text>
+<text x="394" y="242">39</text>
+<text x="30" y="294">40</text>
+<text x="82" y="294">41</text>
+<text x="134" y="294">42</text>
+<text x="186" y="294">43</text>
+<text x="238" y="294">44</text>
+<text x="290" y="294">45</text>
+<text x="342" y="294">46</text>
+<text x="394" y="294">47</text>
+<text x="30" y="346">48</text>
+<text x="82" y="346">49</text>
+<text x="134" y="346">50</text>
+<text x="186" y="346">51</text>
+<text x="238" y="346">52</text>
+<text x="290" y="346">53</text>
+<text x="342" y="346">54</text>
+<text x="394" y="346">55</text>
+<text x="30" y="398">56</text>
+<text x="82" y="398">57</text>
+<text x="134" y="398">58</text>
+<text x="186" y="398">59</text>
+<text x="238" y="398">60</text>
+<text x="290" y="398">61</text>
+<text x="342" y="398">62</text>
+<text x="394" y="398">63</text>
+</g><g fill="#eaf2ff" font-size="11"><text x="440" y="282">办公室</text><path d="M440 28l-6 14h12z"/><text x="440" y="56">北</text></g></svg>
