@@ -45,7 +45,7 @@ namespace ZorkCN.Setup
             {
                 if (!Found) return "没有找到这部游戏。\n如果已经安装，请用“选择位置”找到它的文件夹。";
                 if (!Ready) return Folder + "\n" + Problem;
-                string s = State == InstallState.Original ? "可以安装。装好以后照常从 GOG GALAXY 或快捷方式启动。" :
+                string s = State == InstallState.Original ? "可以安装，装好以后照常从 GOG GALAXY 或快捷方式启动。" :
                     State == InstallState.Installed ? "已安装中文版 " + Installer.InstalledVersion + "。照常启动游戏就会进入中文版。" :
                     State == InstallState.OtherVersion ? "已安装中文版 " + Installer.InstalledVersion + "，可以直接更新，存档不受影响。" :
                     "上次的安装没有完成，或者游戏被修复过。可以修复，也可以卸载。";
@@ -85,7 +85,9 @@ namespace ZorkCN.Setup
         readonly Font font = new Font("NSimSun", 16, GraphicsUnit.Pixel), big = new Font("NSimSun", 32, FontStyle.Bold, GraphicsUnit.Pixel);
         readonly Bitmap canvas = new Bitmap(W, H);
         readonly int zoom;
-        readonly string[] labels = { "安装全部", "安装", "卸载", "选择位置", "退出" };
+        readonly string[] labels = { "安装全部", "安装", "卸载", "选择位置", "退出", "伯翎飞云" };
+        const int Link = 5;   // 右下角的作者链接，排在按钮后面
+        const string Home = "https://blog.blfy.cc/";
         internal readonly List<GameRow> Rows = new List<GameRow>();
         internal int Row, Button;
         internal string Notice;
@@ -94,7 +96,7 @@ namespace ZorkCN.Setup
 
         internal SetupForm(bool detect)
         {
-            Text = "佐克选集简体中文版";
+            Text = "《佐克选集》简体中文汉化补丁";
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
             ShowIcon = false;
@@ -208,6 +210,7 @@ namespace ZorkCN.Setup
             if (!Enabled_(b)) return;
             Button = b;
             if (b == 4) { Close(); return; }
+            if (b == Link) { OpenHome(); return; }
             if (b == 3)
             {
                 using (var f = new FolderBrowserDialog { Description = "选择游戏文件夹，也可以选择装着几部佐克的上级文件夹", SelectedPath = Rows[Row].Folder ?? "", ShowNewFolderButton = false })
@@ -224,6 +227,14 @@ namespace ZorkCN.Setup
                 if (b == 2) Remove(Rows[Row]);
             }
             finally { Cursor = Cursors.Default; }
+        }
+
+        /// <summary>安装程序有管理员权限，交给资源管理器打开，浏览器就不会也带着管理员权限。</summary>
+        void OpenHome()
+        {
+            try { using (System.Diagnostics.Process.Start("explorer.exe", Home)) { } }
+            catch (System.ComponentModel.Win32Exception) { Notice = "打不开浏览器，请手动访问 " + Home; }
+            Invalidate();
         }
 
         void Select(int row)
@@ -249,7 +260,7 @@ namespace ZorkCN.Setup
             return base.ProcessCmdKey(ref m, key);
         }
 
-        static Rectangle ButtonAt(int i) { return new Rectangle(20 + i * 122, 340, 112, 24); }
+        static Rectangle ButtonAt(int i) { return i == Link ? new Rectangle(W - 80, H - 20, 72, 20) : new Rectangle(20 + i * 122, 340, 112, 24); }
 
         int Hit(Point p, out bool button)
         {
@@ -317,7 +328,7 @@ namespace ZorkCN.Setup
                 Print(g, s, 24, line, White, Blue);
                 line += 17;
             }
-            for (int i = 0; i < labels.Length; i++)
+            for (int i = 0; i < Link; i++)
             {
                 Rectangle b = ButtonAt(i);
                 bool can = Enabled_(i), on = can && i == Button;
@@ -329,6 +340,11 @@ namespace ZorkCN.Setup
             }
             Fill(g, Grey, 0, H - 20, W, 20);
             Print(g, "↑↓ 选择游戏   ←→ 选择按钮   Enter 确定   Esc 退出", 12, H - 18, Night, Grey);
+            Rectangle k = ButtonAt(Link);
+            Color ink = Button == Link ? Yellow : Blue, under = Button == Link ? Blue : Grey;
+            Fill(g, under, k.X, k.Y, k.Width, k.Height);
+            Print(g, labels[Link], k.X + 4, H - 19, ink, under);
+            Fill(g, ink, k.X + 4, H - 3, 64, 1);
         }
 
         /// <summary>白房子、邮箱和夜空。</summary>
@@ -348,8 +364,8 @@ namespace ZorkCN.Setup
             foreach (int x in new[] { 88, 140 }) { Fill(g, Night, x, 50, 16, 14); Fill(g, Yellow, x + 1, 51, 14, 12); Fill(g, Night, x + 7, 50, 2, 14); Fill(g, Night, x, 56, 16, 2); }
             Fill(g, Brown, 113, 52, 18, 26); Fill(g, Yellow, 110, 56, 24, 3); Fill(g, Yellow, 110, 66, 24, 3);      // 钉了木板的前门
             Fill(g, Brown, 183, 66, 3, 14); Fill(g, Grey, 176, 60, 16, 8); Fill(g, Red, 190, 56, 2, 6);             // 邮箱
-            Print(g, "佐克选集", 262, 14, White, Night, big);
-            Print(g, "简体中文版  安装程序 " + ProductVersion.Substring(0, ProductVersion.LastIndexOf('.')), 264, 54, Cyan, Night);
+            Print(g, "《佐克选集》", 246, 14, White, Night, big);
+            Print(g, "简体中文汉化补丁  " + ProductVersion.Substring(0, ProductVersion.LastIndexOf('.')), 264, 54, Cyan, Night);
         }
 
         static void Fill(Graphics g, Color c, int x, int y, int w, int h)

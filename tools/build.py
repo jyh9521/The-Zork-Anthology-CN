@@ -104,7 +104,7 @@ def main():
         return
     info = os.path.join(OUT, "AssemblyInfo.cs")
     with open(info, "w", encoding="utf-8") as f:
-        f.write('[assembly: System.Reflection.AssemblyTitle("佐克选集简体中文版")]\n'
+        f.write('[assembly: System.Reflection.AssemblyTitle("《佐克选集》简体中文汉化补丁")]\n'
                 '[assembly: System.Reflection.AssemblyVersion("%s")]\n' % VERSION)
     manifest = "/win32manifest:" + os.path.join(ROOT, "src", "app", "app.manifest")
     cli, app, setup = (os.path.join(OUT, n) for n in ("zork-cli.exe", "ZorkCN.exe", "ZorkCN-Setup.exe"))
