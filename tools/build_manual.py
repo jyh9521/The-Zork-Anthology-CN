@@ -12,7 +12,7 @@ manual.md 的写法：
   [[编号]]            该章的页码
   !map !toc !note !verbs !table !end
   !maps !maze         攻略里的地图和迷宫表，数据在 maps.txt
-  !svg 名称 [宽度]    插入同一文件夹里的图片
+  !svg 名称 [宽度]    插入同一文件夹里的图片，宽度写 full 时横跨两栏
   !color #rrggbb      页眉和剧透警告页的颜色
   !use 作品 编号      照搬另一部作品说明书里的这一章，后面的“~ 原文 => 改文”改掉不同的地方
 
@@ -31,7 +31,7 @@ from rooms import names
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOCALE = os.path.join(ROOT, "locales", "zh-CN")
-FLOW = {"verbs", "tech", "authors", "more"}  # 接在上一章后面，不另起一页
+FLOW = {"mapping", "keys", "author", "saving", "verbs", "tech", "authors", "more"}  # 接在上一章后面，不另起一页
 
 
 def commands(text):
@@ -180,7 +180,7 @@ def body(text, folder, pages):
         elif line.startswith("!svg "):
             to(None)
             name, width = (line.split() + ["100%"])[1:3]
-            out.append('<div class="picture" style="width:%s">%s</div>' % (width, svg(name + ".svg")))
+            out.append('<div class="picture%s" style="width:%s">%s</div>' % (" full" if width == "full" else "", "100%" if width == "full" else width, svg(name + ".svg")))
         elif line.startswith("!color "):
             pass
         elif line == "!toc":

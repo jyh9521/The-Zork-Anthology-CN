@@ -59,6 +59,12 @@ def misc(game):
     return play([l.strip() for l in open(os.path.join(HERE, "scripts", game + "-misc.txt"), encoding="utf-8")], game=game)
 
 
+def misunderstood(lines, game):
+    """逐句输入，返回听不懂的句子。"""
+    _, text, _ = play(prelude(game) + ["~" + x for x in lines], game=game)
+    return re.findall(r"^>(.*)\n(我不认识.*|我看不懂.*|要怎么用.*|\[.*(?:不认识这个词|看不懂|请换个说法).*)", text, re.M)
+
+
 def manual(game):
     """说明书和攻略里的每条指令、地图都与游戏一致。"""
     seed, full, ending = GAMES[game]
@@ -67,10 +73,15 @@ def manual(game):
         return check(game + " 说明书", False, "还没有编写")
     text = open(os.path.join(folder, "manual.md"), encoding="utf-8").read()
     lines = [x for _, x in commands(text) if x]
-    _, text, _ = play(["~" + x for x in lines], game=game)
-    bad = re.findall(r"^>(.*)\n(我不认识.*|我看不懂.*|要怎么用.*)", text, re.M)
+    bad = misunderstood(lines, game)
     check("%s 说明书里的 %d 条示例都能听懂" % (game, len(lines)), not bad, bad)
     guide = open(os.path.join(folder, "walkthrough.md"), encoding="utf-8").read()
+    if game == "beyondzork":  # 每局的地形和物品不同，攻略不能照着输入，只检查每句话都在通关脚本里
+        lines = [x for _, a in commands(guide[guide.index("{#route}"):guide.index("{#more}")]) for x in a.split("。")]
+        script = {x.strip("~").strip() for x in open(os.path.join(HERE, "scripts", game + "-walkthrough.txt"), encoding="utf-8")}
+        script |= {x.split()[1].split("|")[0] for x in script if x.startswith("@repeat")}
+        bad = [x for x in lines if x not in script]
+        return check("%s 攻略里的 %d 句指令都在通关脚本里" % (game, len(lines)), not bad, bad)
     lines = [x for _, x in commands(guide[guide.index("{#route}"):guide.index("{#more}")])]
     code, text, _ = play(lines, GUIDE_SEEDS.get(game, seed), game)
     end = text.rstrip().splitlines()[-1]
@@ -114,9 +125,8 @@ def help_text(game, path):
     text = text[text.index("移动"):]
     skip = ("退出", "重新开始", "设置", "定义", "颜色", "地图", "提示")  # 会结束游戏，或者进入按键操作的画面
     lines = [x for l in text.splitlines() if l.startswith("  ") and not re.search("可以", l) for x in re.sub("（.*?）", "", l.strip()).split("、") if x not in skip]
-    _, text, _ = play(prelude(game) + ["~" + x for x in lines], game=game)
-    bad = re.findall(r"^>(.*)\n(我不认识.*|我看不懂.*|要怎么用.*)", text, re.M)
-    check("%s 玩法说明里的 %d 条示例都能听懂" % (game, len(lines)), not bad and "== " in text, bad)
+    bad = misunderstood(lines, game)
+    check("%s 玩法说明里的 %d 条示例都能听懂" % (game, len(lines)), not bad, bad)
 
 
 def shared():

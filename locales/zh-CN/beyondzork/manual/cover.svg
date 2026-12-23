@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 725 900" font-family="Microsoft YaHei">
+<defs><radialGradient id="g" cx=".5" cy=".62" r=".7"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".28" stop-color="#f3a045"/><stop offset=".62" stop-color="#a83c12"/><stop offset="1" stop-color="#2a1020"/></radialGradient>
+<radialGradient id="c" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#b98a55"/><stop offset=".6" stop-color="#6d431f"/><stop offset="1" stop-color="#2c1608"/></radialGradient></defs>
+<rect width="725" height="900" fill="#5b2412"/>
+<rect x="38" y="24" width="650" height="716" fill="url(#g)"/>
+<g stroke="#fff1c4" stroke-width="2" opacity=".55"><path d="M363 455L363 250M363 455L270 265M363 455L456 265M363 455L180 300M363 455L546 300M363 455L105 365M363 455L621 365M363 455L62 455M363 455L664 455"/></g>
+<text x="363" y="86" text-anchor="middle" font-size="22" font-weight="bold" fill="#ffe9a8">魔法即将消亡，只有你能让它留下来。</text>
+<text x="363" y="146" text-anchor="middle" font-size="38" letter-spacing="26" fill="#ffe9a8">超越</text>
+<text x="363" y="262" text-anchor="middle" font-size="116" font-weight="bold" letter-spacing="24" fill="#fff6de" stroke="#2a1020" stroke-width="3" paint-order="stroke">佐克</text>
+<path d="M38 610C130 560 190 590 250 570C330 545 400 590 470 566C550 540 620 570 688 548V740H38Z" fill="#4a1c14"/>
+<path d="M38 660C140 620 230 660 330 634C430 610 560 660 688 616V740H38Z" fill="#25100f"/>
+<g fill="#1a0b0b"><path d="M120 640V560H132V540H142V528H152V540H162V560H174V640Z"/><path d="M143 528L148 505L153 528Z"/></g><path d="M148 520L38 490V540Z" fill="#ffe9a8" opacity=".35"/>
+<circle cx="363" cy="455" r="92" fill="url(#c)" stroke="#2a1020" stroke-width="3"/>
+<g fill="none" stroke="#3a1e0c" stroke-width="2" opacity=".7"><path d="M290 410C330 440 400 440 436 402M275 455C330 480 400 480 452 448M290 505C330 520 400 520 438 498M330 372C322 420 324 490 344 544M396 370C408 420 404 490 384 544"/></g>
+<g fill="#160a05"><circle cx="345" cy="420" r="9"/><circle cx="383" cy="420" r="9"/><circle cx="364" cy="446" r="9"/></g>
+<g fill="none" stroke="#1a0b0b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M520 330l34-20l18 18l18-18l34 20l-34-6l-18 16l-18-16Z" fill="#1a0b0b"/></g>
+<path d="M560 740V676c0-14 8-20 8-30c0-8-6-12-12-12s-12 4-12 12c0 10 8 16 8 30l-10 64Z" fill="#0f0606"/><path d="M584 740V640" stroke="#0f0606" stroke-width="5"/>
+<text x="38" y="791" font-size="25" font-weight="bold" fill="#ffe9a8">昆多的椰子</text>
+<text x="38" y="835" font-size="17" font-weight="bold" fill="#ffe9a8">说明书　简体中文版</text>
+<text x="688" y="791" text-anchor="end" font-size="16" fill="#ffe9a8">互动小说</text><text x="688" y="835" text-anchor="end" font-size="16" fill="#ffe9a8">奇幻与角色扮演</text>
+<text x="38" y="880" font-size="13" fill="#e8b78a">非官方翻译</text>
+</svg>

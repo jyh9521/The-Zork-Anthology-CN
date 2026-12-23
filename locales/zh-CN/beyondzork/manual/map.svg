@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 268" font-family="KaiTi, DengXian, Microsoft YaHei" font-size="15" fill="#24211d" text-anchor="middle">
+<g fill="none" stroke="#24211d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M66 12L126 10 127 46 67 47Z"/><path d="M160 11L218 12 217 48 159 46Z"/><path d="M66 78L127 80 126 114 65 113Z"/><path d="M159 79L218 78 219 114 160 115Z"/><path d="M252 78L314 80 313 115 251 113Z"/><path d="M250 146L308 144 309 180 251 181Z"/><path d="M336 145L392 146 391 181 335 180Z"/><path d="M58 218L120 216 121 252 59 253Z"/><path d="M158 217L219 218 218 254 157 252Z"/><path d="M251 218L312 216 313 252 252 253Z"/>
+<path d="M127 29L159 30M188 48V78M127 97L160 96M219 96L251 97M189 115L188 217M309 163L336 164M218 218L251 181M120 234L158 235M219 236L251 235"/>
+<path d="M352 28V70M334 52H370M352 28L346 36M352 28L358 36"/>
+</g>
+<text x="97" y="35">小巷</text><text x="188" y="35">小巷</text><text x="96" y="102">酒馆</text><text x="189" y="102">道路</text><text x="283" y="102">魔法店</text><text x="280" y="168">岩架</text><text x="363" y="168">鸟巢</text><text x="90" y="240">花园</text><text x="188" y="241">山脚</text><text x="282" y="240">牧场</text><text x="352" y="22">北</text>
+<g font-size="11"><text x="46" y="33">洞</text><text x="210" y="212">上</text><text x="240" y="180">下</text><text x="316" y="158">上</text><text x="328" y="178">下</text><text x="363" y="196">紫色的蛋</text><text x="28" y="230">红郁金香</text><text x="28" y="246">蓝郁金香</text><text x="350" y="240">格里奇兽</text></g>
+</svg>

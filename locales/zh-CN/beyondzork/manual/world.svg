@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-48 -20 800 530" font-family="Microsoft YaHei" font-size="12.5" fill="#24211d" text-anchor="middle">
+<g fill="none" stroke="#24211d" stroke-width="1.4">
+<path d="M242 40L258 14"/>
+<path d="M242 54L318 54"/>
+<path d="M402 68L458 94"/>
+<path d="M542 94L558 68"/>
+<path d="M542 54L558 54"/>
+<path d="M642 54L658 54"/>
+<path d="M200 68L200 94"/>
+<path d="M158 122L142 148"/>
+<path d="M42 162L58 162"/>
+<path d="M542 122L558 148"/>
+<path d="M542 162L558 162"/>
+<path d="M558 176L552 202"/>
+<path d="M262 162L278 162"/>
+<path d="M362 176L368 202"/>
+<path d="M452 216L468 216"/>
+<path d="M552 216L568 216"/>
+<path d="M510 230L510 256"/>
+<path d="M452 270L468 270"/>
+<path d="M510 284L510 310"/>
+<path d="M100 176L100 202"/>
+<path d="M100 230L100 256"/>
+<path d="M142 284L158 310"/>
+<path d="M142 324L158 324"/>
+<path d="M242 310L258 284"/>
+<path d="M300 256L300 230"/>
+<path d="M242 324L258 324"/>
+<path d="M342 324L468 324"/>
+<path d="M258 392L242 418"/>
+<path d="M158 418L142 392"/>
+<path d="M42 378L58 378"/>
+<path d="M200 446L200 472"/>
+<path d="M142 486L158 486"/>
+<path d="M42 486L58 486"/>
+</g><g fill="none" stroke="#b85a1e" stroke-width="1.8" stroke-dasharray="6 4"><path d="M342 0H458M542 0H735V432H602M518 432H242M100 338V360H280L290 364"/></g>
+<rect x="258" y="-14" width="84" height="28" fill="#fff" stroke="#24211d" stroke-width="1.2"/><text x="300" y="4.5">南峡谷</text>
+<rect x="458" y="-14" width="84" height="28" fill="#d9d2c4" stroke="#24211d" stroke-width="1.2" stroke-dasharray="3 2"/><text x="500" y="4.5">菲博尔废墟</text>
+<rect x="158" y="40" width="84" height="28" fill="#d9d2c4" stroke="#24211d" stroke-width="1.2" stroke-dasharray="3 2"/><text x="200" y="58.5">森林</text>
+<rect x="318" y="40" width="84" height="28" fill="#fff" stroke="#24211d" stroke-width="1.2"/><text x="360" y="58.5">潺潺小溪</text>
+<rect x="458" y="40" width="84" height="28" fill="#fff" stroke="#24211d" stroke-width="1.2"/><text x="500" y="58.5">武器店</text>
+<rect x="558" y="40" width="84" height="28" fill="#fff" stroke="#24211d" stroke-width="1.2"/><text x="600" y="58.5">海滨阿卡迪</text>
+<rect x="658" y="40" width="84" height="28" fill="#fff" stroke="#24211d" stroke-width="1.2"/><text x="700" y="58.5">公会</text>
+<rect x="158" y="94" width="84" height="28" fill="#fff" stroke="#24211d" stroke-width="1.2"/><text x="200" y="112.5">村外</text>
+<rect x="458" y="94" width="84" height="28" fill="#fff" stroke="#24211d" stroke-width="1.2"/><text x="500" y="112.5">潮滩</text>
+<rect x="-42" y="148" width="84" height="28" fill="#fff" stroke="#24211d" stroke-width="1.2"/><text x="0" y="166.5">魔法店</text>
+<rect x="58" y="148" width="84" height="28" fill="#fff" stroke="#24211d" stroke-width="1.2"/><text x="100" y="166.5">北市场</text>
+<rect x="178" y="148" width="84" height="28" fill="#d9d2c4" stroke="#24211d" stroke-width="1.2" stroke-dasharray="3 2"/><text x="220" y="166.5">弗罗岑田野</text>
+<rect x="278" y="148" width="84" height="28" fill="#fff" stroke="#24211d" stroke-width="1.2"/><text x="320" y="166.5">暴风边缘</text>
+<rect x="458" y="148" width="84" height="28" fill="#d9d2c4" stroke="#24211d" stroke-width="1.2" stroke-dasharray="3 2"/><text x="500" y="166.5">灯塔</text>
+<rect x="558" y="148" width="84" height="28" fill="#fff" stroke="#24211d" stroke-width="1.2"/><text x="600" y="166.5">岩架</text>
+<rect x="58" y="202" width="84" height="28" fill="#fff" stroke="#24211d" stroke-width="1.2"/><text x="100" y="220.5">南市场</text>
+<rect x="258" y="202" width="84" height="28" fill="#fff" stroke="#24211d" stroke-width="1.2"/><text x="300" y="220.5">马厩</text>
+<rect x="368" y="202" width="84" height="28" fill="#fff" stroke="#24211d" stroke-width="1.2"/><text x="410" y="220.5">小山顶</text>
+<rect x="468" y="202" width="84" height="28" fill="#fff" stroke="#24211d" stroke-width="1.2"/><text x="510" y="220.5">小海湾</text>
+<rect x="568" y="202" width="84" height="28" fill="#fff" stroke="#24211d" stroke-width="1.2"/><text x="610" y="220.5">码头</text>
+<rect x="58" y="256" width="84" height="28" fill="#fff" stroke="#24211d" stroke-width="1.2"/><text x="100" y="274.5">路口</text>
+<rect x="258" y="256" width="84" height="28" fill="#fff" stroke="#24211d" stroke-width="1.2"/><text x="300" y="274.5">私人道路</text>
+<rect x="468" y="256" width="84" height="28" fill="#fff" stroke="#24211d" stroke-width="1.2"/><text x="510" y="274.5">酒馆</text>
+<rect x="368" y="256" width="84" height="28" fill="#d9d2c4" stroke="#24211d" stroke-width="1.2" stroke-dasharray="3 2"/><text x="410" y="274.5">厨房和酒窖</text>
+<rect x="58" y="310" width="84" height="28" fill="#fff" stroke="#24211d" stroke-width="1.2"/><text x="100" y="328.5">缆车入口</text>
+<rect x="158" y="310" width="84" height="28" fill="#fff" stroke="#24211d" stroke-width="1.2"/><text x="200" y="328.5">米兹尼亚港</text>
+<rect x="258" y="310" width="84" height="28" fill="#fff" stroke="#24211d" stroke-width="1.2"/><text x="300" y="328.5">悬崖</text>
+<rect x="468" y="310" width="84" height="28" fill="#d9d2c4" stroke="#24211d" stroke-width="1.2" stroke-dasharray="3 2"/><text x="510" y="328.5">荒原</text>
+<rect x="-42" y="364" width="84" height="28" fill="#fff" stroke="#24211d" stroke-width="1.2"/><text x="0" y="382.5">岩壁</text>
+<rect x="58" y="364" width="84" height="28" fill="#fff" stroke="#24211d" stroke-width="1.2"/><text x="100" y="382.5">山间牧场</text>
+<rect x="258" y="364" width="84" height="28" fill="#d9d2c4" stroke="#24211d" stroke-width="1.2" stroke-dasharray="3 2"/><text x="300" y="382.5">米兹尼亚丛林</text>
+<rect x="158" y="418" width="84" height="28" fill="#fff" stroke="#24211d" stroke-width="1.2"/><text x="200" y="436.5">斯里夫</text>
+<rect x="518" y="418" width="84" height="28" fill="#fff" stroke="#24211d" stroke-width="1.2"/><text x="560" y="436.5">皇家花园</text>
+<rect x="-42" y="472" width="84" height="28" fill="#fff" stroke="#24211d" stroke-width="1.2"/><text x="0" y="490.5">山顶</text>
+<rect x="58" y="472" width="84" height="28" fill="#fff" stroke="#24211d" stroke-width="1.2"/><text x="100" y="490.5">山间小路</text>
+<rect x="158" y="472" width="84" height="28" fill="#fff" stroke="#24211d" stroke-width="1.2"/><text x="200" y="490.5">积雪的空地</text>
+<g font-size="11" fill="#b85a1e"><text x="400" y="-5">飞行</text><text x="640" y="-5">飞行</text><text x="380" y="426">飞行</text><text x="190" y="354">缆车</text></g><g font-size="11" fill="#7a5200"><text x="368" y="318">东北</text></g></svg>

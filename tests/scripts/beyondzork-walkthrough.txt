@@ -413,8 +413,7 @@ Ada
 东
 东北
 北
-~put blade in pack
-~inventory
+~物品
 把刻度盘转到眼睛
 合上手摇风琴
 向右转曲柄
@@ -868,12 +867,12 @@ Ada
 把镜子转向南
 把圆环放进罐子
 拿圆环
-~southwest
-~blow circlet
-~set mirror to east
-~search plunder
-~take coconut
-~examine coconut
-~wait
-~northeast
-~wait
+~西南
+~吹圆环
+~把镜子转向东
+~搜索战利品堆
+~拿椰子
+~看椰子
+~等待
+~东北
+~等待
