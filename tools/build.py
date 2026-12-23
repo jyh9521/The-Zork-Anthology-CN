@@ -16,6 +16,7 @@ LOCALE = os.path.join(ROOT, "locales", "zh-CN")
 OUT = os.path.join(ROOT, "build")
 CSC = os.path.join(os.environ.get("WINDIR", r"C:\Windows"), r"Microsoft.NET\Framework64\v4.0.30319\csc.exe")
 VERSION = open(os.path.join(ROOT, "VERSION"), encoding="utf-8").read().strip()
+READY = ("testing", "released")  # 只有译完的作品才进安装程序
 
 
 def esc(t):
@@ -89,7 +90,7 @@ def main():
     os.makedirs(os.path.join(OUT, "data"), exist_ok=True)
     res = ["/resource:%s,help.txt" % os.path.join(LOCALE, "app", "help.txt")]
     for g in games():
-        if g["stage"] == "not_started":
+        if g["stage"] not in READY:
             continue
         path = os.path.join(OUT, "data", g["id"] + ".txt")
         with open(path, "w", encoding="utf-8", newline="\n") as f:
@@ -112,7 +113,7 @@ def main():
         csc("winexe", app, src("engine") + src("app") + [info], manifest, *res)
     with open(os.path.join(OUT, "games.txt"), "w", encoding="utf-8", newline="\n") as f:
         for g in games():
-            if g["stage"] == "not_started":
+            if g["stage"] not in READY:
                 continue
             i = {x["role"]: x for x in g["inputs"]}
             f.write("\t".join([g["id"], g["title_zh"], g["gog_id"], i["story"]["path"], i["story"]["sha256"],
@@ -120,7 +121,7 @@ def main():
     embed = ["/resource:%s,ZorkCN.exe" % app, "/resource:%s,games.txt" % os.path.join(OUT, "games.txt")]
     for g in games():
         manual = os.path.join(LOCALE, g["id"], "manual.pdf")
-        if g["stage"] != "not_started" and os.path.exists(manual):
+        if g["stage"] in READY and os.path.exists(manual):
             embed.append("/resource:%s,manual.%s" % (manual, g["id"]))
     csc("winexe", setup, src("setup") + [info], "/win32manifest:" + os.path.join(ROOT, "src", "setup", "app.manifest"), *embed)
     # 自动测试用：同样的代码，不要求管理员权限
