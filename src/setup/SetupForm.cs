@@ -99,7 +99,7 @@ namespace ZorkCN.Setup
             Text = "《佐克选集》简体中文汉化补丁";
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
-            ShowIcon = false;
+            using (Stream s = System.Reflection.Assembly.GetExecutingAssembly().GetManifestResourceStream("setup.ico")) Icon = new Icon(s);
             StartPosition = FormStartPosition.CenterScreen;
             AutoScaleMode = AutoScaleMode.None;
             DoubleBuffered = true;

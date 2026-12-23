@@ -8,6 +8,7 @@ import hashlib
 import json
 import os
 import re
+import struct
 import subprocess
 import sys
 
@@ -82,6 +83,24 @@ def csc(target, out, sources, *extra):
         sys.exit(r.stdout.decode("mbcs", "replace"))
 
 
+def icon(source, out):
+    """把 icon.txt 里 16 和 32 像素的点阵按整数倍放大，写成 .ico。"""
+    colours = {".": (0, 0, 0, 0), "K": (32, 20, 8, 255), "B": (138, 82, 16, 255), "O": (214, 140, 28, 255), "Y": (255, 214, 72, 255), "W": (255, 250, 214, 255), "D": (150, 84, 20, 255)}
+    lines = [x for x in open(source, encoding="utf-8").read().split("\n") if not x.startswith("#")]
+    arts = [[row + row[::-1] for row in part.split()] for part in "\n".join(lines).split("\n\n")]
+    images = []
+    for art, zoom in ((arts[0], 1), (arts[1], 1), (arts[0], 3), (arts[1], 2), (arts[1], 4), (arts[1], 8)):
+        n = len(art) * zoom
+        px = b"".join(bytes((c[2], c[1], c[0], c[3])) for y in range(n - 1, -1, -1) for x in range(n) for c in [colours[art[y // zoom][x // zoom]]])
+        images.append((n, struct.pack("<IiiHHIIiiII", 40, n, n * 2, 1, 32, 0, len(px), 0, 0, 0, 0) + px + bytes((n + 31) // 32 * 4 * n)))
+    at, table = 6 + 16 * len(images), b""
+    for n, data in images:
+        table += struct.pack("<BBBBHHII", n % 256, n % 256, 0, 0, 1, 32, len(data), at)
+        at += len(data)
+    with open(out, "wb") as f:
+        f.write(struct.pack("<HHH", 0, 1, len(images)) + table + b"".join(d for _, d in images))
+
+
 def src(name):
     return sorted(glob.glob(os.path.join(ROOT, "src", name, "*.cs")))
 
@@ -123,6 +142,9 @@ def main():
         manual = os.path.join(LOCALE, g["id"], "manual.pdf")
         if g["stage"] in READY and os.path.exists(manual):
             embed.append("/resource:%s,manual.%s" % (manual, g["id"]))
+    ico = os.path.join(OUT, "setup.ico")
+    icon(os.path.join(ROOT, "src", "setup", "icon.txt"), ico)
+    embed += ["/win32icon:" + ico, "/resource:%s,setup.ico" % ico]
     csc("winexe", setup, src("setup") + [info], "/win32manifest:" + os.path.join(ROOT, "src", "setup", "app.manifest"), *embed)
     # 自动测试用：同样的代码，不要求管理员权限
     csc("exe", os.path.join(OUT, "setup-test.exe"), src("setup") + [info], manifest, *embed)
