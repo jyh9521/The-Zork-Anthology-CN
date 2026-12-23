@@ -16,6 +16,19 @@ namespace ZorkCN
         static readonly System.Text.RegularExpressions.Regex Fail = new System.Text.RegularExpressions.Regex(
             "你没有那个东西|这里看不到|你不能往那边走|你带的东西太重|你上不去|你提到的东西不在这里|撞到了墙|四周一片漆黑|听不懂|看不懂|不认识|太多东西");
 
+        static int screen = -1;
+        /// <summary>运行到下一次输入。设置了 ZORK_SCREEN 时，上部窗口有变化就一起输出。</summary>
+        static string Show(GameSession g)
+        {
+            string o = System.Text.RegularExpressions.Regex.Replace(g.Run(), "[\ue000-\ue00f]", "");
+            if (g.Screen != null && Environment.GetEnvironmentVariable("ZORK_SCREEN") != null && g.Screen.Revision != screen)
+            {
+                screen = g.Screen.Revision;
+                o += "\n" + g.Screen.Dump();
+            }
+            return o;
+        }
+
         static int Main(string[] a)
         {
             byte[] story = File.ReadAllBytes(a[0]);
@@ -26,10 +39,19 @@ namespace ZorkCN
             g.Text.English = a.Length > 5 && a[5] == "en";
             g.SaveRequested = delegate(byte[] q) { saved = q; return true; };
             g.RestoreRequested = delegate { return saved; };
+            try { return Play(a, g); }
+            finally { if (a.Length > 6) File.WriteAllBytes(a[6], g.Machine.DynamicMemory()); }
+        }
+
+        static void Log(string path, string line) { if (path != null) File.AppendAllText(path, line + "\n"); }
+
+        static int Play(string[] a, GameSession g)
+        {
             using (var w = new StreamWriter(a[3], false, new UTF8Encoding(false)))
             {
                 w.NewLine = "\n";
-                w.Write(g.Run());
+                string log = Environment.GetEnvironmentVariable("ZORK_LOG");  // 记下实际提交给游戏的指令和按键，供英文运行重放
+                w.Write(Show(g));
                 var lines = new List<string>(File.ReadAllLines(a[2], Encoding.UTF8));
                 foreach (string raw in lines)
                 {
@@ -52,9 +74,18 @@ namespace ZorkCN
                     for (int i = 0; i < max && !hit && g.State != ZState.Finished; i++)
                     {
                         line = turns[i % turns.Length];
+                        // “@key 13 129”提交按键；等待输入指令时，用功能键结束输入
+                        if (line.StartsWith("@key "))
+                        {
+                            w.WriteLine(line);
+                            foreach (string k in line.Substring(5).Split(' ')) { if (g.State == ZState.WaitingKey) g.Key(int.Parse(k)); else g.Terminate(int.Parse(k)); Log(log, "@key " + k); w.Write(Show(g)); }
+                            continue;
+                        }
+                        if (g.State == ZState.WaitingKey) { w.WriteLine("\n!! 游戏在等按键，不能输入：" + line); return 2; }
                         string reply = g.Submit(line);
-                        w.WriteLine(line + (reply == null && g.LastEnglish != line ? "   [" + g.LastEnglish + "]" : "") + (rooms ? "   #" + g.Machine.Global(0) : ""));
-                        string o = reply != null ? reply + "\n\n>" : g.Run();
+                        if (reply == null) Log(log, "~" + g.LastEnglish);
+                        w.WriteLine(line + (reply == null && g.LastEnglish != line ? "   [" + g.LastEnglish + "]" : "") + (rooms ? "   #" + g.Room : ""));
+                        string o = reply != null ? reply + "\n\n>" : Show(g);
                         w.Write(o);
                         if (!optional && o.Contains("  ****  ")) { w.WriteLine("!! 死亡"); w.WriteLine("== {0} {1}/{2}", g.Location, g.Score, g.Moves); return 3; }
                         var m = Fail.Match(o);
@@ -67,13 +98,12 @@ namespace ZorkCN
                         w.WriteLine("== {0} {1}/{2}", g.Location, g.Score, g.Moves);
                         return 2;
                     }
-                    if (stop != null && !hit) { w.WriteLine("\n!! 没有等到：" + stop); w.WriteLine("== {0} {1}/{2}", g.Location, g.Score, g.Moves); return 2; }
+                    if (stop != null && !hit && !optional) { w.WriteLine("\n!! 没有等到：" + stop); w.WriteLine("== {0} {1}/{2}", g.Location, g.Score, g.Moves); return 2; }
                 }
                 w.WriteLine();
                 w.WriteLine("== {0} {1}/{2}", g.Location, g.Score, g.Moves);
                 foreach (string s in g.Text.Missing) w.WriteLine("!! 缺少译文 " + s);
             }
-            if (a.Length > 6) File.WriteAllBytes(a[6], g.Machine.DynamicMemory());
             return 0;
         }
     }

@@ -5,7 +5,7 @@ A0 = "abcdefghijklmnopqrstuvwxyz"
 A1 = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 A2 = " \n0123456789.,!?_#'\"/\\-:()"
 
-# (操作码, 是否带 store, 是否带 branch, 名称)，目前只收录 v1–v3 用到的指令
+# 各版本通用的操作码，V4、V5、V6 里另有不同的单独列出
 OP2 = {1: "je", 2: "jl", 3: "jg", 4: "dec_chk", 5: "inc_chk", 6: "jin", 7: "test", 8: "or", 9: "and",
        10: "test_attr", 11: "set_attr", 12: "clear_attr", 13: "store", 14: "insert_obj", 15: "loadw",
        16: "loadb", 17: "get_prop", 18: "get_prop_addr", 19: "get_next_prop", 20: "add", 21: "sub",
@@ -18,11 +18,28 @@ OP0 = {0: "rtrue", 1: "rfalse", 2: "print", 3: "print_ret", 4: "nop", 5: "save",
 OPV = {0: "call", 1: "storew", 2: "storeb", 3: "put_prop", 4: "sread", 5: "print_char", 6: "print_num",
        7: "random", 8: "push", 9: "pull", 10: "split_window", 11: "set_window", 19: "output_stream",
        20: "input_stream", 21: "sound_effect"}
+OPE = {}
+OP2_V4 = {25: "call_2s"}
+OP1_V4 = {8: "call_1s"}
+OPV_V4 = {12: "call_vs2", 13: "erase_window", 14: "erase_line", 15: "set_cursor", 16: "get_cursor", 17: "set_text_style",
+          18: "buffer_mode", 22: "read_char", 23: "scan_table"}
+OP2_V5 = {26: "call_2n", 27: "set_colour", 28: "throw"}
+OP1_V5 = {15: "call_1n"}
+OP0_V5 = {5: None, 6: None, 9: "catch", 15: "piracy"}
+OPV_V5 = {4: "aread", 24: "not", 25: "call_vn", 26: "call_vn2", 27: "tokenise", 28: "encode_text", 29: "copy_table",
+          30: "print_table", 31: "check_arg_count"}
+OPE_V5 = {0: "save", 1: "restore", 2: "log_shift", 3: "art_shift", 4: "set_font", 9: "save_undo", 10: "restore_undo"}
+OPE_V6 = {5: "draw_picture", 6: "picture_data", 7: "erase_picture", 8: "set_margins", 16: "move_window", 17: "window_size",
+          18: "window_style", 19: "get_wind_prop", 20: "scroll_window", 21: "pop_stack", 22: "read_mouse", 23: "mouse_window",
+          24: "push_stack", 25: "put_wind_prop", 26: "print_form", 27: "make_menu", 28: "picture_table"}
 STORE = {"or", "and", "loadw", "loadb", "get_prop", "get_prop_addr", "get_next_prop", "add", "sub", "mul",
-         "div", "mod", "get_sibling", "get_child", "get_parent", "get_prop_len", "load", "not", "call", "random"}
+         "div", "mod", "get_sibling", "get_child", "get_parent", "get_prop_len", "load", "not", "call", "random",
+         "call_1s", "call_2s", "call_vs2", "read_char", "scan_table", "aread", "catch", "log_shift", "art_shift", "set_font",
+         "save_undo", "restore_undo", "get_wind_prop"}
 BRANCH = {"je", "jl", "jg", "dec_chk", "inc_chk", "jin", "test", "test_attr", "jz", "get_sibling", "get_child",
-          "save", "restore", "verify"}
-END = {"rtrue", "rfalse", "print_ret", "ret", "ret_popped", "jump", "quit"}
+          "save", "restore", "verify", "piracy", "scan_table", "check_arg_count", "picture_data", "push_stack", "make_menu"}
+END = {"rtrue", "rfalse", "print_ret", "ret", "ret_popped", "jump", "quit", "throw"}
+CALLS = {"call", "call_1s", "call_2s", "call_vs2", "call_1n", "call_2n", "call_vn", "call_vn2"}
 
 
 class Ins:
@@ -39,6 +56,24 @@ class Story:
         self.abbrev = self.w(24)
         self.length = self.w(26) * (2 if self.version <= 3 else 4 if self.version <= 5 else 8)
         self.checksum = self.w(28)
+        v = self.version
+        self.op2, self.op1, self.op0, self.opv, self.ope = (dict(t) for t in (OP2, OP1, OP0, OPV, OPE))
+        for n, extra in ((4, (OP2_V4, OP1_V4, {}, OPV_V4, {})), (5, (OP2_V5, OP1_V5, OP0_V5, OPV_V5, OPE_V5)), (6, ({}, {}, {}, {}, OPE_V6))):
+            if v >= n:
+                for t, e in zip((self.op2, self.op1, self.op0, self.opv, self.ope), extra):
+                    t.update(e)
+        self.store = STORE | ({"save", "restore"} if v >= 4 else set()) | ({"pull"} if v == 6 else set())
+        self.branch = BRANCH - ({"save", "restore"} if v >= 4 else set())
+        self.even = 2 if v <= 3 else 4   # 例程和高位字符串的对齐
+        self.obj_base, self.obj_size = (62, 9) if v <= 3 else (126, 14)
+
+    def routine_addr(self, p):
+        """压缩的例程地址换成字节地址。"""
+        return p * 2 if self.version <= 3 else p * 4 + (self.w(40) * 8 if self.version == 6 else 0)
+
+    def string_addr(self, p):
+        """压缩的字符串地址换成字节地址。"""
+        return p * 2 if self.version <= 3 else p * 4 + (self.w(42) * 8 if self.version == 6 else 0)
 
     def w(self, a):
         return struct.unpack_from(">H", self.d, a)[0]
@@ -77,23 +112,32 @@ class Story:
 
     def object_count(self):
         # 对象表紧跟着属性表，第一个属性表地址即对象表终点
-        base = self.objects + 62
+        base, size = self.objects + self.obj_base, self.obj_size
         first, n = 1 << 30, 0
-        while base + 9 * n < first:
-            first = min(first, self.w(base + 9 * n + 7))
+        while base + size * n < first:
+            first = min(first, self.w(base + size * n + size - 2))
             n += 1
         return n
 
     def obj(self, n):
-        a = self.objects + 62 + 9 * (n - 1)
-        parent, sibling, child, props = self.d[a + 4], self.d[a + 5], self.d[a + 6], self.w(a + 7)
+        a = self.objects + self.obj_base + self.obj_size * (n - 1)
+        if self.version <= 3:
+            parent, sibling, child, props = self.d[a + 4], self.d[a + 5], self.d[a + 6], self.w(a + 7)
+        else:
+            parent, sibling, child, props = (self.w(a + i) for i in (6, 8, 10, 12))
         name = self.s(props + 1)[0] if self.d[props] else ""
         p = props + 1 + 2 * self.d[props]
         pd = {}
         while self.d[p]:
-            size = (self.d[p] >> 5) + 1
-            pd[self.d[p] & 31] = (p + 1, self.d[p + 1:p + 1 + size])
-            p += 1 + size
+            v, p = self.d[p], p + 1
+            if self.version <= 3:
+                number, size = v & 31, (v >> 5) + 1
+            else:
+                number, size = v & 63, 2 if v & 64 else 1
+                if v & 128:
+                    size, p = self.d[p] & 63 or 64, p + 1
+            pd[number] = (p, self.d[p:p + size])
+            p += size
         return dict(n=n, name=name, parent=parent, sibling=sibling, child=child, props=pd, addr=props)
 
     def words(self):
@@ -101,7 +145,7 @@ class Story:
         a += 1 + self.d[a]
         size, n = self.d[a], self.w(a + 1)
         a += 3
-        return {a + i * size: (self.s(a + i * size)[0].rstrip(), self.d[a + i * size + 4:a + (i + 1) * size]) for i in range(n)}
+        return {a + i * size: (self.s(a + i * size)[0].rstrip(), self.d[a + i * size + (4 if self.version <= 3 else 6):a + (i + 1) * size]) for i in range(n)}
 
     def ins(self, a):
         r = Ins()
@@ -110,22 +154,24 @@ class Story:
         op = d[a]
         a += 1
         types = []
-        if op < 0x80:
+        if op == 0xBE and self.version >= 5:
+            name = self.ope.get(d[a])
+            a += 1
+            count = 1
+        elif op < 0x80:
             types = [2 if op & 64 else 1, 2 if op & 32 else 1]
-            name = OP2.get(op & 31)
+            name, count = self.op2.get(op & 31), 0
         elif op < 0xB0:
             types = [op >> 4 & 3]
-            name = OP1.get(op & 15)
+            name, count = self.op1.get(op & 15), 0
         elif op < 0xC0:
-            name = OP0.get(op & 15)
+            name, count = self.op0.get(op & 15), 0
         else:
-            name = (OP2 if op < 0xE0 else OPV).get(op & 31)
-            t = d[a]
-            a += 1
-            for sh in (6, 4, 2, 0):
-                if t >> sh & 3 == 3:
-                    break
-                types.append(t >> sh & 3)
+            name = (self.op2 if op < 0xE0 else self.opv).get(op & 31)
+            count = 2 if name in ("call_vs2", "call_vn2") else 1
+        codes = [d[a + i] >> sh & 3 for i in range(count) for sh in (6, 4, 2, 0)]
+        a += count
+        types += codes[:codes.index(3)] if 3 in codes else codes
         if name is None:
             raise ValueError("bad opcode %02x at %05x" % (op, r.addr))
         r.name, r.args = name, []
@@ -136,10 +182,10 @@ class Story:
             else:
                 r.args.append(("n" if t == 1 else "v", d[a]))
                 a += 1
-        if name in STORE:
+        if name in self.store:
             r.store = d[a]
             a += 1
-        if name in BRANCH:
+        if name in self.branch:
             b = d[a]
             a += 1
             off = b & 63
@@ -159,7 +205,7 @@ class Story:
         n = self.d[a]
         if n > 15:
             raise ValueError("bad routine header at %05x" % a)
-        p, far, out = a + 1 + 2 * n, 0, []
+        p, far, out = a + 1 + (2 * n if self.version <= 4 else 0), 0, []
         while True:
             i = self.ins(p)
             out.append(i)
@@ -179,7 +225,7 @@ class Story:
                 a = self.routine(a)[2]
             except (ValueError, IndexError, struct.error):
                 return False
-            a += a & 1
+            a += -a % self.even
         return True
 
     def code(self):
@@ -187,16 +233,44 @@ class Story:
 
         编译器会在 return 之后留下不可达的指令，遇到时向后找下一个能连续解析的偶数地址。
         """
-        a, out = self.pc - 1, {}
+        a = self.pc - 1 if self.version != 6 else self.routine_addr(self.pc)
+        if self.version > 3:
+            a = self.first_routine(a)
+        out, end = self.scan(a)
+        while self.version > 3:
+            # 入口之前的例程没有扫到时，从最低的调用目标重新开始
+            t = [self.routine_addr(i.args[0][1]) for _, r in out.values() for i in r if i.name in CALLS and i.args[0][0] == "n" and i.args[0][1]]
+            low = min(t)
+            if low >= a:
+                break
+            a = low
+            out, end = self.scan(a)
+        return out, end
+
+    def scan(self, a):
+        out = {}
         while a < self.length:
             try:
                 n, ins, e = self.routine(a)
             except (ValueError, IndexError, struct.error):
-                b = next((b for b in range(a + 2, min(a + 400, self.length), 2) if self.chain(b, 6)), None)
+                b = next((b for b in range(a + self.even, min(a + 400, self.length), self.even) if self.chain(b, 6)), None)
                 if b is None:
                     break
                 a = b
                 continue
             out[a] = (n, ins)
-            a = e + (e & 1)
+            a = e + -e % self.even
         return out, a
+
+    def first_routine(self, a):
+        """入口例程不在代码区开头时，向前找能一直连续解析到入口的最低地址。"""
+        known, b = {a}, a - self.even
+        while b >= self.static and b > a - 60000:
+            try:
+                e = self.routine(b)[2]
+                if e + -e % self.even in known:
+                    known.add(b)
+            except (ValueError, IndexError, struct.error):
+                pass
+            b -= self.even
+        return min(known)

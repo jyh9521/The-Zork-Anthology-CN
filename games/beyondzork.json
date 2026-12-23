@@ -4,8 +4,37 @@
   "title": "Beyond Zork - The Coconut of Quendor",
   "title_zh": "超越佐克：昆多的椰子",
   "title_status": "confirmed",
-  "gog_id": null,
-  "engine": null,
-  "inputs": [],
-  "stage": "not_started"
+  "gog_id": "1207661533",
+  "engine": {
+    "format": "Z-machine",
+    "version": 5,
+    "release": 57,
+    "serial": "871221",
+    "room_global": "96",
+    "name_site": "3b675",
+    "macro_site": "18be0",
+    "word_length": "9",
+    "centered": [
+      "3c601",
+      "3c62a",
+      "3c5bb",
+      "3c5d6",
+      "3ae0e"
+    ]
+  },
+  "inputs": [
+    {
+      "path": "Data/BEYONDZO.DAT",
+      "size": 276480,
+      "sha256": "fbec73412b663ee8272795e9fa528e69c52c49ca942e221259ff088ef4799206",
+      "role": "story"
+    },
+    {
+      "path": "DOSBOX/DOSBox.exe",
+      "size": 3802624,
+      "sha256": "8a7a7fedd222bf985b51191000557f9ee2ffb033be02c6c59594dbbec013cd41",
+      "role": "launcher"
+    }
+  ],
+  "stage": "testing"
 }

@@ -1,4 +1,4 @@
-"""为一部 v3 作品建立或更新译文目录，沿用其他作品里原文完全相同的译文。
+"""为一部作品建立或更新译文目录，沿用其他作品里原文完全相同的译文。
 
 用法: python tools/new_catalog.py <编号> <story 文件> [参考作品 ...]
 
@@ -7,11 +7,10 @@
 import collections
 import difflib
 import hashlib
-import json
 import os
 import sys
 
-from build import LOCALE, ROOT
+import catalog
 from dump_text import inventory
 from zmachine import Story
 
@@ -21,8 +20,8 @@ def sha(t):
 
 
 def load(game):
-    p = os.path.join(LOCALE, game, "strings.json")
-    return json.load(open(p, encoding="utf-8"))["strings"] if os.path.exists(p) else []
+    data = catalog.load(game)
+    return data["strings"] if data else []
 
 
 def rows(story):
@@ -30,7 +29,7 @@ def rows(story):
     inline, high, code = inventory(story)
     where = {i.addr: a for a, (_, r) in code.items() for i in r if i.text is not None}
     out = [("str:%05x" % a, "例程 %05x" % where[a], t) for a, t in sorted(inline.items())]
-    owned = {int.from_bytes(v, "big") * 2 for n in range(1, story.object_count() + 1)
+    owned = {story.string_addr(int.from_bytes(v, "big")) for n in range(1, story.object_count() + 1)
              for _, v in story.obj(n)["props"].values() if len(v) == 2}
     out += [("str:%05x" % a, "物件" if a in owned else "文本表", t) for a, t in sorted(high.items())]
     out += [("obj:%03d" % n, "物件或房间名", story.obj(n)["name"]) for n in range(1, story.object_count() + 1)]
@@ -79,13 +78,14 @@ def main():
     entries, carried = [], 0
     for key, context, text in rows(story):
         e = old.get(key)
-        if e is None or e["source"] != text:
+        if e is None or e["source_sha256"] != sha(text):
             e = {"id": key, "resource": os.path.basename(path), "context": context, "text_role": "other" if key[0] == "o" else "story",
                  "source": text, "source_sha256": sha(text), "target": None, "disposition": "untranslated", "reason": "",
                  "review": "needs_review", "review_source_sha256": ""}
             if known[key[:3]].get(text):
                 e["target"], e["disposition"], e["reason"] = known[key[:3]][text].most_common(1)[0][0]
                 carried += 1
+        e["source"] = text
         entries.append(e)
     unsure = []
     for r in refs:
@@ -99,10 +99,7 @@ def main():
             elif len({t[0] for t in known["str"][e["source"]]}) > 1:
                 unsure.append(e)
     rev = "%s release %d serial %s" % (game, int.from_bytes(data[2:4], "big"), data[18:24].decode())
-    os.makedirs(os.path.join(LOCALE, game), exist_ok=True)
-    with open(os.path.join(LOCALE, game, "strings.json"), "w", encoding="utf-8", newline="\n") as f:
-        f.write('{"schema_version": 1, "locale": "zh-CN", "source_revision": %s, "strings": [\n' % json.dumps(rev))
-        f.write(",\n".join(json.dumps(e, ensure_ascii=False) for e in entries) + "\n]}\n")
+    catalog.save(game, {"source_revision": rev, "strings": entries})
     print("%s: %d 条，本次沿用 %d 条，未翻译 %d 条" % (game, len(entries), carried, sum(e["target"] is None for e in entries)))
     for e in unsure:
         print("  译法不确定: %s %s %r => %s" % (e["id"], e["context"], e["source"], e["target"]))

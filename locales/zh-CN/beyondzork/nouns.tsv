@@ -1,0 +1,341 @@
+# 玩家可以输入的中文名词 → 送进游戏的英文。第一列是英文短语，后面是同义说法，用 | 分隔。
+# —— 通用 ——
+all	全部|所有东西|所有|一切|所有物品|全部东西|全部物品|每样东西
+it	它|那个东西|这个东西|这个|那个
+him	他
+her	她
+them	他们|它们|她们
+me	我|自己|我自己|身体
+hands	手|双手|我的手|手指|拳头
+foot	脚|我的脚|双脚|脚趾|运动鞋
+mouth	嘴|我的嘴|嘴巴
+eyes	眼睛|我的眼睛|双眼
+head	头|我的头|脖子|脑袋
+ground	地面|地|泥土|土地|地上
+floor	地板
+ceiling	天花板|顶棚
+wall	墙|墙壁|岩壁|石壁|石墙
+sky	天空|天|空气
+sun	太阳
+stairs	楼梯|台阶|阶梯|石阶|段台阶
+door	门|房门|门口
+front door	前门|大门|正门
+water	水|水面
+opening	开口|出口|入口
+hole	洞|洞口|凹洞|小凹洞
+corner	角落|墙角
+window	窗户|窗子|窗
+room	房间|屋子
+trail	小路|小径|路
+sound	声音|响声|噪音
+wind	风|微风|阵风
+light	光线
+money	钱|佐克币|硬币|钱币|现金
+direction	方向
+number	数字
+# —— 山丘、农舍与酒馆 ——
+oak	橡树|树根|橡树根
+hill	山坡
+stallion	骏马|马|灰马|灰色骏马
+prince	王子|弗伦王子
+farmhouse	农舍|房子|农家
+sign	招牌|牌子
+hook	钩子
+tavern	酒馆|生锈的提灯酒馆|酒吧
+bandits	强盗|强盗们|匪徒|一伙强盗
+cook	厨师|格罗特|格罗特·克拉奇凯克|克拉奇凯克
+kitchen	厨房
+onion	洋葱|巨大的洋葱|大洋葱
+curtain	帘子|门帘
+cellar	酒窖|地窖|地下室
+cellar door	地窖门|酒窖门|酒窖的门|地窖的门
+cask	木桶|酒桶|桶|酒桶堆|木桶堆
+crates	箱子堆|木箱|木箱堆|板条箱|箱子垛
+bottle	酒瓶|瓶子|葡萄酒|酒
+label	标签|酒标
+skeleton	骷髅|骨架|骨头|尸体
+amulet	护身符
+stars	星星|星形
+swirls	旋涡花纹|花饰
+lantern	提灯|灯|灯笼|生锈的提灯|旧提灯
+switch	开关
+battery	电池
+dagger	匕首|生锈的匕首|刀
+shillelagh	橡木棍|棍子|木棍|棒子
+rat-ant	鼠蚁
+corbies	食尸鸦|乌鸦|鸦群
+snowflake	雪花
+# —— 村庄、教堂与灯塔 ——
+village	村庄|村子|格鲁博村|海滨格鲁博
+sailor	水手|老水手|老人|画家
+easel	画架
+canvas	画布|画|油画|帆船|大帆船
+lighthouse	灯塔
+magick shoppe	魔法店|古老魔法店|商店
+chapel	小教堂|教堂
+chapel door	教堂门|教堂的门|教堂大门
+congregation	会众|信徒|教徒|镇民|村民
+cardinal	主教|红衣主教|图尔博克斯|红衣主教图尔博克斯|图尔博克斯红衣主教
+pew	长椅|教堂长椅|座位
+altar	祭坛
+reliquary	圣物匣|圣物盒|圣物箱|圣物盒
+old woman	老妇人|伊盖尔|老太太|老婆婆|老太婆|老板|老板娘|店主|店员|卖东西的人
+glass case	陈列柜|玻璃柜|柜子|架子
+morgia root	莫尔吉亚根|莫尔吉亚
+morgia bush	莫尔吉亚灌木|灌木|荆棘|灌木丛
+sea	大海|海|海洋|海浪
+wharf	码头|桩子
+sea chest	水手箱|箱子|海员箱|黄铜箱
+lid	盖子|箱盖
+salt	盐块|盐|一点盐
+brine	盐渍|盐水|一片盐渍
+driftwood	浮木|漂流木
+seashells	贝壳窝|贝壳|贝壳堆
+crab	惩戒蟹|螃蟹|蟹
+tiny crown	小王冠|王冠|金王冠
+giant spider	巨型蜘蛛|蜘蛛|大蜘蛛
+dust bunnies	尘土兔|尘土兔们|灰尘兔子|兔子
+dust	灰尘|尘土
+lamphouse	灯室
+shadow	影子|乌格鲁怪|格鲁怪影子
+circlet	圆环|薄膜|泡泡膜
+sphere	水晶球|占卜石|球|灰色的水晶球|灰色水晶球|圆球|球体|灰色球体
+glyph	守护符文|护符文|地上的符文
+runes	发光的符文|发光符文|文字|符文|咒语文字|字
+burin	刻刀
+# —— 符杖、药水与卷轴 ——
+stick	短杖
+rod	权杖
+wand	魔杖
+stave	法杖
+staff	长杖
+cane	手杖|拐杖
+potion	药水|药瓶|药
+clear potion	清澈的药水|清澈药水|透明药水
+gray potion	灰色的药水|灰色药水|灰药水
+milky potion	乳白色的药水|乳白色药水|乳白药水
+cloudy potion	浑浊的药水|浑浊药水
+dark potion	深色的药水|深色药水
+scroll	卷轴
+rumpled scroll	皱巴巴的卷轴|皱巴巴卷轴
+gilt-edged scroll	镀金边的卷轴|镀金边卷轴|金边卷轴
+vellum scroll	犊皮纸卷轴|犊皮卷轴
+crinkly scroll	皱褶的卷轴|皱褶卷轴
+smooth scroll	光滑的卷轴|光滑卷轴
+palimpsest	重写羊皮卷|羊皮卷
+parchment	羊皮纸片|羊皮纸|羊皮纸碎片
+renewal scroll	复原卷轴|更新卷轴|恢复卷轴
+# —— 武器与防具 ——
+sword	剑
+longsword	长剑|精灵剑|精灵长剑|格鲁怪克星
+scabbard	剑鞘|银剑鞘|银鞘
+battleaxe	战斧|斧头|斧子
+spade	铲子|铁锹
+leather tunic	皮衣|皮甲|皮外套
+chain mail	链甲|锁子甲|精灵链甲
+scale mail	鳞甲
+plate mail	板甲
+cloak	斗篷|潜行斗篷|隐身斗篷
+helmet	头盔|菲盔
+ring	戒指|护盾戒指|屏障戒指
+pack	背包|行囊
+sack	麻袋|袋子|粗麻袋
+# —— 森林、苔藓与荒原 ——
+forest	森林|树林|树木
+tree	树|大树
+clover	四叶草|三叶草|四叶三叶草
+hellhound	地狱犬|狗|猎犬
+minx	明克斯|小明克斯
+hunter	猎人|农夫|松露猎人
+hunters	猎人们
+truffle	松露|巧克力松露|巧克力
+footprints	脚印|足迹|痕迹
+snow	雪|积雪
+snowdrift	雪堆
+snow wight	雪怪|雪尸
+cabin	小木屋|木屋
+workbench	工作台
+chemicals	化学药品|化学品|曲颈瓶|蒸馏器
+book	黑色小本子|小本子|本子|日记|书|日记本|黑皮书
+parcel	包裹|邮包
+mailbox	邮箱|信箱
+leaflet	传单
+notice	告示|公告
+card	泡泡糖卡片|卡片|卡
+bridge	桥|绳桥|吊桥
+mist	雾|雾气|浓雾
+moss	苔藓|一片苔藓
+butterfly	蝴蝶
+caterpillar	毛毛虫
+goblet	圣杯|杯子|金杯|酒杯
+rose	罗盘玫瑰|玫瑰花|玫瑰
+rosebush	玫瑰丛|玫瑰花丛
+slug	鼻涕虫|蛞蝓
+bloodworm	血虫
+moor	荒原|沼泽
+quicksand	流沙
+eldritch vapor	诡异的蒸汽|诡异蒸汽|蒸汽|蒸气
+weeds	野草|杂草|野草丛
+dry weed	干枯的野草|干野草|干草
+limp weed	蔫软的野草|蔫野草|斯彭斯草|湿野草
+# —— 阿卡迪与公会 ——
+guild hall	公会大厅|公会|巫师公会
+nymph	宁芙|警告宁芙
+display case	展示柜|展柜
+lucksucker	吸运怪|黑猫|猫|梯凳|梯子|旋转的雨伞
+whistle	哨子|召唤哨|口哨
+hourglass	沙漏
+weapon shop	武器店
+boutique	精品店
+# —— 缆车、弗伦与丛林 ——
+gondola	缆车|空中缆车|吊舱
+conductor	售票员|乘务员
+platform	平台|站台
+support tower	支撑塔|铁塔|塔架
+passengers	乘客|乘客们
+jungle	丛林|热带丛林
+idol	石像|鳄鱼石像|鳄鱼像|神像|偶像
+maw	石像的嘴|石像大嘴|大嘴|石像的大嘴
+crocodile	鳄鱼
+tear	泪滴形的宝石|宝石|鳄鱼之泪|泪滴|珠宝|眼泪
+baby hungus	亨格斯宝宝|小亨格斯|亨格斯幼崽|河马宝宝
+mother hungus	亨格斯妈妈|亨格斯|母亨格斯|河马妈妈
+ghoul	食尸鬼
+umbrella	雨伞|伞|鹦鹉伞|阳伞
+parrot	鹦鹉|伞柄|鹦鹉头
+jar	水晶罐|罐子|瓶罐|泡泡水
+soap	肥皂水|泡泡液|珍珠色液体
+bubble	泡泡|气泡|肥皂泡|悬浮的镜子
+mirror	镜子
+herd	独角兽群
+unicorn	独角兽|小独角兽
+stall	隔栏|马厩隔间|马栏
+stable	马厩
+saddle	鞍子|马鞍
+jewel box	珠宝盒|首饰盒|盒子|宝匣
+horseshoe	马蹄铁|旧马蹄铁
+rabbit's foot	兔脚|幸运兔脚
+doubloon	达布隆金币|金币|达布隆
+garden	花园|皇家花园
+flower beds	花坛|花圃|花朵|花丛|花
+tusk	象牙
+# —— 菲博尔、草原与大陆 ——
+ruins	废墟|遗迹
+plaza	广场|新广场
+arch	拱门|石拱门
+trench	战壕|壕沟
+undead warrior	亡灵战士|战士|亡灵
+youth	少年
+orator	演说家|演讲者
+throng	听众
+crowd	人群|群众
+castle	城堡|宫殿
+field	田野|田地|弗罗岑田野|草原
+scarecrow	稻草人
+corn	玉米|玉米皮
+tornado	龙卷风|旋风|风暴
+thunderclouds	雷雨云|乌云|云
+mayor	市长|格罗普市长|格罗普
+munchkins	小矮人|芒奇金人|小人
+little lady	小个子女士|小女士|矮个子女人
+boot	靴子|巨大的靴子|大靴子
+boulder	巨石|圆石|大石头|石头|岩石
+inscription	铭文|碑文|刻字
+riddle	谜语|谜题
+youth	青春|青年
+lightning	闪电|雷电
+outline	模糊的轮廓|轮廓|模糊轮廓|门的轮廓
+wall of rock	岩石墙
+pterodactyl	翼手龙|翼龙|飞龙
+arrow	箭|箭杆
+wound	伤口|翅膀上的伤
+wing	翅膀
+hurdy-gurdy	手摇风琴|风琴|手摇琴
+crank	摇柄|曲柄|手柄
+dial	刻度盘|旋钮|转盘
+monkey grinder	猴子琴师|猴子|琴师|手摇琴师
+pool	池子|池塘|水池|光之池|青春永驻之池
+puppet	残忍的木偶|木偶
+hemisphere	半球|半球体
+white hemisphere	白色半球|白半球
+black hemisphere	黑色半球|黑半球
+peg	凸榫|小凸起|榫头
+platypus	鸭嘴兽|女王|亚历克西斯
+statue	雕像|塑像|暗格|秘密暗格
+sextant	六分仪|古董六分仪
+morningstar	晨星|公主|晨星公主
+knight	骑士
+black stallion	黑色骏马|黑马
+diary	奥尔坎的日记
+lava	熔岩|岩浆
+dome	圆顶|虹彩圆顶|熔岩圆顶
+crater	火山口
+volcano	火山
+christmas tree	圣诞树
+christmas tree monsters	圣诞树怪|圣诞树怪物|圣诞树们
+ornament	装饰球|银色装饰球|装饰品|彩球
+fish cake	鱼饼
+hell	地狱
+lavender key	薰衣草色钥匙|薰衣草钥匙
+mauve key	淡紫色钥匙|淡紫钥匙
+puce key	紫褐色钥匙|紫褐钥匙
+gray key	灰色钥匙|灰钥匙
+key	钥匙
+diamond	小钻石|钻石
+implementors	实现者|实现者们
+coconut	椰子|昆多的椰子|昆多椰子
+plunder	战利品堆|战利品|宝藏|财宝|宝物
+dorn	多恩兽|多恩
+grue	格鲁怪|格鲁|潜伏的格鲁怪
+vial	小瓶|圣水|小瓶子
+picture of a hand	手的画
+picture of an ear	耳朵的画
+picture of a nose	鼻子的画
+picture of a mouth	嘴巴的画|嘴的画
+picture of an eye	眼睛的画
+picture of a clock	时钟的画|钟的画|时钟
+waterfall	瀑布
+brook	小溪|溪流
+river	河|河流|菲河
+debris	瓦砾|碎片|垃圾
+food	食物|吃的
+monster	怪物|敌人|妖怪
+log	圆木
+river phee	河水
+accardi	阿卡迪
+gurth	古尔斯|古尔斯城
+froon	弗伦|弗伦城
+thriff	斯里夫
+orkan	奥尔坎
+zork	佐克
+# —— 方向（推东西、转刻度盘用） ——
+north	北|北边|北面|北方
+south	南|南边|南面|南方
+east	东|东边|东面|东方
+west	西|西边|西面|西方
+northeast	东北|东北边|东北面|东北方
+northwest	西北|西北边|西北面|西北方
+southeast	东南|东南边|东南面|东南方
+southwest	西南|西南边|西南面|西南方
+up	上|上方
+down	下|下方
+# —— 补充 ——
+phase blade	相位剑|相位刀|相位
+my hand	你的手
+my foot	你的脚
+my head	你的头
+my eyes	你的眼睛
+my mouth	你的嘴
+me	你自己
+sunbeam	阳光|阳光束|日光
+bearskin rug	熊皮地毯|熊皮|地毯
+table	桌子|桌
+glow	光
+corridor of light	光之走廊|走廊
+foothills	山麓|小丘
+guttersnipe	沟鹬
+presence	潜伏的影子
+Accardi	海滨阿卡迪
+horn	独角兽的角|独角|犄角|角
+cauldron	大锅|锅
+fireplace	壁炉|炉火|炉子|火炉

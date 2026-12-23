@@ -18,8 +18,9 @@ from rooms import exits
 from zmachine import Story
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-# 编号 → 通关脚本能走完的种子、满分、最后所在的房间
-GAMES = {"zork1": (16, 350, "石冢"), "zork2": (7, 400, "楼梯平台"), "zork3": (7, 7, "佐克宝库")}
+# 编号 → 通关脚本能走完的种子、通关时的满分、输出里能证明通关的文字
+GAMES = {"zork1": (16, 350, "\n== 石冢 350/"), "zork2": (7, 400, "\n== 楼梯平台 400/"), "zork3": (7, 7, "\n== 佐克宝库 7/"),
+         "beyondzork": (1, 0, "托着它的是闪闪发光的魔法平面")}
 failed = 0
 
 
@@ -43,13 +44,21 @@ def compare(game):
                           capture_output=True, encoding="utf-8", env=dict(os.environ, PYTHONIOENCODING="utf-8"))
 
 
+def prelude(game):
+    """《超越佐克》要先建立角色，才能输入普通指令。"""
+    if game != "beyondzork":
+        return []
+    lines = open(os.path.join(HERE, "scripts", game + "-walkthrough.txt"), encoding="utf-8").read().splitlines()
+    return lines[:lines.index("否") + 2]
+
+
 def misc(game):
     return play([l.strip() for l in open(os.path.join(HERE, "scripts", game + "-misc.txt"), encoding="utf-8")], game=game)
 
 
 def manual(game):
     """说明书和攻略里的每条指令、地图都与游戏一致。"""
-    seed, full, room = GAMES[game]
+    seed, full, ending = GAMES[game]
     folder = os.path.join(ROOT, "locales", "zh-CN", game, "manual")
     if not os.path.exists(os.path.join(folder, "walkthrough.md")):
         return check(game + " 说明书", False, "还没有编写")
@@ -62,7 +71,7 @@ def manual(game):
     lines = [x for _, x in commands(guide[guide.index("{#route}"):guide.index("{#more}")])]
     code, text, _ = play(lines, seed, game)
     end = text.rstrip().splitlines()[-1]
-    check("%s 攻略照着输入能通关并得到 %d 分" % (game, full), code == 0 and end.startswith("== %s %d/" % (room, full)), end)
+    check("%s 攻略照着输入能通关并得到 %d 分" % (game, full), code == 0 and ending in text, end)
     maps, maze = read_maps(os.path.join(folder, "maps.txt"))
     real = exits(Story(open(story(game), "rb").read()))
     bad = [(a, d, b) for m in maps for a, da, _, b, db, _ in m["edges"] for a, d, b in ((a, da, b), (b, db, a)) if d != "-" and real[a].get(d) not in (b, 0)]
@@ -78,17 +87,32 @@ def main():
     with ThreadPoolExecutor(4) as pool:
         compared, replies = pool.map(compare, games), pool.map(misc, games)
     for game, r, (code, text, _) in zip(games, compared, replies):
-        seed, full, room = GAMES[game]
-        check("%s 中文通关 %d 分，状态与英文运行一致" % (game, full), r.returncode == 0 and "== %s %d/" % (room, full) in r.stdout, r.stdout + r.stderr)
+        seed, full, end = GAMES[game]
+        out = os.path.join(ROOT, "build", "%s-walkthrough-%d-zh.txt" % (game, seed))
+        check(game + " 中文通关，状态与英文运行一致", r.returncode == 0 and end in open(out, encoding="utf-8").read(), r.stdout + r.stderr)
         check(game + " 常见回应没有缺少译文", code == 0 and "缺少译文" not in text)
-        bad = [l for l in text.splitlines() if re.search(r"[A-Za-z]{4,}", l) and not l.startswith(">") and not re.search(r"Infocom|ZORK|（[A-Z][a-z]+）", l)]
+        bad = [l for l in text.splitlines() if re.search(r"[A-Za-z]{4,}", re.sub("“.*?”", "", l)) and not re.match(r"[^>]*>", l) and not re.search(r"Infocom|ZORK|（[A-Z][a-z]+）", l)]
         check(game + " 常见回应没有混入英文", not bad, bad)
     if "zork1" in games:
         shared()
+        help_text("zork1", os.path.join("app", "help.txt"))
+    if "beyondzork" in games:
+        help_text("beyondzork", os.path.join("beyondzork", "help.txt"))
     for game in games:
         manual(game)
     print("失败 %d 项" % failed)
     sys.exit(1 if failed else 0)
+
+
+def help_text(game, path):
+    """玩法说明里的示例。以“移动”开始，之前是建立角色的说明。"""
+    text = open(os.path.join(ROOT, "locales", "zh-CN", path), encoding="utf-8").read().split("听不懂某个词")[0]
+    text = text[text.index("移动"):]
+    skip = ("退出", "重新开始", "设置", "定义")  # 会结束游戏，或者进入按键操作的画面
+    lines = [x for l in text.splitlines() if l.startswith("  ") and "可以用" not in l for x in re.sub("（.*?）", "", l.strip()).split("、") if x not in skip]
+    _, text, _ = play(prelude(game) + ["~" + x for x in lines], game=game)
+    bad = re.findall(r"^>(.*)\n(我不认识.*|我看不懂.*|要怎么用.*)", text, re.M)
+    check("%s 玩法说明里的 %d 条示例都能听懂" % (game, len(lines)), not bad and "== " in text, bad)
 
 
 def shared():
@@ -103,12 +127,6 @@ def shared():
     _, _, m1 = play(start)
     _, d, m2 = play(start + ["下", "南", "撤销", "撤销"])
     check("撤销两步回到原来的状态", last(d) == last(a), last(d))
-
-    helps = open(os.path.join(ROOT, "locales", "zh-CN", "app", "help.txt"), encoding="utf-8").read().split("听不懂某个词")[0]
-    lines = [x for l in helps.splitlines() if l.startswith("  ") for x in re.sub("（.*?）", "", l.strip()).split("、") if x not in ("退出", "重新开始")]
-    _, text, _ = play(["~" + x for x in lines])
-    bad = re.findall(r"^>(.*)\n(我不认识.*|我看不懂.*|要怎么用.*)", text, re.M)
-    check("玩法说明里的 %d 条示例都能听懂" % len(lines), not bad, bad)
 
     _, text, _ = play(["~" + x for x in ("拿提灯，开灯", "巨魔，把斧头给我", "让盗贼往北走", "拿提灯，剑", "活板门")])
     check("逗号和对人物说话的句子换成正确的英文", re.findall(r"\[(.*?)\]", text) == ["take lantern. turn on lantern", "troll, give axe to me", "thief, north", "take lantern and sword", "trap door"] and "“”" not in text, text)

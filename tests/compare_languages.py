@@ -4,7 +4,6 @@
 用法: python tests/compare_languages.py <脚本> <种子>
 """
 import os
-import re
 import sys
 
 from run_script import ROOT, game_of, run
@@ -15,14 +14,17 @@ def main():
     script, seed = sys.argv[1], int(sys.argv[2])
     game = game_of(script)
     b = lambda n: os.path.join(ROOT, "build", "%s-%d-%s" % (os.path.basename(script)[:-4], seed, n))
+    log = b("en-script.txt")
+    if os.path.exists(log):
+        os.remove(log)
+    os.environ["ZORK_LOG"] = log
     code = run(script, b("zh.txt"), seed, "zh", b("zh.mem"), game)
+    del os.environ["ZORK_LOG"]
     if code:
         sys.exit("中文运行没有走完，代码 %d" % code)
     zh = open(b("zh.txt"), encoding="utf-8").read()
-    commands = [m.group(1) for m in re.finditer(r"^>.*?   \[(.*)\]$", zh, re.M)]
-    with open(b("en-script.txt"), "w", encoding="utf-8") as f:
-        f.write("\n".join("~" + c for c in commands))
-    code = run(b("en-script.txt"), b("en.txt"), seed, "en", b("en.mem"), game)
+    commands = open(log, encoding="utf-8").read().splitlines()
+    code = run(log, b("en.txt"), seed, "en", b("en.mem"), game)
     if code:
         sys.exit("英文运行没有走完，代码 %d" % code)
     x, y = open(b("zh.mem"), "rb").read(), open(b("en.mem"), "rb").read()

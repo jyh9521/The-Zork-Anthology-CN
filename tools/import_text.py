@@ -2,21 +2,20 @@
 
 用法: python tools/import_text.py <编号> <文件> ...
 
-编号是五位地址，或物件编号。∅ 或空译文表示中文不需要这一段，“=”表示保留原文。
+编号是五位地址，或物件编号。\\n 是换行，\\s 是首尾的空格。∅ 或空译文表示中文不需要这一段，“=”表示保留原文。
 """
-import json
 import os
 import re
 import sys
 
+import catalog
 from build import LOCALE, tsv
 
 
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     game, files = sys.argv[1], sys.argv[2:]
-    path = os.path.join(LOCALE, game, "strings.json")
-    head, data = open(path, encoding="utf-8").readline(), json.load(open(path, encoding="utf-8"))
+    data = catalog.load(game)
     by = {e["id"]: e for e in data["strings"]}
     cpath = os.path.join(LOCALE, game, "classifiers.tsv")
     classifier = {int(r[0]): r[1] for r in tsv(cpath)} if os.path.exists(cpath) else {}
@@ -40,7 +39,7 @@ def main():
                 sys.exit("%s:%d 编号不存在或重复: %s" % (f, n, key))
             seen.add(key)
             e = by[key]
-            text = re.sub(r"\\n", "\n", text)
+            text = text.replace("\\n", "\n").replace("\\s", " ")
             e["reason"] = ""
             if text == "=":
                 e["target"], e["disposition"], e["reason"] = e["source"], "keep_source", "图形或专有名称，保留原文"
@@ -49,9 +48,7 @@ def main():
             else:
                 e["target"], e["disposition"] = text, "translated"
             e["review"], e["review_source_sha256"] = "needs_review", ""
-    with open(path, "w", encoding="utf-8", newline="\n") as f:
-        f.write(head)
-        f.write(",\n".join(json.dumps(e, ensure_ascii=False) for e in data["strings"]) + "\n]}\n")
+    catalog.save(game, data)
     with open(cpath, "w", encoding="utf-8", newline="\n") as f:
         f.write("# 物件编号\t量词\t译名（便于对照）\n")
         for k in sorted(classifier):

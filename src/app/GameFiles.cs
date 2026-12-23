@@ -67,6 +67,12 @@ namespace ZorkCN
                 return s.ReadToEnd();
         }
 
+        /// <summary>有自己的玩法说明时用自己的，否则用共用的。</summary>
+        public static string Help(string id)
+        {
+            return ReadResource(Array.IndexOf(Assembly.GetExecutingAssembly().GetManifestResourceNames(), "help." + id) >= 0 ? "help." + id : "help.txt");
+        }
+
         static InstalledGame Open(LocaleData d, string root, ref string problem)
         {
             string p = Path.Combine(root, d.Info["story"].Replace('/', '\\'));

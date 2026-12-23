@@ -44,7 +44,7 @@ def locale_data(g):
     out = [("H", "id", g["id"]), ("H", "title", g["title_zh"]), ("H", "gog_id", g["gog_id"])]
     for i in g["inputs"]:
         out += [("H", i["role"], i["path"]), ("H", i["role"] + "_sha256", i["sha256"])]
-    for k in ("word_print", "prep_sites"):
+    for k in ("word_print", "prep_sites", "centered", "room_global", "name_site", "macro_site", "word_length"):
         v = g["engine"].get(k)
         if v:
             out.append(("H", k, v if isinstance(v, str) else " ".join(v)))
@@ -60,6 +60,9 @@ def locale_data(g):
     for path in (os.path.join(LOCALE, "parser", "words.tsv"), os.path.join(d, "words.tsv")):
         if os.path.exists(path):  # 单部作品的说法覆盖共用说法
             out += [tuple(r) for r in tsv(path)]
+    if os.path.exists(os.path.join(d, "tables.tsv")):
+        for key, text in tsv(os.path.join(d, "tables.tsv")):
+            out.append(("S", key[1:], esc(text)) if key[0] == "@" else ("M", key, text))
     out += [("T", r[0], r[1]) for r in tsv(os.path.join(d, "nouns.tsv"))]
     for path in (os.path.join(d, "commands.tsv"), os.path.join(LOCALE, "parser", "commands.tsv")):
         if os.path.exists(path):  # 单部作品的指令优先于共用指令
@@ -89,6 +92,9 @@ def main():
         with open(path, "w", encoding="utf-8", newline="\n") as f:
             f.write(locale_data(g))
         res.append("/resource:%s,data.%s" % (path, g["id"]))
+        helps = os.path.join(LOCALE, g["id"], "help.txt")
+        if os.path.exists(helps):  # 操作方式不同的作品有自己的玩法说明
+            res.append("/resource:%s,help.%s" % (helps, g["id"]))
         print("语言数据", os.path.relpath(path, ROOT))
     if "--data" in sys.argv:
         return

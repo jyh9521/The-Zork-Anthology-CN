@@ -876,7 +876,8 @@
    "en": "unicorn",
    "target": "独角兽",
    "games": [
-    "zork2"
+    "zork2",
+    "beyondzork"
    ],
    "status": "confirmed",
    "match": "unicorn"
@@ -1195,7 +1196,8 @@
    "en": "compass rose",
    "target": "罗盘玫瑰",
    "games": [
-    "zork3"
+    "zork3",
+    "beyondzork"
    ],
    "status": "confirmed",
    "match": "compass rose"
@@ -1212,6 +1214,719 @@
    "except": [
     "zork3 str:116b4"
    ]
+  },
+  {
+   "category": "人物",
+   "en": "Implementors",
+   "target": "实现者",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "implementors?"
+  },
+  {
+   "category": "人物",
+   "en": "Y'Gael",
+   "target": "伊盖尔",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "y'gael"
+  },
+  {
+   "category": "人物",
+   "en": "Orkan",
+   "target": "奥尔坎",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "orkan"
+  },
+  {
+   "category": "人物",
+   "en": "Cardinal Toolbox",
+   "target": "红衣主教图尔博克斯",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "cardinal toolbox"
+  },
+  {
+   "category": "人物",
+   "en": "Mayor Grope",
+   "target": "格罗普市长",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "mayor grope"
+  },
+  {
+   "category": "人物",
+   "en": "Thaddium Fzort",
+   "target": "萨迪厄姆·弗佐特",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "thaddium fzort"
+  },
+  {
+   "category": "人物",
+   "en": "Grote Clutchcake",
+   "target": "格罗特·克拉奇凯克",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "clutchcake",
+   "check": "克拉奇凯克"
+  },
+  {
+   "category": "人物",
+   "en": "Prince Foo",
+   "target": "福王子",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "prince foo"
+  },
+  {
+   "category": "人物",
+   "en": "Gustar",
+   "target": "古斯塔",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "gustar"
+  },
+  {
+   "category": "人物",
+   "en": "Kaluzniacki",
+   "target": "卡鲁兹尼亚茨基",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "kaluzniacki"
+  },
+  {
+   "category": "人物",
+   "en": "Entharion",
+   "target": "恩塔里昂",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "entharion"
+  },
+  {
+   "category": "人物",
+   "en": "Y'Syska",
+   "target": "伊西斯卡",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "y'syska"
+  },
+  {
+   "category": "生物",
+   "en": "minx",
+   "target": "明克斯",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "minx"
+  },
+  {
+   "category": "生物",
+   "en": "Heeled One",
+   "target": "鞋跟魔",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "heeled one"
+  },
+  {
+   "category": "生物",
+   "en": "dust bunny",
+   "target": "尘土兔",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "dust bunny|dust bunnies"
+  },
+  {
+   "category": "生物",
+   "en": "corbies",
+   "target": "食尸鸦",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "corbies?"
+  },
+  {
+   "category": "生物",
+   "en": "bloodworm",
+   "target": "血虫",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "bloodworms?"
+  },
+  {
+   "category": "生物",
+   "en": "hungus",
+   "target": "亨格斯",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "hungus(?:es)?"
+  },
+  {
+   "category": "生物",
+   "en": "ur-grue",
+   "target": "乌格鲁怪",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "ur-grues?"
+  },
+  {
+   "category": "生物",
+   "en": "dornbeast",
+   "target": "多恩兽",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "dornbeasts?"
+  },
+  {
+   "category": "生物",
+   "en": "Christmas tree monsters",
+   "target": "圣诞树怪",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "christmas tree monsters?"
+  },
+  {
+   "category": "生物",
+   "en": "warning nymph",
+   "target": "警告宁芙",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "warning nymphs?"
+  },
+  {
+   "category": "生物",
+   "en": "lucksucker",
+   "target": "吸运怪",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "lucksuckers?"
+  },
+  {
+   "category": "生物",
+   "en": "rat-ant",
+   "target": "鼠蚁",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "rat-ants?"
+  },
+  {
+   "category": "生物",
+   "en": "discipline crab",
+   "target": "惩戒蟹",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "discipline crabs?"
+  },
+  {
+   "category": "生物",
+   "en": "hellhound",
+   "target": "地狱犬",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "hellhounds?"
+  },
+  {
+   "category": "生物",
+   "en": "snow wight",
+   "target": "雪怪",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "snow wights?"
+  },
+  {
+   "category": "生物",
+   "en": "guttersnipe",
+   "target": "沟鹬",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "guttersnipes?"
+  },
+  {
+   "category": "生物",
+   "en": "monkey grinder",
+   "target": "猴子琴师",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "monkey grinders?"
+  },
+  {
+   "category": "生物",
+   "en": "brogmoid",
+   "target": "布罗格莫伊德",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "brogmoids?"
+  },
+  {
+   "category": "生物",
+   "en": "pterodactyl",
+   "target": "翼手龙",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "pterodactyls?"
+  },
+  {
+   "category": "地点",
+   "en": "Froon",
+   "target": "弗伦",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "froon"
+  },
+  {
+   "category": "地点",
+   "en": "Thriff",
+   "target": "斯里夫",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "thriff"
+  },
+  {
+   "category": "地点",
+   "en": "Gurth",
+   "target": "古尔斯",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "gurth"
+  },
+  {
+   "category": "地点",
+   "en": "Accardi",
+   "target": "阿卡迪",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "accardi"
+  },
+  {
+   "category": "地点",
+   "en": "Grubbo",
+   "target": "格鲁博",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "grubbo"
+  },
+  {
+   "category": "地点",
+   "en": "Mizniaport",
+   "target": "米兹尼亚港",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "mizniaport"
+  },
+  {
+   "category": "地点",
+   "en": "Miznia",
+   "target": "米兹尼亚",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "miznia"
+  },
+  {
+   "category": "地点",
+   "en": "Pheebor",
+   "target": "菲博尔",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "pheebor"
+  },
+  {
+   "category": "地点",
+   "en": "Borphee",
+   "target": "博菲",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "borphee"
+  },
+  {
+   "category": "地点",
+   "en": "Fields of Frotzen",
+   "target": "弗罗岑田野",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "fields of frotzen"
+  },
+  {
+   "category": "地点",
+   "en": "Southern Mithicus",
+   "target": "南米西库斯",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "mithicus",
+   "check": "米西库斯"
+  },
+  {
+   "category": "地点",
+   "en": "Antharia",
+   "target": "安塔里亚",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "antharian?"
+  },
+  {
+   "category": "地点",
+   "en": "granola mines",
+   "target": "格兰诺拉矿场",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "granola mines?"
+  },
+  {
+   "category": "地点",
+   "en": "Egreth",
+   "target": "埃格雷斯",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "egreth"
+  },
+  {
+   "category": "地点",
+   "en": "Mareilon",
+   "target": "梅雷隆",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "mareilon"
+  },
+  {
+   "category": "地点",
+   "en": "Pool of Eternal Youth",
+   "target": "青春永驻之池",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "pool of eternal youth"
+  },
+  {
+   "category": "地点",
+   "en": "Ye Olde Magick Shoppe",
+   "target": "古老魔法店",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "ye olde magick shoppe"
+  },
+  {
+   "category": "地点",
+   "en": "Rusty Lantern",
+   "target": "生锈的提灯",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "rusty lantern"
+  },
+  {
+   "category": "地点",
+   "en": "Jungle Skyway",
+   "target": "丛林空中缆车",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "jungle skyway"
+  },
+  {
+   "category": "地点",
+   "en": "Zeno's Bridge",
+   "target": "芝诺之桥",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "zeno's bridge"
+  },
+  {
+   "category": "地点",
+   "en": "Atrii",
+   "target": "阿特里",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "atrii"
+  },
+  {
+   "category": "地点",
+   "en": "Plane of Transinfinite Splendor",
+   "target": "超无限辉煌位面",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "plane of transinfinite splendor"
+  },
+  {
+   "category": "机构",
+   "en": "Guild of Enchanters",
+   "target": "巫师公会",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "guild of enchanters",
+   "check": "公会"
+  },
+  {
+   "category": "物品",
+   "en": "Coconut of Quendor",
+   "target": "昆多的椰子",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "coconut of quendor"
+  },
+  {
+   "category": "物品",
+   "en": "Crocodile's Tear",
+   "target": "鳄鱼之泪",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "crocodile's tear"
+  },
+  {
+   "category": "物品",
+   "en": "Glyph of Warding",
+   "target": "守护符文",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "glyph of warding"
+  },
+  {
+   "category": "物品",
+   "en": "spenseweed",
+   "target": "斯彭斯草",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "spenseweed"
+  },
+  {
+   "category": "物品",
+   "en": "Pheehelm",
+   "target": "菲盔",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "pheehelm"
+  },
+  {
+   "category": "物品",
+   "en": "morgia",
+   "target": "莫尔吉亚",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "morgia"
+  },
+  {
+   "category": "物品",
+   "en": "phase blade",
+   "target": "相位剑",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "phase blade"
+  },
+  {
+   "category": "物品",
+   "en": "Morningstar",
+   "target": "晨星",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "morningstar"
+  },
+  {
+   "category": "物品",
+   "en": "Grueslayer",
+   "target": "格鲁怪克星",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "grueslayer"
+  },
+  {
+   "category": "物品",
+   "en": "stave",
+   "target": "法杖",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "staves?"
+  },
+  {
+   "category": "单位",
+   "en": "bloit",
+   "target": "布洛特",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "bloits?"
+  },
+  {
+   "category": "咒语",
+   "en": "REZROV",
+   "target": "瑞兹罗夫",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "rezrov"
+  },
+  {
+   "category": "咒语",
+   "en": "ZIFMIA",
+   "target": "齐夫米亚",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "zifmia"
+  },
+  {
+   "category": "咒语",
+   "en": "girgol",
+   "target": "吉尔戈尔",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "girgol"
+  },
+  {
+   "category": "咒语",
+   "en": "cleesh",
+   "target": "克利什",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "cleesh"
+  },
+  {
+   "category": "咒语",
+   "en": "espnis",
+   "target": "埃斯普尼斯",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "espnis"
+  },
+  {
+   "category": "咒语",
+   "en": "guncho",
+   "target": "冈乔",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "guncho"
   }
  ]
 }

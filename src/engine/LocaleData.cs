@@ -17,7 +17,12 @@ namespace ZorkCN
         public readonly Dictionary<string, string> Nouns = new Dictionary<string, string>();
         public readonly List<KeyValuePair<string, string>> Commands = new List<KeyValuePair<string, string>>();
         public readonly List<KeyValuePair<Regex, string>> Rewrites = new List<KeyValuePair<Regex, string>>();
+        /// <summary>游戏存在内存里的文字（卷轴名、属性名等），英文小写 → 中文。</summary>
+        public readonly Dictionary<string, string> Tables = new Dictionary<string, string>();
         public readonly HashSet<int> PrepSites = new HashSet<int>();
+
+        /// <summary>按英文宽度居中的打印位置。</summary>
+        public readonly HashSet<int> Centered = new HashSet<int>();
 
         public static LocaleData Parse(string text)
         {
@@ -33,6 +38,7 @@ namespace ZorkCN
                     case "O": d.Objects[int.Parse(f[1])] = new[] { f[2], f[3] }; break;
                     case "V": case "N": d.Words[f[1]] = f[2]; break;
                     case "P": d.Preps[f[1]] = f[2]; break;
+                    case "M": d.Tables[f[1]] = f[2]; break;
                     case "T": foreach (string z in f[2].Split('|')) d.Nouns[z] = f[1]; break;
                     case "C": d.Commands.Add(new KeyValuePair<string, string>(f[1], f[2])); break;
                     case "R": d.Rewrites.Add(new KeyValuePair<Regex, string>(new Regex(f[1], RegexOptions.CultureInvariant), f[2])); break;
@@ -42,8 +48,13 @@ namespace ZorkCN
             string sites;
             if (d.Info.TryGetValue("prep_sites", out sites))
                 foreach (string s in sites.Split(' ')) d.PrepSites.Add(Convert.ToInt32(s, 16));
+            if (d.Info.TryGetValue("centered", out sites))
+                foreach (string s in sites.Split(' ')) d.Centered.Add(Convert.ToInt32(s, 16));
             return d;
         }
+
+        /// <summary>界面自己用的文字。</summary>
+        public string Label(string key) { string s; return Tables.TryGetValue(key, out s) ? s : key; }
 
         static string Unescape(string s)
         {

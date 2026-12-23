@@ -17,6 +17,9 @@ namespace ZorkCN
         readonly TextBox input = new TextBox();
         readonly Label place = new Label(), score = new Label(), prompt = new Label();
         readonly Panel inputRow = new Panel(), pageFrame = new Panel();
+        /// <summary>带上部窗口的作品用它显示地图和菜单，此时不显示普通的状态栏。</summary>
+        readonly ScreenView view;
+        readonly Label keyHint = new Label();
         readonly List<string> history = new List<string>();
         ToolStripMenuItem english, transcriptItem;
         int historyAt;
@@ -32,11 +35,12 @@ namespace ZorkCN
             catch (DllNotFoundException) { }
             catch (EntryPointNotFoundException) { }
             folder = GameFiles.SaveFolder(game.Id);
+            if (game.Story[0] > 3) view = new ScreenView { Dock = DockStyle.Top, Height = 0, Clicked = ViewClicked, Scrolled = delegate(int d) { ScrollPanel(d > 0 ? 0x81 : 0x82); } };
             Text = game.Title;
             BackColor = Theme.Page;
             StartPosition = FormStartPosition.CenterScreen;
             AutoScaleMode = AutoScaleMode.None;
-            ClientSize = new Size(Dpi(940), Dpi(680));
+            ClientSize = new Size(Dpi(view == null ? 940 : 1000), Dpi(view == null ? 680 : 760));
             MinimumSize = new Size(Dpi(520), Dpi(380));
             KeyPreview = true;
             foreach (string f in Directory.GetFiles(game.Root, "goggame-*.ico"))
@@ -54,7 +58,7 @@ namespace ZorkCN
             page.HideSelection = true;
             page.TabStop = false;
             page.ImeMode = ImeMode.Disable;
-            page.KeyPress += delegate(object o, KeyPressEventArgs e) { input.Focus(); if (e.KeyChar >= ' ') { input.AppendText(e.KeyChar.ToString()); e.Handled = true; } };
+            page.KeyPress += delegate(object o, KeyPressEventArgs e) { if (KeyMode) return; input.Focus(); if (e.KeyChar >= ' ') { input.AppendText(e.KeyChar.ToString()); e.Handled = true; } };
             pageFrame.Dock = DockStyle.Fill;
             pageFrame.Padding = new Padding(Dpi(28), Dpi(14), Dpi(6), Dpi(8));
             pageFrame.Controls.Add(page);
@@ -72,6 +76,12 @@ namespace ZorkCN
             input.KeyDown += InputKeyDown;
             inputRow.Dock = DockStyle.Bottom;
             inputRow.BackColor = Theme.Bar;
+            keyHint.Text = "按键盘上的键操作";
+            keyHint.Dock = DockStyle.Fill;
+            keyHint.ForeColor = Theme.Dim;
+            keyHint.TextAlign = ContentAlignment.MiddleLeft;
+            keyHint.Visible = false;
+            inputRow.Controls.Add(keyHint);
             inputRow.Controls.Add(input);
             inputRow.Controls.Add(prompt);
             inputRow.Resize += delegate { PlaceInput(); };
@@ -96,7 +106,7 @@ namespace ZorkCN
             Controls.Add(pageFrame);
             Controls.Add(inputRow);
             Controls.Add(line);
-            Controls.Add(status);
+            if (view != null) Controls.Add(view); else Controls.Add(status);
             Controls.Add(menu);
             MainMenuStrip = menu;
             LoadSettings();
@@ -128,12 +138,13 @@ namespace ZorkCN
             catch (EntryPointNotFoundException) { }
         }
 
-        /// <summary>--play 用：除了普通指令，还支持 !F1、!F2 和 !+。</summary>
+        /// <summary>--play 用：除了普通指令，还支持 !F1、!F2、!+ 和“@key 编号”。</summary>
         public void Play(string line)
         {
             if (line == "!F1") ShowHelp();
             else if (line == "!F2") ToggleEnglish();
             else if (line == "!+") Zoom(1);
+            else if (line.StartsWith("@key ")) foreach (string k in line.Substring(5).Split(' ')) SendKey(int.Parse(k));
             else Command(line);
         }
 
@@ -141,8 +152,9 @@ namespace ZorkCN
         {
             var m = new MenuStrip { Renderer = new ToolStripProfessionalRenderer(new Theme.MenuColors()) { RoundedEdges = false }, BackColor = Theme.Bar, ForeColor = Theme.Text, Font = new Font(Theme.Face, 9) };
             ToolStripMenuItem g = TopMenu(m, "游戏(&G)"), v = TopMenu(m, "显示(&V)"), h = TopMenu(m, "帮助(&H)");
-            Item(g, "保存(&S)…", Keys.F5, "F5", delegate { Command("保存"); });
-            Item(g, "读取(&L)…", Keys.F9, "F9", delegate { Command("读取"); });
+            bool keys = game != null && game.Story[0] > 3;  // 这些作品自己使用功能键
+            Item(g, "保存(&S)…", keys ? Keys.Control | Keys.S : Keys.F5, keys ? "Ctrl+S" : "F5", delegate { Command("保存"); });
+            Item(g, "读取(&L)…", keys ? Keys.Control | Keys.L : Keys.F9, keys ? "Ctrl+L" : "F9", delegate { Command("读取"); });
             Item(g, "撤销一步(&U)", Keys.Control | Keys.Z, "Ctrl+Z", delegate { Command("撤销"); });
             g.DropDownItems.Add(new ToolStripSeparator());
             transcriptItem = Item(g, "记录抄本(&T)", Keys.None, null, delegate { Transcript(transcript == null); });
@@ -153,8 +165,8 @@ namespace ZorkCN
             Item(v, "放大文字(&I)", Keys.Control | Keys.Oemplus, "Ctrl+加号", delegate { Zoom(1); });
             Item(v, "缩小文字(&O)", Keys.Control | Keys.OemMinus, "Ctrl+减号", delegate { Zoom(-1); });
             v.DropDownItems.Add(new ToolStripSeparator());
-            english = Item(v, "显示英文原文(&E)", Keys.F2, "F2", delegate { ToggleEnglish(); });
-            Item(h, "玩法说明(&H)", Keys.F1, "F1", delegate { ShowHelp(); });
+            english = Item(v, "显示英文原文(&E)", keys ? Keys.Control | Keys.E : Keys.F2, keys ? "Ctrl+E" : "F2", delegate { ToggleEnglish(); });
+            Item(h, "玩法说明(&H)", keys ? Keys.Control | Keys.H : Keys.F1, keys ? "Ctrl+H" : "F1", delegate { ShowHelp(); });
             string manual = game == null ? null : Path.Combine(game.Root, "manual-zh-CN.pdf");
             if (File.Exists(manual)) Item(h, "说明书(&M)", Keys.None, null, delegate { OpenManual(manual); });
             Item(h, "关于(&A)", Keys.None, null, delegate { About(); });
@@ -191,19 +203,88 @@ namespace ZorkCN
             session.RestoreRequested = Restore;
             session.TranscriptChanged = Transcript;
             page.Clear();
+            if (view != null) view.Attach(session.Screen);
             over = false;
             dirty = false;
             Step(null);
-            if (!english.Checked) Write("输入中文指令，例如“打开邮箱”“往北走”。按 F1 查看玩法说明\n\n", Theme.Dim, FontStyle.Regular);
+            if (!english.Checked) Write(view == null ? "输入中文指令，例如“打开邮箱”“往北走”。按 F1 查看玩法说明\n\n" : "输入中文指令。按 Ctrl+H 查看玩法说明\n\n", Theme.Dim, FontStyle.Regular);
         }
 
         /// <summary>执行一条指令，界面按钮和输入框共用。</summary>
         public void Command(string text)
         {
             if (over) { if (text.Length == 0) NewGame(); return; }
+            if (KeyMode) return;
             if (text.Length > 0) Write("＞" + text + "\n", Theme.Typed, FontStyle.Regular);
             Step(text);
         }
+
+        bool KeyMode { get { return session != null && session.State == ZState.WaitingKey; } }
+
+        /// <summary>等待单个按键时直接交给游戏；等待输入指令时，功能键用来结束输入。</summary>
+        void SendKey(int zscii)
+        {
+            if (over || session == null) return;
+            int start = page.TextLength;
+            if (KeyMode) session.Key(zscii);
+            else if (session.State == ZState.WaitingInput) session.Terminate(zscii);
+            else return;
+            dirty = true;
+            Refresh(null, start);
+        }
+
+        void ViewClicked(int col, int row, bool twice)
+        {
+            if (over || session == null) return;
+            session.Mouse(col, row);
+            SendKey(twice ? 0xfd : 0xfe);
+            input.Focus();
+        }
+
+        void ScrollPanel(int zscii) { if (view != null && !KeyMode) SendKey(zscii); }
+
+        /// <summary>键盘按键对应的 ZSCII 编号，不处理的返回 0。</summary>
+        int GameKey(Keys key)
+        {
+            if (view == null || over) return 0;
+            if (key >= Keys.F1 && key <= Keys.F10) return 0x85 + (key - Keys.F1);
+            if (key >= Keys.NumPad0 && key <= Keys.NumPad9 && (KeyMode || input.TextLength == 0)) return 0x91 + (key - Keys.NumPad0);
+            if (key == (Keys.Control | Keys.Up)) return 0x81;
+            if (key == (Keys.Control | Keys.Down)) return 0x82;
+            if (session != null && session.EditingMacro && key == Keys.Up) return 0x81;
+            if (session != null && session.EditingMacro && key == Keys.Down) return 0x82;
+            if (!KeyMode) return 0;
+            switch (key)
+            {
+                case Keys.Up: return 0x81;
+                case Keys.Down: return 0x82;
+                case Keys.Left: return 0x83;
+                case Keys.Right: return 0x84;
+                case Keys.Enter: return 13;
+                case Keys.Escape: return 27;
+                case Keys.Back: case Keys.Delete: return 8;
+                case Keys.Space: return 32;
+                case Keys.Add: case Keys.Oemplus: case Keys.Shift | Keys.Oemplus: return '+';
+                case Keys.Subtract: case Keys.OemMinus: return '-';
+            }
+            if (key >= Keys.A && key <= Keys.Z) return 'a' + (key - Keys.A);
+            if (key >= Keys.D0 && key <= Keys.D9) return '0' + (key - Keys.D0);
+            return 0;
+        }
+
+        /// <summary>按游戏当前的要求切换输入框和按键提示，并重画上部窗口。</summary>
+        void Arrange()
+        {
+            if (session == null || view == null) return;
+            bool key = KeyMode;
+            input.Visible = !key;
+            keyHint.Visible = key;
+            if (key) ActiveControl = null;
+            view.Height = view.Fit(view.Width, (ClientSize.Height - inputRow.Height) * 2 / 3);
+            view.Invalidate();
+        }
+
+        protected override void OnResize(EventArgs e) { base.OnResize(e); Arrange(); }
 
         void Step(string text)
         {
@@ -215,7 +296,13 @@ namespace ZorkCN
                 if (reply != null) Write(reply + "\n\n", Theme.Dim, FontStyle.Regular);
                 else dirty = true;
             }
+            Refresh(reply, start);
+        }
+
+        void Refresh(string reply, int start)
+        {
             if (reply == null) Show(session.Run());
+            Arrange();
             place.Text = session.Location;
             score.Text = session.Text.English ? "Score " + session.Score + "    Moves " + session.Moves : "得分 " + session.Score + "    步数 " + session.Moves;
             if (session.State == ZState.Finished)
@@ -230,6 +317,7 @@ namespace ZorkCN
         /// <summary>输出游戏文本：房间名用强调色，去掉末尾的提示符。</summary>
         void Show(string text)
         {
+            if (view != null) { ShowStyled(text); return; }
             text = text.TrimEnd();
             if (text.EndsWith(">")) text = text.Substring(0, text.Length - 1).TrimEnd();
             string room = session.Location;
@@ -242,6 +330,30 @@ namespace ZorkCN
             }
             Write("\n\n", Theme.Text, FontStyle.Regular);
         }
+
+        /// <summary>带样式标记的文本：粗体和反白用强调色加粗，斜体（原版显示为下划线）只换颜色。</summary>
+        void ShowStyled(string text)
+        {
+            int end = text.Length;
+            while (end > 0 && (char.IsWhiteSpace(text[end - 1]) || text[end - 1] == '>' || Mark(text[end - 1]))) end--;
+            int style = 0, at = 0;
+            bool any = false;
+            for (int i = 0; i <= end; i++)
+            {
+                if (i < end && !Mark(text[i])) continue;
+                string part = text.Substring(at, i - at);
+                if (!any) part = part.TrimStart('\n');
+                if (part.Length > 0)
+                {
+                    any = true;
+                    Write(part, (style & 3) != 0 ? Theme.Brass : (style & 4) != 0 ? Theme.Accent : Theme.Text, (style & 3) != 0 ? FontStyle.Bold : FontStyle.Regular);
+                }
+                if (i < end) style = text[i] - GameSession.StyleBase;
+                at = i + 1;
+            }
+            if (any) Write("\n\n", Theme.Text, FontStyle.Regular);
+        }
+        static bool Mark(char c) { return c >= GameSession.StyleBase && c < GameSession.StyleBase + 16; }
 
         void Write(string s, Color color, FontStyle style)
         {
@@ -296,6 +408,8 @@ namespace ZorkCN
 
         protected override bool ProcessCmdKey(ref Message msg, Keys key)
         {
+            int z = GameKey(key);
+            if (z != 0) { SendKey(z); return true; }
             if (key == (Keys.Control | Keys.Add)) { Zoom(1); return true; }
             if (key == (Keys.Control | Keys.Subtract)) { Zoom(-1); return true; }
             return base.ProcessCmdKey(ref msg, key);
@@ -341,7 +455,7 @@ namespace ZorkCN
         {
             english.Checked = !english.Checked;
             session.Text.English = english.Checked;
-            Command(english.Checked ? "look" : "看");
+            if (!KeyMode) Command(english.Checked ? "look" : "看");
         }
 
         bool Save(byte[] data)
@@ -412,7 +526,7 @@ namespace ZorkCN
         {
             using (var f = new Form { Text = "玩法说明", ClientSize = new Size(Dpi(680), Dpi(640)), StartPosition = FormStartPosition.CenterParent, BackColor = Theme.Page, MinimizeBox = false, MaximizeBox = false, ShowInTaskbar = false, ShowIcon = false, KeyPreview = true })
             {
-                var t = new RichTextBox { Dock = DockStyle.Fill, ReadOnly = true, LanguageOption = 0, BorderStyle = BorderStyle.None, BackColor = Theme.Page, ForeColor = Theme.Text, Font = new Font(Theme.Face, 11), Text = GameFiles.ReadResource("help.txt") };
+                var t = new RichTextBox { Dock = DockStyle.Fill, ReadOnly = true, LanguageOption = 0, BorderStyle = BorderStyle.None, BackColor = Theme.Page, ForeColor = Theme.Text, Font = new Font(Theme.Face, 11), Text = GameFiles.Help(game.Id) };
                 t.HandleCreated += delegate { Darken(t); };
                 f.HandleCreated += delegate { DarkTitle(f); };
                 var p = new Panel { Dock = DockStyle.Fill, Padding = new Padding(Dpi(24), Dpi(18), Dpi(6), Dpi(12)) };
@@ -446,7 +560,7 @@ namespace ZorkCN
 
         void About()
         {
-            MessageBox.Show(this, game.Title + "\n简体中文版 " + Application.ProductVersion + "\n\n原作 © 1981–1983 Infocom\n本程序读取已安装的 GOG 版游戏文件，不修改它们。\n\nhttps://github.com/jyh9521/The-Zork-Anthology-CN", "关于", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            MessageBox.Show(this, game.Title + "\n简体中文版 " + Application.ProductVersion + "\n\n原作 © Infocom\n本程序读取已安装的 GOG 版游戏文件，不修改它们。\n\nhttps://github.com/jyh9521/The-Zork-Anthology-CN", "关于", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         bool Discard(string what)
@@ -473,7 +587,7 @@ namespace ZorkCN
                 int w, h;
                 if (f.Length < 3 || !float.TryParse(f[0], NumberStyles.Float, CultureInfo.InvariantCulture, out s) || !int.TryParse(f[1], out w) || !int.TryParse(f[2], out h)) return;
                 size = Math.Max(9, Math.Min(26, s));
-                Rectangle area = Screen.PrimaryScreen.WorkingArea;
+                Rectangle area = System.Windows.Forms.Screen.PrimaryScreen.WorkingArea;
                 Size = new Size(Math.Min(w, area.Width), Math.Min(h, area.Height));
             }
             catch (IOException) { }

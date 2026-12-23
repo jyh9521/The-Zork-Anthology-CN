@@ -177,6 +177,8 @@ namespace ZorkCN
                     if (n < 0) return null;
                     r.Add(new Token { Word = n.ToString(), Chinese = n.ToString() });
                 }
+                else if (w == "{W}" || w == "\"{W}\"")
+                    r.Add(new Token { Word = w.Replace("{W}", m.Groups["W"].Value.Trim()) });
                 else if (w[0] == '{')
                 {
                     List<Token> n = Noun(m.Groups[w.Substring(1, 1)].Value);

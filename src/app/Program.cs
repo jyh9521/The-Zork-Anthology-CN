@@ -25,7 +25,7 @@ namespace ZorkCN
             InstalledGame g = GameFiles.Find(root, out problem);
             if (g == null)
             {
-                MessageBox.Show(problem ?? "没有找到支持的游戏。\n请先在 GOG GALAXY 中安装《Zork I》，再运行本程序。", "佐克选集简体中文版", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(problem ?? "没有找到支持的游戏。\n请先在 GOG GALAXY 中安装 Zork Anthology 里的任意一部作品，再运行本程序。", "佐克选集简体中文版", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
             var f = new MainForm(g);

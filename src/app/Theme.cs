@@ -12,6 +12,7 @@ namespace ZorkCN
         public static readonly Color Dim = Color.FromArgb(0x9c, 0xa1, 0xa3);
         public static readonly Color Brass = Color.FromArgb(0xe0, 0xac, 0x4e);
         public static readonly Color Typed = Color.FromArgb(0x8c, 0xc7, 0xb5);
+        public static readonly Color Accent = Color.FromArgb(0xf0, 0xd0, 0x8c);
         public const string Face = "Microsoft YaHei UI";
 
         public sealed class MenuColors : ProfessionalColorTable

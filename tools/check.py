@@ -10,7 +10,8 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from build import LOCALE, ROOT, games, tsv
+import catalog
+from build import LOCALE, OUT, ROOT, games, tsv
 
 errors = []
 
@@ -49,12 +50,23 @@ def main():
         if g["stage"] == "not_started":
             continue
         d = os.path.join(LOCALE, g["id"])
-        catalog = os.path.join(d, "strings.json")
-        strings = json.load(open(catalog, encoding="utf-8"))["strings"]
-        n = glossary_check(g, strings, terms)
-        r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "baseline", "validate_catalog.py"), "--release", catalog],
+        data = catalog.load(g["id"])
+        strings = data["strings"]
+        path = catalog.path(g["id"])
+        n = 0
+        if "source" not in strings[0]:
+            print("%s: 没有本地原文，跳过对照原文的检查。先运行 tools/new_catalog.py 取出原文" % g["id"])
+        else:
+            n = glossary_check(g, strings, terms)
+            if g["id"] in catalog.NO_SOURCE:
+                if '"source":' in open(path, encoding="utf-8").read():
+                    errors.append("%s 的英文原文不能提交" % g["id"])
+                path = os.path.join(OUT, "source", g["id"] + "-merged.json")  # 校验程序需要原文，合并成不提交的临时文件
+                with open(path, "w", encoding="utf-8") as f:
+                    json.dump(data, f, ensure_ascii=False)
+        r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "baseline", "validate_catalog.py"), "--release", path],
                            capture_output=True, encoding="utf-8", env=dict(os.environ, PYTHONIOENCODING="utf-8"))
-        if r.returncode:
+        if r.returncode and "source" in strings[0]:
             errors.append(r.stdout + r.stderr)
         count = {}
         for row in tsv(os.path.join(d, "nouns.tsv")):
