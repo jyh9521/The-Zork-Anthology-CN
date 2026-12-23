@@ -67,6 +67,7 @@ def inline(s, pages):
     return re.sub(r"\[\[(\w+)\]\]", lambda m: str(pages.get(m.group(1), 0)), s)
 
 
+HOME = "https://blog.blfy.cc/"
 COMPASS = {"n": (0, -1), "s": (0, 1), "e": (1, 0), "w": (-1, 0), "ne": (1, -1), "nw": (-1, -1), "se": (1, 1), "sw": (-1, 1)}
 CHINESE = {"n": "北", "s": "南", "e": "东", "w": "西", "ne": "东北", "nw": "西北", "se": "东南", "sw": "西南", "u": "上", "d": "下", "in": "进", "out": "出"}
 
@@ -220,7 +221,8 @@ def body(text, folder, pages):
             to(None)
             out.append("<p>%s</p>" % t(line))
     to(None)
-    page = '<div class="cover">%s</div>' % svg("cover.svg") + "\n".join(out) + "</section>"
+    credit = '<p class="credit">翻译 &amp; 制作：<a href="%s">伯翎飞云</a></p>' % HOME
+    page = '<div class="cover">%s%s</div>' % (svg("cover.svg"), credit) + "\n".join(out) + "</section>"
     # 短的对话框不拆到两栏
     return re.sub(r'<div class="play">(.*?)</div>', lambda m: m.group(0).replace('"play"', '"play short"') if m.group(1).count("\n") < 8 else m.group(0), page, flags=re.S)
 
@@ -266,11 +268,14 @@ def main():
         with pymupdf.open(pdf) as d:
             new = {k: v["page"] + 1 for k, v in d.resolve_names().items()}
             count = len(d)
+            credited = any(k.get("uri") == HOME for k in d[0].get_links())
         if new == pages:
             break
         pages = new
     else:
         sys.exit("页码没有稳定下来")
+    if not credited:
+        sys.exit("第一页没有作者链接")
     print(os.path.relpath(pdf, ROOT), count, "页", os.path.getsize(pdf) // 1024, "KB", pages)
 
 

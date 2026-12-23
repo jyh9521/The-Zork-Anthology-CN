@@ -9,6 +9,8 @@ html { font: 9.3pt/1.72 "Microsoft YaHei", sans-serif; color: #24211d; }
 body { margin: 0; }
 .cover { page: cover; position: relative; width: 7.25in; height: 9in; break-after: page; overflow: hidden; z-index: 2; }
 .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cover .credit { position: absolute; left: 0; right: 0; bottom: 0.14in; margin: 0; text-align: center; font-size: 0.14in; line-height: 1.5; color: #fff; }
+.cover .credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 section { break-before: page; columns: 2; column-gap: 0.32in; }
 section.flow { break-before: auto; margin-top: 7mm; }
 h1 { font-size: 15pt; line-height: 1.3; margin: 0 0 3mm; column-span: all; padding-bottom: 1.6mm; border-bottom: 1.5pt solid #24211d; }
