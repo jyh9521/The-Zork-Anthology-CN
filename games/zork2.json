@@ -3,9 +3,32 @@
   "number": 2,
   "title": "Zork II - The Wizard of Frobozz",
   "title_zh": "佐克II：弗罗博兹的巫师",
-  "title_status": "proposed",
-  "gog_id": null,
-  "engine": null,
-  "inputs": [],
-  "stage": "not_started"
+  "title_status": "confirmed",
+  "gog_id": "1207661503",
+  "engine": {
+    "format": "Z-machine",
+    "version": 3,
+    "release": 48,
+    "serial": "840904",
+    "word_print": "5fca",
+    "prep_sites": [
+      "06381",
+      "06480"
+    ]
+  },
+  "inputs": [
+    {
+      "path": "DATA/ZORK2.DAT",
+      "size": 92160,
+      "sha256": "abf145d22371f825f13388587d92632bcde90582698f774b896b123a90e1fb1e",
+      "role": "story"
+    },
+    {
+      "path": "DOSBOX/DOSBox.exe",
+      "size": 3802624,
+      "sha256": "8a7a7fedd222bf985b51191000557f9ee2ffb033be02c6c59594dbbec013cd41",
+      "role": "launcher"
+    }
+  ],
+  "stage": "testing"
 }

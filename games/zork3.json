@@ -3,9 +3,32 @@
   "number": 3,
   "title": "Zork III - The Dungeon Master",
   "title_zh": "佐克III：地下城主",
-  "title_status": "proposed",
-  "gog_id": null,
-  "engine": null,
-  "inputs": [],
+  "title_status": "confirmed",
+  "gog_id": "1207661513",
+  "engine": {
+    "format": "Z-machine",
+    "version": 3,
+    "release": 17,
+    "serial": "840727",
+    "word_print": "53f6",
+    "prep_sites": [
+      "0577b",
+      "05875"
+    ]
+  },
+  "inputs": [
+    {
+      "path": "DATA/ZORK3.DAT",
+      "size": 92160,
+      "sha256": "dce7e6f757fb8379dea9da9c13cdda5412ba03fa9b70d79fb6b8c7faf5970692",
+      "role": "story"
+    },
+    {
+      "path": "DOSBOX/DOSBox.exe",
+      "size": 3802624,
+      "sha256": "8a7a7fedd222bf985b51191000557f9ee2ffb033be02c6c59594dbbec013cd41",
+      "role": "launcher"
+    }
+  ],
   "stage": "not_started"
 }

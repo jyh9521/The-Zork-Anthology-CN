@@ -1,0 +1,173 @@
+# 玩家可以输入的中文名词 → 送进游戏的英文。第一列是英文短语，后面是同义说法，用 | 分隔。
+# —— 通用 ——
+all	全部|所有东西|所有|一切|所有物品|全部东西|全部物品|每样东西
+it	它|他|她|那个东西|这个东西|这个|那个
+me	我|自己|我自己
+hands	手|双手|空手|徒手|赤手空拳|拳头|两手
+ground	地面|地|地板|泥土|土地|地上|沙子|沙|沙地
+air	空气|气|肺
+grue	格鲁怪|格鲁|潜伏的格鲁怪|阴险的格鲁怪
+sailor	水手
+treasure	宝物|财宝|宝藏
+passage	通道|小路|路|小径|窄道
+tunnel	隧道
+stairs	楼梯|台阶|阶梯|石阶
+door	门|房门|石门|巨大的石门
+window	窗|窗户|小窗|窗子|小窗户
+north wall	北墙|北面的墙|北边的墙
+south wall	南墙|南面的墙|南边的墙
+east wall	东墙|东面的墙|东边的墙
+west wall	西墙|西面的墙|西边的墙
+water	水|一些水|咸水|一些咸水
+compass	指南针|罗盘
+footpad	剪径贼
+wish	愿望|愿
+table	桌子|桌|茶桌|木桌|大长桌|长桌
+book	书
+button	按钮
+label	标签
+sphere	水晶球|球|球体
+cake	蛋糕
+key	钥匙
+# —— 石冢与花园 ——
+sword	剑|精灵剑|精灵之剑|宝剑|长剑
+lantern	灯|提灯|黄铜灯|黄铜提灯|灯笼|油灯|灯光
+broken lantern	摔坏的提灯|破提灯|损坏的提灯|摔坏的黄铜提灯|破灯
+bridge	桥|石桥|步行桥|木桥
+stream	溪流|小溪|溪水|溪
+chasm	深渊|峡谷|深谷|裂谷
+moss	苔藓|发光的苔藓|磷光苔藓
+gazebo	凉亭|亭子
+newspaper	报纸|报
+matchbook	火柴夹|火柴盒|火柴本
+match	火柴|一根火柴
+teapot	茶壶|瓷茶壶|壶
+placemat	餐垫|垫子
+letter opener	拆信刀|开信刀|裁纸刀
+unicorn	独角兽
+ribbon	缎带|红缎带|丝带
+gold key	金钥匙|小金钥匙|精巧的金钥匙|小钥匙
+rose	玫瑰|玫瑰花|完美的玫瑰|一朵玫瑰
+roses	玫瑰丛|玫瑰花丛|花架|玫瑰花架
+hedge	树篱|灌木|树雕|树雕动物
+repellent	驱避剂|格鲁怪驱避剂|弗罗博兹魔法格鲁怪驱避剂|喷雾|喷雾罐|驱虫剂|罐子
+# —— 龙与公主 ——
+dragon	龙|红龙|巨龙|巨大的红龙|恶龙
+dead dragon	死龙|巨大的死龙|龙的尸体
+gold statuette	金龙雕像|龙雕像|金龙|雕像|小雕像|金雕像
+wooden chest	木箱|木箱子|旧木箱|腐朽的木箱
+princess	公主|美丽的公主|年轻女子|女子|少女
+glacier	冰川|冰|冰块|大冰块
+# —— 蛛网走廊与火山 ——
+string	线绳|黑色线绳|黑线绳|黑线|引线|导火线|导火索|线|细绳|黑色细绳|黑绳|编织线绳
+brick	砖块|砖|方砖|炸弹|炸药|黏土砖
+ruby	红宝石|硕大的红宝石|大红宝石
+balloon	气球|热气球|篮子|柳条篮子
+broken balloon	摔坏的气球|破气球
+bag	布袋|袋子
+receptacle	燃料槽|金属燃料槽|容器|槽
+wire	编织绳|绳子|绳|绳索
+hook	钩子|小钩子
+blue label	蓝色标签|蓝标签
+zorkmid	佐克币|金佐克币|无价的佐克币|硬币|金币
+stamp	邮票|扁头邮票
+purple book	紫色书|紫色的书|紫书
+white book	白色书|白色的书|白书
+green book	绿色书|绿色的书|绿书
+blue book	蓝色书|蓝色的书|蓝书
+crown	王冠|华丽的王冠|皇冠
+card	卡片|卡
+steel box	钢箱|钢箱子|凹陷的钢箱|钢盒子
+box	箱子|生锈的箱子|盒子|保险箱
+slot	洞|长方形的洞|洞口|小洞
+volcano gnome	火山地精
+gnome	地精
+violin	小提琴|精美的小提琴|斯特拉迪瓦里小提琴|琴
+krebf	残骸
+# —— 水井、茶室与机器人 ——
+well	井|水井|魔法井
+bucket	水桶|木桶|桶
+etchings	图案|蚀刻|蚀刻图案|刻有图案的墙|井壁
+posts	木柱|柱子|一组木柱
+red cake	红色蛋糕|红蛋糕|红字蛋糕|红字糖霜蛋糕|红色的蛋糕
+orange cake	橙色蛋糕|橙蛋糕|橙字蛋糕|橙字糖霜蛋糕|橙色的蛋糕|橘色蛋糕
+blue cake	蓝色蛋糕|蓝蛋糕|蓝字蛋糕|蓝字糖霜蛋糕|蓝色的蛋糕
+green cake	绿色蛋糕|绿蛋糕|绿字蛋糕|绿字糖霜蛋糕|绿色的蛋糕
+icing	糖霜
+pool	水池|池子|泪池|眼泪
+leak	漏水处|漏洞|漏水|漏水的地方
+flask	烧瓶|玻璃烧瓶|瓶子|玻璃瓶
+candy	糖果|一包糖果|糖|稀有糖果|蚱蜢
+robot	机器人
+green paper	绿色的纸|绿纸|绿色纸|机器人说明书|说明书|说明
+triangular button	三角形按钮|三角按钮|三角形的按钮
+square button	方形按钮|方按钮|正方形按钮|方形的按钮
+round button	圆形按钮|圆按钮|圆形的按钮
+steel cage	钢笼|笼子|坚固的钢笼|铁笼
+mangled cage	扭曲的笼子|变形的笼子|扭曲的钢笼
+red sphere	红色水晶球|红水晶球|红色的水晶球|红球
+# —— 阴沉的房间 ——
+keyhole	锁眼|钥匙孔
+lid	盖子|金属盖|锁眼盖
+oak door	橡木门|木门|大门
+barred window	装着铁栏的窗户|铁栏窗|铁窗
+narrow crack	裂缝|狭窄的裂缝|缝隙
+rusty key	生锈的钥匙|铁钥匙|生锈的铁钥匙|锈钥匙
+blue sphere	蓝色水晶球|蓝水晶球|蓝色的水晶球|蓝球
+# —— 银行 ——
+curtain	光幕|幕|闪烁的光幕|光帘
+cube	石方|石块|巨大的石方|巨石
+brochure	宣传册|银行宣传册|小纸片|纸片
+portrait	肖像|肖像画|画|油画|画像
+bills	钞票|佐克币钞票|一叠钞票|一叠佐克币钞票|钱|纸币
+zurich gnome	苏黎世地精
+# —— 巨石柱、狗舍与墓室 ——
+menhir	巨石柱|石柱|大石头|石头
+dog collar	项圈|狗项圈|巨大的狗项圈
+dog	狗|三头犬|巨犬|刻耳柏洛斯|三头狗|怪物
+diamond window	菱形窗户|菱形窗|菱形的窗户
+club	木棒|棒子|棒球棒|球棒|长木棒
+heads	头|脑袋|头颅|人头|一组插在杆子上的头
+poles	杆子
+marble crypt	墓室|大理石墓室|坟墓
+crypt door	墓室门|大理石门
+secret door	暗门|密门|秘密的门
+# —— 巫师的住处 ——
+wizard	巫师|弗罗博兹的巫师|老巫师|小个子
+wand	魔杖|巫师的魔杖|法杖
+used wands	旧魔杖|一组旧魔杖|魔杖架
+lizard	蜥蜴|蜥蜴头|守卫|看门蜥蜴
+workbench	工作台|巫师的工作台|台子
+wax knives	神秘物品|羊皮纸|蒸馏器|小刀
+candles	蜡烛
+stand	支架
+ruby stand	红宝石支架
+sapphire stand	蓝宝石支架
+diamond stand	钻石支架
+black stand	黑曜石支架|黑色支架|黑支架
+black sphere	黑色水晶球|黑水晶球|黑色的水晶球|黑球
+clear sphere	透明水晶球|白色水晶球|白水晶球|透明的水晶球|白球|透明球
+aquarium	水族箱|鱼缸|水箱|玻璃
+serpent	海蛇|小海蛇|蛇|死海蛇
+pearl necklace	珍珠项链|项链|珍珠
+pentagram	五芒星|五角星|圆圈|黑色圆圈
+demon	恶魔|魔鬼|精灵|灯神
+trophy case	奖杯陈列柜|陈列柜|柜子|巫师的奖杯陈列柜|展示柜
+warning label	警告标签|手写标签
+degree	学位证书|证书|学位|文凭
+nicked swords	豁口的剑|旧剑|一堆剑
+# —— 单独回答形容词 ——
+blue	蓝色|蓝色的|蓝
+red	红色|红色的|红
+green	绿色|绿色的|绿
+orange	橙色|橙色的|橙
+white	白色|白色的|白
+black	黑色|黑色的|黑
+purple	紫色|紫色的|紫
+round	圆形|圆形的|圆
+square	方形|方形的|方
+triangular	三角形|三角形的|三角
+rusty	生锈的
+steel	钢|钢的
+wooden	木制的|木头的
+small bottle	小瓶子|小瓶

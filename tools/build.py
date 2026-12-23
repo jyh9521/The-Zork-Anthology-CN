@@ -57,7 +57,9 @@ def locale_data(g):
             out.append(("S", key, esc(e["target"])))
         else:
             out.append(("O", str(int(key)), e["target"], classifier.get(int(key), "")))
-    out += [tuple(r) for r in tsv(os.path.join(d, "words.tsv"))]
+    for path in (os.path.join(LOCALE, "parser", "words.tsv"), os.path.join(d, "words.tsv")):
+        if os.path.exists(path):  # 单部作品的说法覆盖共用说法
+            out += [tuple(r) for r in tsv(path)]
     out += [("T", r[0], r[1]) for r in tsv(os.path.join(d, "nouns.tsv"))]
     for path in (os.path.join(d, "commands.tsv"), os.path.join(LOCALE, "parser", "commands.tsv")):
         if os.path.exists(path):  # 单部作品的指令优先于共用指令

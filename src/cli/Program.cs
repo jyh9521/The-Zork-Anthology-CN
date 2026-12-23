@@ -8,13 +8,13 @@ namespace ZorkCN
     /// <summary>
     /// 不带界面的测试程序：按脚本逐行输入，把全部输出写到文件。
     /// zork-cli story data script out [seed] [en] [memory-out]
-    /// 脚本里以 # 开头的行是注释；“@repeat 指令|停止文本|上限”重复执行直到输出包含停止文本。
+    /// 脚本里以 # 开头的行是注释；“@repeat 指令|停止文本|上限”重复执行直到输出包含停止文本，多条指令用 ; 隔开时轮流执行。
     /// 以 ~ 开头的行允许失败；其他行失败时立即停止。
     /// </summary>
     static class Program
     {
         static readonly System.Text.RegularExpressions.Regex Fail = new System.Text.RegularExpressions.Regex(
-            "你没有那个东西|这里看不到|你不能往那边走|你带的东西太重|你上不去|你提到的东西不在这里|撞到了墙|一片漆黑|听不懂|不认识|太多东西");
+            "你没有那个东西|这里看不到|你不能往那边走|你带的东西太重|你上不去|你提到的东西不在这里|撞到了墙|四周一片漆黑|听不懂|看不懂|不认识|太多东西");
 
         static int Main(string[] a)
         {
@@ -34,6 +34,7 @@ namespace ZorkCN
                 foreach (string raw in lines)
                 {
                     if (g.State == ZState.Finished) break;
+                    bool rooms = Environment.GetEnvironmentVariable("ZORK_ROOMS") != null;  // 显示输入指令时所在房间的编号
                     string line = raw.Trim();
                     if (line.Length == 0 || line[0] == '#') continue;
                     string stop = null;
@@ -47,10 +48,12 @@ namespace ZorkCN
                     }
                     bool hit = false;
                     string failed = null;
+                    string[] turns = stop == null ? new[] { line } : line.Split(';');
                     for (int i = 0; i < max && !hit && g.State != ZState.Finished; i++)
                     {
+                        line = turns[i % turns.Length];
                         string reply = g.Submit(line);
-                        w.WriteLine(line + (reply == null && g.LastEnglish != line ? "   [" + g.LastEnglish + "]" : ""));
+                        w.WriteLine(line + (reply == null && g.LastEnglish != line ? "   [" + g.LastEnglish + "]" : "") + (rooms ? "   #" + g.Machine.Global(0) : ""));
                         string o = reply != null ? reply + "\n\n>" : g.Run();
                         w.Write(o);
                         if (!optional && o.Contains("  ****  ")) { w.WriteLine("!! 死亡"); w.WriteLine("== {0} {1}/{2}", g.Location, g.Score, g.Moves); return 3; }

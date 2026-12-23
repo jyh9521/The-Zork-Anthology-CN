@@ -72,7 +72,8 @@ namespace ZorkCN
         // ---- 变量 ----
         ushort Pop()
         {
-            if (stack.Count <= Top.Base) throw new InvalidOperationException("栈下溢");
+            // 《佐克II》等作品的个别例程会在空栈上取返回值，当年的解释器不检查，这里按 0 处理
+            if (stack.Count <= Top.Base) return 0;
             ushort v = stack[stack.Count - 1];
             stack.RemoveAt(stack.Count - 1);
             return v;

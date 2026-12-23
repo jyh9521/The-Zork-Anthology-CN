@@ -7,21 +7,22 @@ import os
 import re
 import sys
 
-from run_script import ROOT, run
+from run_script import ROOT, game_of, run
 
 
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     script, seed = sys.argv[1], int(sys.argv[2])
+    game = game_of(script)
     b = lambda n: os.path.join(ROOT, "build", n)
-    code = run(script, b("zh.txt"), seed, "zh", b("zh.mem"))
+    code = run(script, b("zh.txt"), seed, "zh", b("zh.mem"), game)
     if code:
         sys.exit("中文运行没有走完，代码 %d" % code)
     zh = open(b("zh.txt"), encoding="utf-8").read()
     commands = [m.group(1) for m in re.finditer(r"^>.*?   \[(.*)\]$", zh, re.M)]
     with open(b("en-script.txt"), "w", encoding="utf-8") as f:
         f.write("\n".join("~" + c for c in commands))
-    code = run(b("en-script.txt"), b("en.txt"), seed, "en", b("en.mem"))
+    code = run(b("en-script.txt"), b("en.txt"), seed, "en", b("en.mem"), game)
     if code:
         sys.exit("英文运行没有走完，代码 %d" % code)
     x, y = open(b("zh.mem"), "rb").read(), open(b("en.mem"), "rb").read()

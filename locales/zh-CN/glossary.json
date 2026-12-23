@@ -48,8 +48,8 @@
     "zork2",
     "zork1"
    ],
-   "status": "proposed",
-   "note": "暂定名；第一部结局会提到"
+   "status": "confirmed",
+   "note": "第一部结局会提到"
   },
   {
    "category": "作品",
@@ -59,8 +59,8 @@
     "zork3",
     "zork1"
    ],
-   "status": "proposed",
-   "note": "暂定名；第一部结局会提到"
+   "status": "confirmed",
+   "note": "第一部结局会提到"
   },
   {
    "category": "作品",
@@ -69,8 +69,7 @@
    "games": [
     "zorkzero"
    ],
-   "status": "proposed",
-   "note": "暂定名"
+   "status": "confirmed"
   },
   {
    "category": "作品",
@@ -79,8 +78,7 @@
    "games": [
     "beyondzork"
    ],
-   "status": "proposed",
-   "note": "暂定名"
+   "status": "confirmed"
   },
   {
    "category": "人物与生物",
@@ -100,7 +98,12 @@
     "zork1 str:1060a",
     "zork1 str:1061a",
     "zork1 str:10630",
-    "zork1 str:10646"
+    "zork1 str:10646",
+    "zork2 str:11826",
+    "zork2 str:11873",
+    "zork2 str:11883",
+    "zork2 str:11899",
+    "zork2 str:118af"
    ]
   },
   {
@@ -208,7 +211,7 @@
     "zork2",
     "zorkzero"
    ],
-   "status": "proposed"
+   "status": "confirmed"
   },
   {
    "category": "人物与生物",
@@ -867,6 +870,199 @@
    "status": "confirmed",
    "note": "系列固定笑话",
    "match": "Hello, sailor"
+  },
+  {
+   "category": "人物与生物",
+   "en": "unicorn",
+   "target": "独角兽",
+   "games": [
+    "zork2"
+   ],
+   "status": "confirmed",
+   "match": "unicorn"
+  },
+  {
+   "category": "人物与生物",
+   "en": "dragon",
+   "target": "龙",
+   "games": [
+    "zork2"
+   ],
+   "status": "confirmed",
+   "match": "dragon"
+  },
+  {
+   "category": "人物与生物",
+   "en": "Cerberus",
+   "target": "刻耳柏洛斯",
+   "games": [
+    "zork2"
+   ],
+   "status": "confirmed",
+   "match": "Cerberus"
+  },
+  {
+   "category": "人物与生物",
+   "en": "demon / genie",
+   "target": "恶魔",
+   "games": [
+    "zork2"
+   ],
+   "status": "confirmed",
+   "match": "demon|genie"
+  },
+  {
+   "category": "人物与生物",
+   "en": "Gnome of Zurich",
+   "target": "苏黎世地精",
+   "games": [
+    "zork2"
+   ],
+   "status": "confirmed",
+   "match": "gnome of zurich"
+  },
+  {
+   "category": "人物与生物",
+   "en": "Volcano Gnome",
+   "target": "火山地精",
+   "games": [
+    "zork2"
+   ],
+   "status": "confirmed",
+   "match": "volcano gnome"
+  },
+  {
+   "category": "人物与生物",
+   "en": "J. Pierpont Flathead",
+   "target": "J·皮尔庞特·扁头",
+   "games": [
+    "zork2"
+   ],
+   "status": "confirmed",
+   "match": "J\\. Pierpont Flathead"
+  },
+  {
+   "category": "人物与生物",
+   "en": "Babe Flathead",
+   "target": "贝比·扁头",
+   "games": [
+    "zork2"
+   ],
+   "status": "confirmed",
+   "match": "Babe Flathead"
+  },
+  {
+   "category": "人物与生物",
+   "en": "robot",
+   "target": "机器人",
+   "games": [
+    "zork2"
+   ],
+   "status": "confirmed",
+   "match": "robot"
+  },
+  {
+   "category": "地名",
+   "en": "Bank of Zork",
+   "target": "佐克银行",
+   "games": [
+    "zork2"
+   ],
+   "status": "confirmed",
+   "match": "Bank of Zork"
+  },
+  {
+   "category": "地名",
+   "en": "menhir",
+   "target": "巨石柱",
+   "games": [
+    "zork2"
+   ],
+   "status": "confirmed",
+   "match": "menhir"
+  },
+  {
+   "category": "地名",
+   "en": "volcano",
+   "target": "火山",
+   "games": [
+    "zork2"
+   ],
+   "status": "confirmed",
+   "match": "volcano"
+  },
+  {
+   "category": "地名",
+   "en": "Oddly-angled Room",
+   "target": "角度古怪的房间",
+   "games": [
+    "zork2"
+   ],
+   "status": "confirmed",
+   "match": "Oddly-angled Room"
+  },
+  {
+   "category": "物品",
+   "en": "magic wand",
+   "target": "魔杖",
+   "games": [
+    "zork2"
+   ],
+   "status": "confirmed",
+   "match": "wand"
+  },
+  {
+   "category": "物品",
+   "en": "receptacle",
+   "target": "燃料槽",
+   "games": [
+    "zork2"
+   ],
+   "status": "confirmed",
+   "match": "receptacle",
+   "except": [
+    "zork2 str:099e6"
+   ]
+  },
+  {
+   "category": "物品",
+   "en": "place mat",
+   "target": "餐垫",
+   "games": [
+    "zork2"
+   ],
+   "status": "confirmed",
+   "match": "place mat"
+  },
+  {
+   "category": "物品",
+   "en": "Grue Repellent",
+   "target": "格鲁怪驱避剂",
+   "games": [
+    "zork2"
+   ],
+   "status": "confirmed",
+   "match": "grue repellent"
+  },
+  {
+   "category": "物品",
+   "en": "pentagram",
+   "target": "五芒星",
+   "games": [
+    "zork2"
+   ],
+   "status": "confirmed",
+   "match": "pentagram"
+  },
+  {
+   "category": "物品",
+   "en": "trophy cabinet",
+   "target": "奖杯陈列柜",
+   "games": [
+    "zork2"
+   ],
+   "status": "confirmed",
+   "match": "trophy cabinet"
   }
  ]
 }
