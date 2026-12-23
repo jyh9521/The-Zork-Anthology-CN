@@ -10,7 +10,10 @@ manual.md 的写法：
   :: 词条             下面几行是解释
   + 文字              接在列表项后面的段落
   [[编号]]            该章的页码
-  !map !toc !note !verbs !end
+  !map !toc !note !verbs !table !end
+  !maps !maze         攻略里的地图和迷宫表，数据在 maps.txt
+
+同一文件夹里有 walkthrough.md 时，接在 manual.md 后面。编号为 spoiler 的一章占满一整页。
 """
 import glob
 import html
@@ -20,9 +23,11 @@ import subprocess
 import sys
 import tempfile
 
+from rooms import names
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOCALE = os.path.join(ROOT, "locales", "zh-CN")
-FLOW = {"verbs", "tech", "authors"}  # 接在上一章后面，不另起一页
+FLOW = {"verbs", "tech", "authors", "more"}  # 接在上一章后面，不另起一页
 
 
 def commands(text):
@@ -42,16 +47,80 @@ def inline(s, pages):
     return re.sub(r"\[\[(\w+)\]\]", lambda m: str(pages.get(m.group(1), 0)), s)
 
 
+COMPASS = {"n": (0, -1), "s": (0, 1), "e": (1, 0), "w": (-1, 0), "ne": (1, -1), "nw": (-1, -1), "se": (1, 1), "sw": (-1, 1)}
+CHINESE = {"n": "北", "s": "南", "e": "东", "w": "西", "ne": "东北", "nw": "西北", "se": "东南", "sw": "西南", "u": "上", "d": "下"}
+
+
+def read_maps(path):
+    """返回 (地图列表, {迷宫房间: (说明, {方向: 目标})})。地图的 edges 是 [(房间, 方向, 画线的一侧, 房间, 方向, 画线的一侧)]。"""
+    maps, maze = [], {}
+    for line in open(path, encoding="utf-8"):
+        f = line.split()
+        if not f or f[0] == "#":
+            continue
+        if f[0] == "map":
+            maps.append({"title": line.split(None, 2)[2].strip(), "nodes": {}, "edges": [], "river": []})
+        elif f[0] == "n":
+            maps[-1]["nodes"][int(f[1])] = (float(f[2]), float(f[3]), f[4] if len(f) > 4 else None)
+        elif f[0] == "e":
+            a, b = f[2].split("@"), f[4].split("@")
+            maps[-1]["edges"].append((int(f[1]), a[0], a[-1], int(f[3]), b[0], b[-1]))
+        elif f[0] == "r":
+            maps[-1]["river"].append((int(f[1]), int(f[2])))
+        elif f[0] == "m":
+            maze[int(f[1])] = ("" if f[2] == "-" else f[2], {d: int(o) for d, o in (x.split(">") for x in f[3:])})
+    return maps, maze
+
+
+def draw(m, zh):
+    """把一张地图画成 SVG。"""
+    sx, sy, w, h = 100, 56, 84, 30
+    xs, ys = [n[0] for n in m["nodes"].values()], [n[1] for n in m["nodes"].values()]
+    left, top = min(xs) * sx - w / 2 - 6, min(ys) * sy - h / 2 - 6
+    width, height = (max(xs) - min(xs)) * sx + w + 12, (max(ys) - min(ys)) * sy + h + 12
+    at = lambda room, side: (m["nodes"][room][0] * sx + COMPASS[side][0] * w / 2, m["nodes"][room][1] * sy + COMPASS[side][1] * h / 2)
+    out = []
+    for a, da, sa, b, db, sb in m["edges"]:
+        (x1, y1), (x2, y2) = at(a, sa), at(b, sb)
+        out.append('<path d="M%g %gL%g %g"%s/>' % (x1, y1, x2, y2, ' marker-end="url(#to)"' if db == "-" else ""))
+        size = max(1, ((x2 - x1) ** 2 + (y2 - y1) ** 2) ** .5)
+        ux, uy = (x2 - x1) / size, (y2 - y1) / size
+        step = min(12, size * .27)
+        for d, side, x, y, sign in ((da, sa, x1, y1, 1), (db, sb, x2, y2, -1)):
+            if d not in ("-", side):  # 画线的一侧不是真正的方向时写出方向
+                out.append('<text class="ud" x="%g" y="%g">%s</text>' % (x + ux * step * sign + uy * 10, y + uy * step * sign - ux * 10 + 4, CHINESE[d]))
+    for a, b in m["river"]:
+        (x1, y1), (x2, y2) = at(a, "s"), at(b, "n")
+        out.append('<path class="river" d="M%g %gL%g %g" marker-end="url(#to)"/>' % (x1, y1, x2, y2))
+    for room, (x, y, label) in m["nodes"].items():
+        label = label or zh[room]
+        out.append('<rect x="%g" y="%g" width="%g" height="%g"/>' % (x * sx - w / 2, y * sy - h / 2, w, h))
+        out.append('<text x="%g" y="%g"%s>%s</text>' % (x * sx, y * sy + 4.5, ' textLength="%g" lengthAdjust="spacingAndGlyphs"' % (w - 6) if len(label) > 6 else "", label))
+    return ('<div class="bigmap"><h2>%s</h2><svg viewBox="%g %g %g %g" style="width:%gin"><defs><marker id="to" viewBox="0 0 8 8" refX="8" refY="4" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto">'
+            '<path class="head" d="M0 0L8 4L0 8Z"/></marker></defs>%s</svg></div>') % (m["title"], left, top, width, height, min(6.25, width / 100), "".join(out))
+
+
+def maze_table(maze, zh):
+    number = {room: i + 1 for i, room in enumerate(maze)}
+    rows = []
+    for room, (note, exits) in maze.items():
+        cells = ["%s<i>%s%s</i>" % (CHINESE[d], number.get(to) or zh[to], "" if to not in maze or room in maze[to][1].values() else "*") for d, to in exits.items()]
+        rows.append('<tr><th>%d</th><td>%s%s</td></tr>' % (number[room], "<em>%s</em>" % note if note else "", " ".join(cells)))
+    return '<table class="maze">%s</table>' % "".join(rows)
+
+
 def body(text, folder, pages):
     heads = re.findall(r"^# (.+?) \{#(\w+)\}$", text, re.M)
     out, state = [], None
+    maps, maze = read_maps(os.path.join(folder, "maps.txt")) if os.path.exists(os.path.join(folder, "maps.txt")) else ([], {})
+    zh = names(os.path.join(os.path.dirname(folder), "strings.json"))
     svg = lambda n: open(os.path.join(folder, n), encoding="utf-8").read()
 
     def to(new):
         nonlocal state
         if new != state:
-            out.append({"play": "</div>", "ol": "</ol>", "ul": "</ul>", "dl": "</dd></dl>", "note": "</div>", "verbs": "</div>"}.get(state, ""))
-            out.append({"play": '<div class="play">', "ol": "<ol>", "ul": "<ul>", "dl": "<dl>", "note": '<div class="note">', "verbs": '<div class="verbs">'}.get(new, ""))
+            out.append({"play": "</div>", "ol": "</ol>", "ul": "</ul>", "dl": "</dd></dl>", "note": "</div>", "verbs": "</div>", "table": "</table>"}.get(state, ""))
+            out.append({"play": '<div class="play">', "ol": "<ol>", "ul": "<ul>", "dl": "<dl>", "note": '<div class="note">', "verbs": '<div class="verbs">', "table": "<table>"}.get(new, ""))
             state = new
 
     number, first = 0, True
@@ -60,12 +129,23 @@ def body(text, folder, pages):
         m = re.match(r"# (.+?) \{#(\w+)\}$", line)
         if m:
             to(None)
-            out.append(("" if first else "</section>") + '<section id="%s"%s><h1>%s</h1>' % (m.group(2), ' class="flow"' if m.group(2) in FLOW else "", t(m.group(1))))
+            out.append(("" if first else "</section>") + '<section id="%s"%s><h1>%s</h1>' % (m.group(2), ' class="spoiler"' if m.group(2) == "spoiler" else ' class="flow"' if m.group(2) in FLOW else "", t(m.group(1))))
             first, number = False, 0
         elif line == "!end":
             to(None)
         elif state == "verbs":
             out += ["<span>%s</span>" % w for w in line.split()]
+        elif line == "!table":
+            to("table")
+        elif state == "table":
+            tag = "th" if out[-1] == "<table>" else "td"
+            out.append("<tr>%s</tr>" % "".join("<%s>%s</%s>" % (tag, t(c), tag) for c in line.split(" | ")))
+        elif line == "!maps":
+            to(None)
+            out += [draw(m, zh) for m in maps]
+        elif line == "!maze":
+            to(None)
+            out.append(maze_table(maze, zh))
         elif line.startswith("!note"):
             to("note")
             out.append("<strong>%s</strong>" % t(line[6:]))
@@ -87,7 +167,7 @@ def body(text, folder, pages):
             out.append("<b>&gt; %s</b>" % t(commands(line)[0][0]))
         elif line.startswith("|"):
             to("play")
-            out.append("<span>%s</span>" % html.escape(line[2:], quote=False))
+            out.append("<span>%s</span>" % re.sub(r"(?<!\*)\*\*([^*]+)\*\*(?!\*)", r"<strong>\1</strong>", html.escape(line[2:], quote=False)))
         elif line.startswith(":: "):
             if state == "dl":
                 out.append("</dd>")
@@ -147,6 +227,8 @@ def main():
     folder = os.path.join(LOCALE, game, "manual")
     pdf = os.path.join(LOCALE, game, "manual.pdf")
     text = open(os.path.join(folder, "manual.md"), encoding="utf-8").read()
+    if os.path.exists(os.path.join(folder, "walkthrough.md")):
+        text += "\n" + open(os.path.join(folder, "walkthrough.md"), encoding="utf-8").read()
     css = open(os.path.join(LOCALE, "app", "manual.css"), encoding="utf-8").read()
     pages = {}
     for _ in range(3):  # 页码要排版后才知道，排到不再变化为止

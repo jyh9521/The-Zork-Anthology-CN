@@ -8,10 +8,12 @@ import subprocess
 import sys
 import tempfile
 
-from run_script import ROOT, run
+from run_script import ROOT, STORY, run
 
 sys.path.insert(0, os.path.join(ROOT, "tools"))
-from build_manual import commands
+from build_manual import commands, read_maps
+from rooms import exits
+from zmachine import Story
 
 SEED = 16  # 通关脚本能走完的种子
 failed = 0
@@ -68,6 +70,18 @@ def main():
     check("说明书里的 %d 条示例都能听懂" % len(lines), not bad, bad)
     _, text, _ = play(["~" + x for x in ("拿提灯，开灯", "巨魔，把斧头给我", "让盗贼往北走", "拿提灯，剑", "活板门")])
     check("逗号和对人物说话的句子换成正确的英文", re.findall(r"\[(.*?)\]", text) == ["take lantern. turn on lantern", "troll, give axe to me", "thief, north", "take lantern and sword", "trap door"] and "“”" not in text, text)
+
+    folder = os.path.join(ROOT, "locales", "zh-CN", "zork1", "manual")
+    guide = open(os.path.join(folder, "walkthrough.md"), encoding="utf-8").read()
+    lines = [x for _, x in commands(guide[guide.index("{#route}"):guide.index("{#more}")])]
+    code, text, _ = play(lines, SEED)
+    check("攻略照着输入能得到 350 分并走进石冢", code == 0 and last(text).startswith("== 石冢 350/"), last(text))
+    maps, maze = read_maps(os.path.join(folder, "maps.txt"))
+    real = exits(Story(open(STORY, "rb").read()))
+    bad = [(a, d, b) for m in maps for a, da, _, b, db, _ in m["edges"] for a, d, b in ((a, da, b), (b, db, a)) if d != "-" and real[a].get(d) not in (b, 0)]
+    check("攻略地图的 %d 条通道与游戏一致" % sum(len(m["edges"]) for m in maps), not bad, bad)
+    bad = [(o, x) for o, (_, x) in maze.items() if set(x) != set(real[o]) or any(real[o][d] not in (t, 0) for d, t in x.items())]
+    check("攻略里 %d 个迷宫房间的出口与游戏一致" % len(maze), not bad, bad)
     print("失败 %d 项" % failed)
     sys.exit(1 if failed else 0)
 

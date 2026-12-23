@@ -38,3 +38,25 @@ em { font-style: normal; font-family: Georgia, serif; }
 .verbs { column-span: all; display: grid; grid-template-columns: repeat(7, 1fr); gap: 1.2mm 0; margin-top: 2mm; }
 .map { break-inside: avoid; margin: 1mm 0 3mm; }
 .map svg { width: 100%; }
+table { width: 100%; border-collapse: collapse; margin: 0 0 3mm; font-size: 8.8pt; line-height: 1.5; }
+th, td { text-align: left; padding: 0.8mm 1mm; border-bottom: 0.5pt solid #d8d1c3; vertical-align: top; }
+tr { break-inside: avoid; }
+td i { font-style: normal; }
+.maze th { width: 6mm; }
+.maze th, .maze td { padding: 0.4mm 1mm; }
+.maze em { font-family: inherit; color: #7a5200; margin-right: 1.6mm; }
+.maze i { font-weight: bold; margin-right: 1.6mm; }
+.bigmap { column-span: all; break-inside: avoid; margin: 0 0 4mm; text-align: center; }
+.bigmap h2 { text-align: left; }
+.bigmap svg { font-size: 12.5px; text-anchor: middle; fill: #24211d; }
+.bigmap rect { fill: #f5f2ea; stroke: #24211d; stroke-width: 1.2; }
+.bigmap path { fill: none; stroke: #24211d; stroke-width: 1.4; }
+.bigmap path.river { stroke: #3a7ca5; stroke-width: 3; }
+.bigmap path.head { fill: #24211d; stroke: none; }
+.bigmap .ud { font-size: 10.5px; fill: #7a5200; }
+@page spoiler { margin: 0; @top-left-corner { content: none; } @top-center { content: none; } @top-right-corner { content: none; } @bottom-right { content: none; } }
+section.spoiler { page: spoiler; columns: 1; width: 7.25in; height: 9in; padding: 1.15in 1.1in 0; background: #16130f; color: #f4eee2; font-size: 12pt; line-height: 1.9; break-after: page; }
+section.spoiler h1 { font-size: 44pt; letter-spacing: 4pt; color: #ffdb00; border: 0; border-top: 4pt solid #ffdb00; border-bottom: 4pt solid #ffdb00; text-align: center; padding: 5mm 0; margin-bottom: 10mm; }
+section.spoiler p { margin-bottom: 4mm; }
+section.spoiler ul { margin-bottom: 6mm; }
+section.spoiler strong { color: #ffdb00; }

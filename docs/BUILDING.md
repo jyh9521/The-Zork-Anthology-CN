@@ -18,7 +18,7 @@ python tools/build.py
 
 ## 说明书
 
-说明书的正文在 `locales/zh-CN/<编号>/manual/manual.md`，封面和地图是同一文件夹里的 SVG。改完后重新排版，再构建安装程序：
+说明书的正文在 `locales/zh-CN/<编号>/manual/manual.md`，封面和地图是同一文件夹里的 SVG。`walkthrough.md` 是附在最后的攻略，攻略里的地图由 `maps.txt` 生成，房间和出口可以用 `tools/rooms.py` 从 story 文件列出来。改完后重新排版，再构建安装程序：
 
 ```powershell
 python tools/build_manual.py zork1
