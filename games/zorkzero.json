@@ -4,8 +4,34 @@
   "title": "Zork Zero - The Revenge of Megaboz",
   "title_zh": "佐克零：梅加博兹的复仇",
   "title_status": "confirmed",
-  "gog_id": null,
-  "engine": null,
-  "inputs": [],
-  "stage": "not_started"
+  "gog_id": "1207661523",
+  "engine": {
+    "format": "Z-machine",
+    "version": 6,
+    "release": 393,
+    "serial": "890714",
+    "room_global": "0b",
+    "word_length": "9"
+  },
+  "inputs": [
+    {
+      "path": "ZORK0.ZIP",
+      "size": 300032,
+      "sha256": "a89c38f0072c8b2aaf9d2ce61c613d81ac79fcdec66419dfa92bda8db25affc1",
+      "role": "story"
+    },
+    {
+      "path": "ZORK0.MG1",
+      "size": 226436,
+      "sha256": "5cbaa181f35716dfa37ef3e941f701a8d7079416cdbf8377e6b98b72e26a87cb",
+      "role": "pictures"
+    },
+    {
+      "path": "DOSBOX/DOSBox.exe",
+      "size": 3802624,
+      "sha256": "8a7a7fedd222bf985b51191000557f9ee2ffb033be02c6c59594dbbec013cd41",
+      "role": "launcher"
+    }
+  ],
+  "stage": "testing"
 }

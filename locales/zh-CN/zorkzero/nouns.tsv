@@ -1,0 +1,540 @@
+# 玩家可以输入的中文名词 → 送进游戏的英文。第一列是英文短语，后面是同义说法，用 | 分隔。
+# —— 通用 ——
+all	全部|所有东西|所有|一切|所有物品|全部东西|全部物品|每样东西
+it	它|那个东西|这个东西|这个|那个
+him	他
+her	她
+them	他们|它们|她们
+me	我|自己|我自己|身体
+hands	手|双手|我的手|手指|拳头|手掌
+feet	脚|我的脚|双脚|脚趾
+mouth	嘴|我的嘴|嘴巴
+nose	鼻子|我的鼻子|鼻孔
+eyes	眼睛|我的眼睛|双眼
+head	头|我的头|脑袋
+ground	地面|地|泥土|土地|地上|地板
+sand	沙子|沙地
+ceiling	天花板|顶棚|屋顶
+wall	墙|墙壁|岩壁|石壁|洞壁
+north wall	北墙|北边的墙|北面的墙|北边墙
+south wall	南墙|南边的墙|南面的墙|南边墙
+east wall	东墙|东边的墙|东面的墙|东边墙
+west wall	西墙|西边的墙|西面的墙|西边墙
+northeast wall	东北墙|东北边的墙
+northwest wall	西北墙|西北边的墙
+southeast wall	东南墙|东南边的墙
+southwest wall	西南墙|西南边的墙
+stairs	楼梯|台阶|阶梯|石阶|螺旋楼梯|石头楼梯|舷梯
+passage	通道|隧道|过道|走廊|秘密通道|密道|碎石通道
+door	门|锁着的门|东厅的门|西厅的门|橡木门|大门
+large oak door	巨大的橡木门|橡木大门
+arched door	巨大的拱形门|拱形门|拱形大门
+south door	小百叶门|百叶门
+left door	左边的门|左门|第一扇门|1号门
+center door	中间的门|中门|第二扇门|2号门
+right door	右边的门|右门|第三扇门|3号门
+vault door	金库门|金库的门
+trap door	活板门|小活板门
+gate	外门|城门|城墙大门|外围大门
+toll gate	收费栏杆|栏杆|收费站
+window	窗户|窗子|窗|玻璃|玻璃窗|窗缝
+arch	拱门|石拱门|拱形开口|拱道
+sandstone arch	砂岩拱|砂岩桥|石桥|天然石拱
+table	桌子|餐桌
+small table	小桌子
+card table	牌桌
+chair	椅子
+comfy chair	舒服的椅子
+room	房间|这里|这个房间
+sign	招牌|牌子|标牌|标志|指示牌
+writing	文字|字
+number	数字|号码
+music	音乐|乐器
+sleep	睡眠
+time	时间
+water	水|河水|湖水
+tree	树|大树
+elm tree	榆树|高大的榆树|大榆树
+gnarled elm	长满节疤的榆树|盘曲的榆树|有节疤的榆树
+ungnarled elm	不长节疤的榆树|没有节疤的榆树
+young elm	小榆树
+birch tree	桦树
+pine tree	古老的松树|松树|老松树|疲惫的松树
+tree stump	树桩|老树桩
+plants	花草树木|灌木|植物|灌木丛
+roots	树根|根
+hole	洞|孔
+hand hole	手孔
+murder hole	杀人孔
+six-sided hole	六边形洞|六边形的洞|六边形孔|六角洞|六角孔
+machicolation	堞口
+light	光|灯光
+exterior light	外部灯|外灯|探照灯
+controls	操纵装置|控制装置|控制板|操纵台
+lever	升降拉杆|拉杆|操纵杆
+button	按钮
+black button	不祥的黑色按钮|黑色按钮|黑按钮
+key-shaped button	钥匙形按钮|钥匙形的按钮|闪烁的按钮|钥匙按钮|闪烁的钥匙形按钮
+left button	左边的按钮|左按钮|左边按钮
+right button	右边的按钮|右按钮|右边按钮
+blue button	蓝色按钮|蓝按钮
+red button	红色按钮|红按钮
+green button	绿色按钮|绿按钮
+yellow button	黄色按钮|黄按钮
+white button	白色按钮|白按钮
+dial	旋钮|刻度盘|转盘|拨盘
+wheel	轮子|铸铁轮|大铁轮|铁轮
+lock	锁|密码锁|锁孔|钥匙孔
+bell	铃|铃铛|门铃|钟
+# —— 城堡 ——
+calendar	日历|十二扁头列传日历
+scrap of parchment	羊皮纸片|羊皮纸|纸片|那片羊皮纸
+proclamation	公告|法令
+notice	告示|通知
+notebook	笔记本
+package	包裹|邮包
+address	地址
+crate	板条箱|木箱
+bones	骨头|地狱犬骨头|盘子|一盘地狱犬骨头
+tray	照烧大鹏肉|托盘|开胃菜|大鹏肉
+food	食物|宴会大餐|大餐
+wine	酒|葡萄酒
+wine keg	酒桶|葡萄酒桶
+cup	杯子
+cake	蛋糕
+napkins	餐巾|餐巾堆
+cauldron	大锅|巨锅|坩埚
+torch	火炬|火把
+bickering torch	爱拌嘴的火炬|拌嘴的火炬|噼啪响的火炬
+flickering torch	闪烁的火炬
+muttering torch	爱嘀咕的火炬|嘀咕的火炬
+guttering torch	快烧尽的火炬|快烧完的火炬
+candle	蜡烛
+brass lantern	黄铜提灯|提灯|灯|灯笼|黄铜灯
+portcullis	铁闸门|铁门|闸门|吊闸
+banner	旗帜|横幅|旗子
+rebus	画谜
+goose	压扁的鹅|鹅
+flattened camel	压扁的骆驼
+flattened snake	压扁的蛇
+flattened mouse	压扁的老鼠|老鼠
+flattened fish	压扁的鱼|鱼
+slime monster	压扁的史莱姆怪|史莱姆怪|史莱姆
+portrait	扁头肖像|肖像|画像|肖像画
+first portrait	第一幅肖像|第一幅画像
+fan	扇子|纸扇
+encyclopedia	弗罗博兹百科全书|百科全书|百科|大书
+suit of armor	盔甲|铠甲|一套盔甲
+lance	长矛|骑枪
+golden throne	巨大的黄金王座|黄金王座|王座|宝座
+small throne	小王座|华丽的小王座
+sceptre	权杖|王杖
+carpet	地毯|红地毯
+magic carpet	魔毯
+closet	壁橱|衣橱
+bag	袋子|小袋子|食品袋
+bar of food	食物棒|火烈鸟食物|火烈鸟食品|鸟食
+treasure chest	宝箱
+saucepan	平底锅|锅
+drinking straw	吸管|麦秆吸管
+lobster	龙虾
+nutcracker	胡桃夹子|核桃夹子
+walnut	没打开的核桃|核桃|核桃仁|果仁
+walnut shell	核桃壳
+fish tank	鱼缸|水族箱
+starfish	海星
+flamingo	火烈鸟|草坪装饰
+worm	虫子|蚯蚓|橡胶条
+bug	巨型臭虫|臭虫
+lullaby	摇篮曲|催眠曲
+goggles	护目镜|魔法护目镜|眼镜
+potion	魔药|药水
+manuscript	手稿
+flask	塞着塞子的玻璃烧瓶|烧瓶|玻璃瓶|玻璃烧瓶
+tower of bozbar	博兹巴之塔|博兹巴塔
+weight	砝码
+1-ugh weight	1阿格的砝码|1阿格砝码
+2-ugh weight	2阿格的砝码|2阿格砝码
+3-ugh weight	3阿格的砝码|3阿格砝码
+4-ugh weight	4阿格的砝码|4阿格砝码
+5-ugh weight	5阿格的砝码|5阿格砝码
+6-ugh weight	6阿格的砝码|6阿格砝码
+left peg	左边的桩子|左桩|左边桩子|左柱
+center peg	中间的桩子|中桩|中间桩子|中柱
+right peg	右边的桩子|右桩|右边桩子|右柱
+wand	魔杖|巫师魔杖
+pegboard	木钉板|棋盘
+peg	木钉|钉子|桩子
+peggleboz	佩格尔博兹|跳木钉|佩格尔博兹游戏
+instructions	一套说明|说明|规则|说明书
+cloak	斗篷|魔法斗篷|披风
+glove	手套|魔法手套
+robe	长袍|袍子
+wizardly robe	巫师长袍
+bed	丁威特的床|床
+iron key	铁钥匙|古老的铁钥匙
+steel key	钢钥匙
+rusty key	生锈的钥匙|锈钥匙
+key	钥匙
+locker	储物柜|柜子
+poster	厄休拉·扁头的海报|海报|厄休拉海报
+moat	护城河
+causeway	堤道
+drawbridge	吊桥
+crown	王冠|华丽的王冠|皇冠
+slate	积灰的石板|石板|旧石板
+slabs	石板@146|墓石|停尸石板
+shovel	铲子|铁铲
+cannonball	炮弹
+iron maiden	铁处女|铁娘子
+snake pit	蛇坑
+snakes	扭成一团的蛇|蛇群
+water chamber	水室|滴水室
+metronome	节拍器
+cobwebs	蜘蛛网|蛛网
+spider	巨型蜘蛛|蜘蛛
+cap	水手帽|水手的帽子|旧水手帽
+funny paper	漫画报|报纸|漫画|滑稽报纸
+altar	祭坛
+saint	圣徒|圣人
+tenet	刻着的信条|信条|教义
+zorkmid coin	佐克币硬币|佐克币|硬币
+zorkmid bill	佐克币钞票|钞票|纸币
+shell	壳
+left shell	左边的壳|左壳
+center shell	中间的壳|中壳
+right shell	右边的壳|右壳
+dumbbell	哑铃|杠铃
+violin	精美的小提琴|小提琴|提琴
+stand	指挥台|台子
+stone toads	一对石蟾蜍|石蟾蜍
+memo	备忘录
+booklet	破损的说明书|小册子|破损的小册子
+building	建筑|大楼|房子
+frobozzco building	弗罗博兹公司大厦|弗罗博兹公司国际总部大厦|公司大厦|大厦
+t-square	丁字尺
+ring of ineptitude	无能之戒|戒指|无能戒指
+screwdriver	螺丝刀|改锥
+left booth	左边的亭子|左亭子|左边亭子
+right booth	右边的亭子|右亭子|右边亭子
+booth	亭子
+cage	笼子
+snake	蛇
+rope	绳子|绳
+bottomless pit	无底洞|坑|大洞
+anti-pit bomb	防洞炸弹|炸弹|防无底洞炸弹
+stock certificate	股票|股票凭证|股权证
+brogmoid	巨型布罗格莫伊德|布罗格莫伊德|巨大的布罗格莫伊德
+ear fungus	耳朵真菌
+toe fungus	脚趾真菌
+little fungus	小真菌
+fungus	真菌|蘑菇|菌类
+ear wax	布罗格莫伊德耳垢|耳垢|布罗格莫伊德的耳垢
+blueprint	蓝图
+magic passage	魔法通道
+north-south passage	南北向通道|南北通道
+northwest-southeast passage	西北—东南向通道|西北东南向通道|西北-东南向通道
+hardhat	安全帽|头盔
+hammer	锤子
+# —— 弄臣 ——
+jester	弄臣|小丑
+barbazzo	巴巴佐|弗纳普|巴巴佐·弗纳普
+pocket	弄臣的口袋|口袋
+jester's hat	弄臣的帽子
+jester's suit	弄臣的戏服|戏服
+shoe	弄臣的鞋|鞋子|鞋
+scroll	卷轴
+clown nose	红色小丑鼻子|小丑鼻子|红鼻子
+dimwit	挥霍者丁威特·扁头大人|丁威特|丁威特·扁头|丁威特大人
+megaboz	愤怒的巫师|梅加博兹|巫师
+# —— 湖泊、公路 ——
+dock	码头
+yellow dock	黄色码头|黄码头
+green dock	绿色码头|绿码头
+blue dock	蓝色码头|蓝码头
+red dock	红色码头|红码头
+yacht	皇家游艇|游艇|船
+lake	扁头湖|湖|湖面|湖泊
+porthole	舷窗
+bathysphere	潜水球|潜水钟
+waldo	机械手|机械臂
+brass plaque	黄铜铭牌|铭牌
+squid repellent	驱鱿药丸|药丸|驱鱿药|驱鱿剂
+moby ruby	硕大的红宝石|红宝石|巨大的红宝石
+box	箱子|小箱子|盒子
+spenseweed	斯彭斯草|水草
+boulder	巨石|大石头
+unicorns	独角兽|独角兽群
+saddle	鞍子|独角兽鞍子|马鞍
+camel	骆驼|木骆驼
+stream	溪流|小溪|溪水
+diploma	毕业证书|文凭|证书|文件|装框的文件
+oasis	绿洲|水池|池子|泉水
+cactus	仙人掌
+elixir	灵药|乳白色的灵药
+bowl	碗|半透明的碗
+gravel	碎石|一堆碎石|砾石
+more gravel	另一堆碎石|又一堆碎石|更多碎石|更多的碎石
+idol	石像|圣像|圣福布斯石像|福布斯石像
+amulet	护身符
+oracle	神谕像|巨大的神谕像
+depression	洼坑|凹陷|额头上的洼坑
+oracle's mouth	神谕像的嘴|神谕像的嘴里|神谕像嘴里|神谕像嘴巴|神谕像的嘴巴
+fly	苍蝇
+large fly	大苍蝇
+larger fly	更大的苍蝇
+even larger fly	还要大的苍蝇
+largest fly	最大的苍蝇
+flies	全部苍蝇|所有苍蝇|四只苍蝇|神奇苍蝇|四大神奇苍蝇
+change basket	零钱筐|收费筐|篮子|筐
+milky orb	乳白色的宝珠|乳白宝珠
+fiery orb	火红的宝珠|火红宝珠|橙色宝珠
+glittery orb	闪亮的宝珠|闪亮宝珠|金色宝珠
+smoky orb	烟灰色的宝珠|烟灰宝珠|灰色宝珠
+orb	宝珠|水晶球|水晶宝珠
+executioner	刽子手
+ticket	号票|票|号码票|排队票
+fanucci	双重法努奇|法努奇|发努奇
+broom	扫帚|扫把
+# —— 神谕像之外 ——
+statue	雕像|年轻男子的雕像|年轻人的雕像|丁威特·扁头的雕像|丁威特的雕像|丁威特雕像
+flower	花|花朵|脆弱的花
+toboggan	平底雪橇|雪橇
+runes	符文|字符
+sapphire	蓝宝石|星光蓝宝石|宝石
+skeletons	骷髅|骨架|骸骨|一堆旧骨头
+mirror	镜子|镜湖|镜面|冰面|冰
+reflection	倒影|映像
+scale model	比例模型|模型|大厦模型
+toad	丑蟾蜍|蟾蜍
+lily pad	睡莲叶|莲叶
+large lily pad	巨大的睡莲叶|大睡莲叶
+small lily pad	小睡莲叶
+spyglass	望远镜|单筒望远镜
+hangings	壁毯|挂毯
+trunk	大箱子|古老的大箱子|旧箱子
+stones	石头堆|石头|石堆
+harmonica	口琴
+large vial	九咕噜的瓶子|九咕噜瓶|大瓶|大瓶子|九咕噜瓶子|9咕噜瓶
+small vial	四咕噜的瓶子|四咕噜瓶|小瓶|小瓶子|四咕噜瓶子|4咕噜瓶
+vial	瓶子
+club	木棒|球棒|棒球棒
+granola	格兰诺拉|格兰诺拉麦片
+quill pen	羽毛笔|鹅毛笔|笔
+sickly witch	病恹恹的女巫|病女巫
+prickly witch	暴躁的女巫|坏脾气的女巫
+witch	女巫
+nest	鸟巢|巢|窝
+faded tie	丝绸领带|领带
+fence	围栏|栅栏
+spire	尖塔|石头尖塔|石塔
+easel	画架
+landscape	风景画|画|油画
+ladder	梯子|小梯凳|梯凳|梯凳子
+vase	花瓶
+dirigible	飞艇
+gondola	吊舱
+cookpot	炖锅|锅子
+fire	炊火|火
+recipe card	食谱卡|食谱|菜谱|菜谱卡
+rooster	公鸡|风向标|鸡
+fox	狐狸|狐皮披肩
+hexagonal block	六边形石块|六边形的石块|六角石块|石块|六角块
+swamp	沼泽|流沙|泥沼
+slime	黏液
+green bridge	古怪的绿桥|绿桥|绿色的桥
+bridge	桥
+clear liquid	透明的液体|液体
+pigeon	陶瓷鸽子|鸽子|信鸽
+perch	陶瓷栖木|栖木|栖架
+knight	骑马的士兵|骑士|马
+white knight	白骑士|白马骑士|白色骑士
+black knight	黑骑士|黑马骑士|黑色骑士
+queen	王后|皇后
+bishop	大祭司|主教|祭司
+rook	城堡塔楼上的人|塔楼|车
+pawn	步兵|兵|士兵
+king	王室首领|国王
+grue	潜伏的格鲁怪|格鲁怪|格鲁
+wizard of frobozz	弗罗博兹的巫师
+# —— 梅加博兹的中间名和圣言 ——
+hideoz	希迪奥兹
+bivotar	比沃塔
+urgwitz	厄格威兹
+foofoonap	福福纳普
+elderbar	埃尔德巴
+goozums	古祖姆斯
+syovar	西奥瓦
+buck	巴克
+spike	斯派克
+zippy	齐皮
+magglebar	马格尔巴
+barfoo	巴福
+sizul	西祖尔
+fzorty	弗佐蒂
+xzilch	克奇尔奇
+fublitskee	福布利茨基
+zastic	扎斯提克
+aulderfoo	奥尔德福
+lizowurt	利佐沃特
+eldablitz	埃尔达布利茨
+mordex	莫德克斯
+hildebud	希尔德巴德
+# —— 真菌的名字 ——
+seymour	西摩
+sherman	谢尔曼
+irving	欧文
+sammy	萨米
+myron	迈伦
+boris	鲍里斯
+melvin	梅尔文
+lester	莱斯特
+julius	朱利叶斯
+ricardo	里卡多
+omar	奥马尔
+barnaby	巴纳比
+# —— 百科全书条目 ——
+zork	佐克
+infocom	Infocom公司
+grues	格鲁怪们
+flatheads	扁头家族|扁头
+wurb flathead	沃布·扁头|沃布
+ursula flathead	厄休拉·扁头|厄休拉
+john paul	约翰·保罗·扁头|约翰·保罗
+stonewall	石墙·扁头
+lucrezia	卢克雷齐娅·扁头|卢克雷齐娅
+leonardo	莱昂纳多·扁头|莱昂纳多
+johann sebastian	约翰·塞巴斯蒂安·扁头|约翰·塞巴斯蒂安
+thomas alva	托马斯·阿尔瓦·扁头|托马斯·阿尔瓦
+frank lloyd	弗兰克·劳埃德·扁头|弗兰克·劳埃德
+ralph waldo	拉尔夫·沃尔多·扁头|拉尔夫·沃尔多
+babe flathead	贝比·扁头|贝比
+j pierpont	J·皮尔庞特·扁头|皮尔庞特
+oliver wendell	奥利弗·温德尔·扁头|奥利弗·温德尔
+barwell	博斯韦尔·巴韦尔|巴韦尔|博斯韦尔
+fublius	弗罗贝修斯·福布里乌斯|弗罗贝修斯|福布里乌斯
+entharion	恩塔里昂|智者恩塔里昂
+korboz	科尔博兹
+gumboz	冈博兹
+blattus	佐比乌斯·布拉图斯|佐比乌斯|布拉图斯
+pickthorn	齐洛·皮克索恩|皮克索恩|齐洛
+belboz	贝尔博兹
+davmar	达夫马
+duncanthrax	邓肯斯拉克斯
+mumberthrax	蒙伯斯拉克斯
+zilbo	齐尔博
+belwit	贝尔维特|扁平者贝尔维特
+saint foobus	圣福布斯|福布斯
+saint bovus	圣博夫斯
+saint quakko	圣夸科
+saint wiskus	圣威斯库斯
+saint honko	圣洪科
+saint balhu	圣巴尔胡
+zilbeetha	齐尔比莎
+flatheadia	扁头城堡
+brogmoidism	布罗格莫伊德学说|布罗格莫伊德教
+famathria	法马斯里亚|法马斯里亚四大神奇苍蝇|法马斯里亚神奇苍蝇
+frobozzco building	弗罗博兹公司总部
+frobozzco	弗罗博兹公司国际集团|弗罗博兹公司国际|弗罗博兹公司
+frobozz	弗罗博兹
+fublio valley	弗布里奥山谷|弗布里奥
+fenshire	芬郡
+quilbozza	奎尔博扎海滩|奎尔博扎
+flathead ocean	扁头海|大海|海
+frigid river	寒冰河|河
+frigid valley	寒冰河谷
+eastlands	东部
+westlands	西部
+froblo park	弗罗布洛公园
+borphee	博菲
+pheebor	菲博尔
+fcd#3	三号防洪大坝|防洪大坝|大坝|防洪大坝三号
+largoneth castle	拉尔戈内斯城堡|拉尔戈内斯
+egreth castle	埃格雷斯城堡|埃格雷斯
+foobia	福比亚山|福比亚
+shadowland	阴影之地
+rockville estates	洛克维尔庄园|洛克维尔
+royal museum	皇家博物馆
+mareilon	梅雷隆
+galepath	加勒帕斯
+antharia	安塔里亚
+anthar	安塔尔
+stadium	扁头体育场|体育场
+gray mountains	灰色群山
+flathead mountains	扁头山脉
+zorbel pass	佐贝尔山口
+thriff	斯里夫
+accardi	阿卡迪|滨海阿卡迪
+gurth	古尔斯|古尔斯城
+miznia	米兹尼亚
+mizniaport	米兹尼亚港
+mithicus	米西库斯
+festeron	费斯特隆
+frotzen	弗罗岑田野|弗罗岑
+foozle	福兹尔港|福兹尔
+aragain falls	阿拉盖恩瀑布|瀑布
+fjord	扁头峡湾|峡湾
+empire	地下大帝国|帝国
+quendor	昆多
+diablo massacre	迪亚布洛大屠杀
+zucchini wars	西葫芦战争
+treaty of znurg	兹努格条约
+ragweed gulch	豚草谷战役|豚草谷
+endless fire	无尽之火
+granola riots	格兰诺拉暴乱
+snarfem	斯纳菲姆
+inquisition	宗教裁判所
+stew	博夫贝利炖菜|炖菜
+jewel of jerrimore	杰里莫尔的宝石|杰里莫尔受诅宝石
+bloit	布洛特
+chess	国际象棋|象棋
+curse	诅咒|梅加博兹的诅咒
+curse day	诅咒日
+hellhound	地狱犬
+mithican chameleon	米西库斯变色龙|变色龙
+polar gumffbeast	极地冈弗兽|冈弗兽
+wishyfoo	威希福|威希福人
+prevaricon	普雷瓦里孔|普雷瓦里孔人
+veritassi	维里塔西|维里塔西人
+great highway	地下大公路|公路
+enchanters guild	巫师公会|公会
+minx	明克斯
+windcat	风猫
+granola mine	格兰诺拉矿场|矿场
+iron mine	铁矿井
+cave	洞穴|山洞
+village	村庄
+bodies	尸体
+sailor	水手
+saint	守护圣徒
+cards	牌|纸牌
+flattest slab	最平的石板
+shortest slab	最短的石板
+longest slab	最长的石板
+dustiest slab	积灰最多的石板
+darkest slab	颜色最深的石板|最深的石板
+oldest slab	最旧的石板|最老的石板
+newest slab	最新的石板
+# —— 复数 ——
+orbs	所有宝珠|所有的宝珠|全部宝珠|四颗宝珠|宝珠们
+flies	所有苍蝇|所有的苍蝇|全部苍蝇|四只苍蝇|三只苍蝇|苍蝇们
+passages	两条通道|所有通道|所有的通道
+vials	两个瓶子|所有瓶子|所有的瓶子
+keys	所有钥匙|所有的钥匙|两把钥匙
+# —— 方向 ——
+north	北
+south	南
+east	东
+west	西
+northeast	东北
+northwest	西北
+southeast	东南
+southwest	西南
+# —— 补充的景物 ——
+poem	诗|诗句|墙上的诗|那首诗
+label	标签
+iron ore	铁矿石|铁矿
+fireplace	壁炉
+fresco	壁画
+small trees	小树
+otto	奥托

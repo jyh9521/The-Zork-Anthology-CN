@@ -63,6 +63,9 @@ def locale_data(g):
     if os.path.exists(os.path.join(d, "tables.tsv")):
         for key, text in tsv(os.path.join(d, "tables.tsv")):
             out.append(("S", key[1:], esc(text)) if key[0] == "@" else ("M", key, text))
+    if os.path.exists(os.path.join(d, "pictures.tsv")):
+        for ids, *op in tsv(os.path.join(d, "pictures.tsv")):
+            out += [("I", n, *op) for n in ids.split(",")]
     out += [("T", r[0], r[1]) for r in tsv(os.path.join(d, "nouns.tsv"))]
     for path in (os.path.join(d, "commands.tsv"), os.path.join(LOCALE, "parser", "commands.tsv")):
         if os.path.exists(path):  # 单部作品的指令优先于共用指令

@@ -24,12 +24,14 @@ namespace ZorkCN
         }
         struct Token { public string Word, Chinese; }
 
-        const string Determiner = "^(?:这里的|那里的|地上的|我的|他的|它的|身上的|手里的|手中的)?(?:[这那]?[一两]?(?:个|把|张|只|盏|根|扇|本|支|瓶|块|颗|条|件|份|些|座|棵|具|枚|对|堆|台|艘|面|幅)|[这那])?";
+        const string Determiner = "^(?:这里的|那里的|地上的|我的|你的|他的|它的|身上的|手里的|手中的)?(?:[这那]?[一两]?(?:个|把|张|只|盏|根|扇|本|支|瓶|块|颗|条|件|份|些|座|棵|具|枚|对|堆|台|艘|面|幅)|[这那])?";
         static readonly Regex Cjk = new Regex(@"[\u3400-\u9fff]");
         static readonly Regex Ascii = new Regex(@"^[a-z0-9$][a-z0-9' \-]*$");
         readonly LocaleData data;
         readonly List<Pattern> patterns = new List<Pattern>();
         string unknown;
+        /// <summary>玩家所在房间的编号。名词表里写成“石板@146”的说法只在这个房间有效，优先于没有编号的说法。</summary>
+        public int Room;
 
         public ChineseCommand(LocaleData data)
         {
@@ -65,11 +67,30 @@ namespace ZorkCN
             return s;
         }
 
+        const string Step = @"(?:[，,、.。;；\s]|再|然后|接着)*(?:向|往|朝)?(?<D>东北|东南|西北|西南|东|南|西|北)(?:边|方|面)?(?:方向)?(?:走|移动|跳)?(?:(?<N>[0-9一两二三四五六七八])(?:步|格|次))?";
+        static readonly Regex StepList = new Regex("^(?<A>[^，,、.。;；：]+)[，,：](?:" + Step + ")+[.。]?$", RegexOptions.CultureInvariant);
+        static readonly Regex OneStep = new Regex("\\G" + Step, RegexOptions.CultureInvariant);
+
+        /// <summary>让别人连续走几步：“骑士，向北两格，再向西一格”改成“骑士，北.北.西”。</summary>
+        static string Steps(string s)
+        {
+            Match m = StepList.Match(s);
+            if (!m.Success || (m.Groups["D"].Captures.Count < 2 && m.Groups["N"].Captures.Count == 0)) return s;
+            if (Regex.IsMatch(m.Groups["A"].Value, "^(?:向|往|朝)?(?:走)?[东南西北]")) return s;
+            var b = new StringBuilder();
+            for (Match x = OneStep.Match(s, m.Groups["A"].Length + 1); x.Success; x = x.NextMatch())
+            {
+                int n = x.Groups["N"].Success ? Number(x.Groups["N"].Value) : 1;
+                for (int i = 0; i < n && i < 9; i++) b.Append(b.Length > 0 ? "." : "").Append(x.Groups["D"].Value);
+            }
+            return m.Groups["A"].Value + "，" + b;
+        }
+
         public Result Translate(string input)
         {
             var r = new Result();
             var tokens = new List<Token>();
-            foreach (string part in Regex.Split(Normalize(input), @"[。.；;!?]+|(?:[，,]\s*)?(?:然后|接着|随后|之后再)[，,]?"))
+            foreach (string part in Regex.Split(Steps(Normalize(input)), @"[。.；;!?]+|(?:[，,]\s*)?(?:然后|接着|随后|之后再)[，,]?"))
             {
                 string s = part.Trim(' ', '，', ',');
                 if (s.Length == 0) continue;
@@ -216,9 +237,10 @@ namespace ZorkCN
         {
             var r = new List<Token>();
             string[] w = english.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
-            // 中文整体挂在最后一个单词上，前面的单词显示为空
+            // 中文整体挂在中心词上：“X of Y”挂在 of 前面的词，其余挂在最后一个词；别的单词显示为空
+            int head = Array.IndexOf(w, "of") > 0 ? Array.IndexOf(w, "of") - 1 : w.Length - 1;
             for (int i = 0; i < w.Length; i++)
-                r.Add(new Token { Word = w[i], Chinese = chinese == null ? null : i == w.Length - 1 ? chinese : "" });
+                r.Add(new Token { Word = w[i], Chinese = chinese == null ? null : i == head ? chinese : "" });
             return r;
         }
 
@@ -262,10 +284,10 @@ namespace ZorkCN
         List<Token> Single(string s)
         {
             string e;
-            if (data.Nouns.TryGetValue(s, out e)) return Words(e, s);
+            if (data.Nouns.TryGetValue(s + "@" + Room, out e) || data.Nouns.TryGetValue(s, out e)) return Words(e, s);
             if (Ascii.IsMatch(s)) return Words(s, null);
             string t = Regex.Replace(s, Determiner, "");
-            if (t.Length > 0 && t != s && data.Nouns.TryGetValue(t, out e)) return Words(e, t);
+            if (t.Length > 0 && t != s && (data.Nouns.TryGetValue(t + "@" + Room, out e) || data.Nouns.TryGetValue(t, out e))) return Words(e, t);
             t = t.Replace("的", "");
             if (t.Length > 0 && data.Nouns.TryGetValue(t, out e)) return Words(e, s);
             return null;

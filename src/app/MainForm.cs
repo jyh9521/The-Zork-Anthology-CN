@@ -14,11 +14,18 @@ namespace ZorkCN
         readonly InstalledGame game;
         readonly string folder;
         readonly RichTextBox page = new RichTextBox();
+        /// <summary>带图形的作品里，小游戏、提示等画面的文字写在这里，不混进正文。</summary>
+        readonly RichTextBox scene;
+        /// <summary>当前写入的文本框：page 或 scene。</summary>
+        RichTextBox target;
         readonly TextBox input = new TextBox();
         readonly Label place = new Label(), score = new Label(), prompt = new Label();
         readonly Panel inputRow = new Panel(), pageFrame = new Panel();
         /// <summary>带上部窗口的作品用它显示地图和菜单，此时不显示普通的状态栏。</summary>
         readonly ScreenView view;
+        /// <summary>带图形的作品的画面，正文区域嵌在画面里。</summary>
+        readonly CanvasView canvas;
+        readonly Timer blink = new Timer();
         readonly Label keyHint = new Label();
         readonly List<string> history = new List<string>();
         ToolStripMenuItem english, transcriptItem;
@@ -35,33 +42,30 @@ namespace ZorkCN
             catch (DllNotFoundException) { }
             catch (EntryPointNotFoundException) { }
             folder = GameFiles.SaveFolder(game.Id);
-            if (game.Story[0] > 3) view = new ScreenView { Dock = DockStyle.Top, Height = 0, Clicked = ViewClicked, Scrolled = delegate(int d) { ScrollPanel(d > 0 ? 0x81 : 0x82); } };
+            if (game.Story[0] == 6)
+            {
+                canvas = new CanvasView { Dock = DockStyle.Fill, Clicked = CanvasClicked };
+                scene = new RichTextBox { Visible = false };
+                blink.Tick += delegate { if (session != null && !over) { session.Tick(); canvas.Invalidate(); } };
+            }
+            if (game.Story[0] == 5) view = new ScreenView { Dock = DockStyle.Top, Height = 0, Clicked = ViewClicked, Scrolled = delegate(int d) { ScrollPanel(d > 0 ? 0x81 : 0x82); } };
             Text = game.Title;
             BackColor = Theme.Page;
             StartPosition = FormStartPosition.CenterScreen;
             AutoScaleMode = AutoScaleMode.None;
-            ClientSize = new Size(Dpi(view == null ? 940 : 1000), Dpi(view == null ? 680 : 760));
+            ClientSize = canvas != null ? new Size(Dpi(1000), Dpi(826)) : new Size(Dpi(view == null ? 940 : 1000), Dpi(view == null ? 680 : 760));
             MinimumSize = new Size(Dpi(520), Dpi(380));
             KeyPreview = true;
             foreach (string f in Directory.GetFiles(game.Root, "goggame-*.ico"))
                 try { Icon = new Icon(f); break; } catch (ArgumentException) { }
 
-            page.HandleCreated += delegate { Darken(page); };
-            page.Dock = DockStyle.Fill;
-            page.ReadOnly = true;
-            page.BorderStyle = BorderStyle.None;
-            page.BackColor = Theme.Page;
-            page.ForeColor = Theme.Text;
-            page.ScrollBars = RichTextBoxScrollBars.Vertical;
-            page.DetectUrls = false;
-            page.LanguageOption = 0;    // 不让控件自行替换中文字体
-            page.HideSelection = true;
-            page.TabStop = false;
-            page.ImeMode = ImeMode.Disable;
-            page.KeyPress += delegate(object o, KeyPressEventArgs e) { if (KeyMode) return; input.Focus(); if (e.KeyChar >= ' ') { input.AppendText(e.KeyChar.ToString()); e.Handled = true; } };
-            pageFrame.Dock = DockStyle.Fill;
-            pageFrame.Padding = new Padding(Dpi(28), Dpi(14), Dpi(6), Dpi(8));
+            SetUp(page);
+            if (scene != null) SetUp(scene);
+            target = page;
+            if (canvas == null) pageFrame.Dock = DockStyle.Fill;
+            pageFrame.Padding = canvas == null ? new Padding(Dpi(28), Dpi(14), Dpi(6), Dpi(8)) : new Padding(Dpi(10), Dpi(6), Dpi(2), Dpi(2));
             pageFrame.Controls.Add(page);
+            if (scene != null) pageFrame.Controls.Add(scene);
 
             prompt.Text = "＞";
             prompt.Dock = DockStyle.Left;
@@ -103,14 +107,32 @@ namespace ZorkCN
             var line = new Panel { Dock = DockStyle.Top, Height = 1, BackColor = Theme.Line };
 
             MenuStrip menu = BuildMenu();
-            Controls.Add(pageFrame);
+            if (canvas != null) { canvas.Controls.Add(pageFrame); Controls.Add(canvas); }
+            else Controls.Add(pageFrame);
             Controls.Add(inputRow);
             Controls.Add(line);
-            if (view != null) Controls.Add(view); else Controls.Add(status);
+            if (view != null) Controls.Add(view); else if (canvas == null) Controls.Add(status);
             Controls.Add(menu);
             MainMenuStrip = menu;
             LoadSettings();
             ApplyFont();
+        }
+
+        void SetUp(RichTextBox t)
+        {
+            t.HandleCreated += delegate { Darken(t, canvas != null); };
+            t.Dock = DockStyle.Fill;
+            t.ReadOnly = true;
+            t.BorderStyle = BorderStyle.None;
+            t.BackColor = Theme.Page;
+            t.ForeColor = Theme.Text;
+            t.ScrollBars = RichTextBoxScrollBars.Vertical;
+            t.DetectUrls = false;
+            t.LanguageOption = 0;    // 不让控件自行替换中文字体
+            t.HideSelection = true;
+            t.TabStop = false;
+            t.ImeMode = ImeMode.Disable;
+            t.KeyPress += delegate(object o, KeyPressEventArgs e) { if (KeyMode) return; input.Focus(); if (e.KeyChar >= ' ') { input.AppendText(e.KeyChar.ToString()); e.Handled = true; } };
         }
 
         protected override void OnHandleCreated(EventArgs e)
@@ -127,12 +149,12 @@ namespace ZorkCN
             catch (DllNotFoundException) { }
         }
 
-        static void Darken(Control c)
+        static void Darken(Control c, bool light)
         {
             try
             {
-                AllowDarkModeForWindow(c.Handle, true);
-                SetWindowTheme(c.Handle, "DarkMode_Explorer", null);
+                AllowDarkModeForWindow(c.Handle, !light);
+                SetWindowTheme(c.Handle, light ? "Explorer" : "DarkMode_Explorer", null);
             }
             catch (DllNotFoundException) { }
             catch (EntryPointNotFoundException) { }
@@ -152,7 +174,7 @@ namespace ZorkCN
         {
             var m = new MenuStrip { Renderer = new ToolStripProfessionalRenderer(new Theme.MenuColors()) { RoundedEdges = false }, BackColor = Theme.Bar, ForeColor = Theme.Text, Font = new Font(Theme.Face, 9) };
             ToolStripMenuItem g = TopMenu(m, "游戏(&G)"), v = TopMenu(m, "显示(&V)"), h = TopMenu(m, "帮助(&H)");
-            bool keys = game != null && game.Story[0] > 3;  // 这些作品自己使用功能键
+            bool keys = game.Story[0] > 3;  // 这些作品自己使用功能键
             Item(g, "保存(&S)…", keys ? Keys.Control | Keys.S : Keys.F5, keys ? "Ctrl+S" : "F5", delegate { Command("保存"); });
             Item(g, "读取(&L)…", keys ? Keys.Control | Keys.L : Keys.F9, keys ? "Ctrl+L" : "F9", delegate { Command("读取"); });
             Item(g, "撤销一步(&U)", Keys.Control | Keys.Z, "Ctrl+Z", delegate { Command("撤销"); });
@@ -195,19 +217,23 @@ namespace ZorkCN
             base.OnShown(e);
         }
 
+        /// <summary>测试用的随机种子，0 表示每局不同。</summary>
+        public static int Seed;
         void NewGame()
         {
-            session = new GameSession(game.Story, game.Data, Environment.TickCount);
+            session = new GameSession(game.Story, game.Data, Seed == 0 ? Environment.TickCount : Seed, game.Pictures);
             session.Text.English = english.Checked;
             session.SaveRequested = Save;
             session.RestoreRequested = Restore;
             session.TranscriptChanged = Transcript;
             page.Clear();
+            target = page;
+            if (scene != null) { scene.Clear(); scene.Visible = false; page.Visible = true; canvas.Attach(session); }
             if (view != null) view.Attach(session.Screen);
             over = false;
             dirty = false;
             Step(null);
-            if (!english.Checked) Write(view == null ? "输入中文指令，例如“打开邮箱”“往北走”。按 F1 查看玩法说明\n\n" : "输入中文指令。按 Ctrl+H 查看玩法说明\n\n", Theme.Dim, FontStyle.Regular);
+            if (!english.Checked && canvas == null) Write(game.Story[0] == 3 ? "输入中文指令，例如“打开邮箱”“往北走”。按 F1 查看玩法说明\n\n" : "输入中文指令。按 Ctrl+H 查看玩法说明\n\n", Theme.Dim, FontStyle.Regular);
         }
 
         /// <summary>执行一条指令，界面按钮和输入框共用。</summary>
@@ -225,7 +251,7 @@ namespace ZorkCN
         void SendKey(int zscii)
         {
             if (over || session == null) return;
-            int start = page.TextLength;
+            int start = target.TextLength;
             if (KeyMode) session.Key(zscii);
             else if (session.State == ZState.WaitingInput) session.Terminate(zscii);
             else return;
@@ -241,12 +267,20 @@ namespace ZorkCN
             input.Focus();
         }
 
+        void CanvasClicked(int x, int y, bool twice)
+        {
+            if (over || session == null) return;
+            session.Mouse(x, y);
+            SendKey(twice ? 0xfd : 0xfe);
+            input.Focus();
+        }
+
         void ScrollPanel(int zscii) { if (view != null && !KeyMode) SendKey(zscii); }
 
         /// <summary>键盘按键对应的 ZSCII 编号，不处理的返回 0。</summary>
         int GameKey(Keys key)
         {
-            if (view == null || over) return 0;
+            if (game.Story[0] < 5 || over) return 0;
             if (key >= Keys.F1 && key <= Keys.F10) return 0x85 + (key - Keys.F1);
             if (key >= Keys.NumPad0 && key <= Keys.NumPad9 && (KeyMode || input.TextLength == 0)) return 0x91 + (key - Keys.NumPad0);
             if (key == (Keys.Control | Keys.Up)) return 0x81;
@@ -275,11 +309,30 @@ namespace ZorkCN
         /// <summary>按游戏当前的要求切换输入框和按键提示，并重画上部窗口。</summary>
         void Arrange()
         {
-            if (session == null || view == null) return;
+            if (session == null || game.Story[0] < 5) return;
             bool key = KeyMode;
             input.Visible = !key;
             keyHint.Visible = key;
             if (key) ActiveControl = null;
+            if (canvas != null)
+            {
+                if (page.BackColor != canvas.Paper)
+                {
+                    pageFrame.BackColor = page.BackColor = scene.BackColor = canvas.Paper;
+                    page.SelectAll();
+                    page.SelectionColor = canvas.TextInk;
+                    page.Select(page.TextLength, 0);
+                }
+                Rectangle r = canvas.TextArea;
+                pageFrame.Visible = r.Width > 60 && r.Height > 30;
+                if (pageFrame.Visible) pageFrame.Bounds = r;
+                blink.Enabled = false;
+                if (session.Machine.Interval > 0) { blink.Interval = session.Machine.Interval * 100; blink.Enabled = true; }
+                string preset = session.Machine.Preset;
+                if (!key && preset.Length > 0 && input.TextLength == 0) { input.Text = preset; input.SelectionStart = preset.Length; }
+                canvas.Invalidate();
+                return;
+            }
             view.Height = view.Fit(view.Width, (ClientSize.Height - inputRow.Height) * 2 / 3);
             view.Invalidate();
         }
@@ -288,7 +341,7 @@ namespace ZorkCN
 
         void Step(string text)
         {
-            int start = page.TextLength;
+            int start = target.TextLength;
             string reply = null;
             if (text != null)
             {
@@ -301,7 +354,9 @@ namespace ZorkCN
 
         void Refresh(string reply, int start)
         {
-            if (reply == null) Show(session.Run());
+            string output = reply == null ? session.Run() : null;
+            if (canvas != null) Arrange();
+            if (output != null) Show(output);
             Arrange();
             place.Text = session.Location;
             score.Text = session.Text.English ? "Score " + session.Score + "    Moves " + session.Moves : "得分 " + session.Score + "    步数 " + session.Moves;
@@ -317,7 +372,7 @@ namespace ZorkCN
         /// <summary>输出游戏文本：房间名用强调色，去掉末尾的提示符。</summary>
         void Show(string text)
         {
-            if (view != null) { ShowStyled(text); return; }
+            if (game.Story[0] > 3) { ShowStyled(text); return; }
             text = text.TrimEnd();
             if (text.EndsWith(">")) text = text.Substring(0, text.Length - 1).TrimEnd();
             string room = session.Location;
@@ -336,11 +391,15 @@ namespace ZorkCN
         {
             int end = text.Length;
             while (end > 0 && (char.IsWhiteSpace(text[end - 1]) || text[end - 1] == '>' || Mark(text[end - 1]))) end--;
+            // 末尾的画面切换标记要保留
+            string tail = "";
+            foreach (char c in text.Substring(end)) if (c >= GameSession.ClearMark && c <= GameSession.StoryMark) tail += c;
+            text = text.Substring(0, end) + tail;
             int style = 0, at = 0;
             bool any = false;
-            for (int i = 0; i <= end; i++)
+            for (int i = 0; i <= text.Length; i++)
             {
-                if (i < end && !Mark(text[i])) continue;
+                if (i < text.Length && !Mark(text[i])) continue;
                 string part = text.Substring(at, i - at);
                 if (!any) part = part.TrimStart('\n');
                 if (part.Length > 0)
@@ -348,34 +407,74 @@ namespace ZorkCN
                     any = true;
                     Write(part, (style & 3) != 0 ? Theme.Brass : (style & 4) != 0 ? Theme.Accent : Theme.Text, (style & 3) != 0 ? FontStyle.Bold : FontStyle.Regular);
                 }
-                if (i < end) style = text[i] - GameSession.StyleBase;
+                if (i < text.Length)
+                {
+                    char c = text[i];
+                    if (c < GameSession.ClearMark) style = c - GameSession.StyleBase;
+                    else if (c >= GameSession.PictureBase) { Picture(c - GameSession.PictureBase); any = true; }
+                    else
+                    {
+                        if (c == GameSession.ClearMark) { if (target == scene) scene.Clear(); }
+                        else
+                        {
+                            if (any) Write("\n\n", Theme.Text, FontStyle.Regular);
+                            target = c == GameSession.SceneMark ? scene : page;
+                            page.Visible = target == page;
+                            scene.Visible = target == scene;
+                        }
+                        any = false;
+                    }
+                }
                 at = i + 1;
             }
             if (any) Write("\n\n", Theme.Text, FontStyle.Regular);
         }
-        static bool Mark(char c) { return c >= GameSession.StyleBase && c < GameSession.StyleBase + 16; }
+
+        /// <summary>在正文里插入一张图片。章首的大字和后面的字连在一起，房间图标单独占一行。</summary>
+        void Picture(int id)
+        {
+            float line = new Font(Theme.Face, size).GetHeight(96) * Dpi(100) / 100f;
+            bool icon = id >= 205 && id <= 329;
+            using (Bitmap b = canvas.Inline(id, Math.Max(1, line * (icon ? 1.5f : 2.2f) / (icon ? 25 : 42))))
+            {
+                byte[] dib;
+                using (var m = new MemoryStream()) { b.Save(m, System.Drawing.Imaging.ImageFormat.Bmp); dib = m.ToArray(); }
+                var rtf = new StringBuilder("{\\rtf1{\\pict\\dibitmap0");
+                float dpi = Dpi(9600) / 100f;
+                rtf.AppendFormat("\\picw{0}\\pich{1}\\picwgoal{2}\\pichgoal{3} ", b.Width, b.Height, (int)(b.Width * 1440 / dpi), (int)(b.Height * 1440 / dpi));
+                for (int i = 14; i < dib.Length; i++) rtf.Append(dib[i].ToString("x2"));
+                rtf.Append("}}");
+                target.Select(target.TextLength, 0);
+                target.ReadOnly = false;
+                target.SelectedRtf = rtf.ToString();
+                target.ReadOnly = true;
+            }
+            if (icon) Write("\n", Theme.Text, FontStyle.Regular);
+            if (transcript != null) transcript.Write(canvas.Letter(id));
+        }
+        static bool Mark(char c) { return c >= GameSession.StyleBase && c <= GameSession.StoryMark || c >= GameSession.PictureBase && c < GameSession.PictureBase + 512; }
 
         void Write(string s, Color color, FontStyle style)
         {
-            page.SelectionStart = page.TextLength;
-            page.SelectionLength = 0;
-            page.SelectionColor = color;
-            page.SelectionFont = new Font(Theme.Face, size, style);
+            target.SelectionStart = target.TextLength;
+            target.SelectionLength = 0;
+            target.SelectionColor = canvas == null ? color : color == Theme.Text ? canvas.TextInk : Theme.OnPaper(color, canvas.Paper);
+            target.SelectionFont = new Font(Theme.Face, FontSize(target), style);
             var f = new ParaFormat { Size = Marshal.SizeOf(typeof(ParaFormat)), Mask = 0x100, LineSpacing = 21, Rule = 5 };
-            SendMessage(page.Handle, 0x447, IntPtr.Zero, ref f);
-            page.AppendText(s);
+            SendMessage(target.Handle, 0x447, IntPtr.Zero, ref f);
+            target.AppendText(s);
             if (transcript != null) transcript.Write(s.Replace("\n", "\r\n"));
         }
 
         /// <summary>滚到末尾；新内容超过一屏时停在新内容开头，避免漏看。</summary>
         void ScrollFrom(int start)
         {
-            page.SelectionStart = page.TextLength;
-            page.ScrollToCaret();
-            SendMessage(page.Handle, 0x115, (IntPtr)7, IntPtr.Zero);
-            int top = page.GetLineFromCharIndex(page.GetCharIndexFromPosition(new Point(2, 2)));
-            int want = page.GetLineFromCharIndex(start);
-            if (want < top) SendMessage(page.Handle, 0xB6, IntPtr.Zero, (IntPtr)(want - top));
+            target.SelectionStart = target.TextLength;
+            target.ScrollToCaret();
+            SendMessage(target.Handle, 0x115, (IntPtr)7, IntPtr.Zero);
+            int top = target.GetLineFromCharIndex(target.GetCharIndexFromPosition(new Point(2, 2)));
+            int want = target.GetLineFromCharIndex(start);
+            if (want < top) SendMessage(target.Handle, 0xB6, IntPtr.Zero, (IntPtr)(want - top));
             input.Focus();
         }
 
@@ -402,7 +501,7 @@ namespace ZorkCN
             else if (e.KeyCode == Keys.PageUp || e.KeyCode == Keys.PageDown)
             {
                 e.SuppressKeyPress = true;
-                SendMessage(page.Handle, 0x115, (IntPtr)(e.KeyCode == Keys.PageUp ? 2 : 3), IntPtr.Zero);
+                SendMessage(target.Handle, 0x115, (IntPtr)(e.KeyCode == Keys.PageUp ? 2 : 3), IntPtr.Zero);
             }
         }
 
@@ -421,26 +520,35 @@ namespace ZorkCN
             if (next == size) return;
             size = next;
             ApplyFont();
-            // 逐段更新字号，保留颜色和粗细
-            page.SuspendLayout();
-            for (int i = 0; i < page.TextLength; )
+            foreach (RichTextBox t in scene == null ? new[] { page } : new[] { page, scene }) Restyle(t);
+            ScrollFrom(target.TextLength);
+        }
+
+        /// <summary>逐段更新字号，保留颜色和粗细。</summary>
+        void Restyle(RichTextBox t)
+        {
+            t.SuspendLayout();
+            for (int i = 0; i < t.TextLength; )
             {
-                int end = page.Text.IndexOf('\n', i);
-                end = end < 0 ? page.TextLength : end + 1;
-                page.Select(i, end - i);
-                FontStyle style = page.SelectionFont == null ? FontStyle.Regular : page.SelectionFont.Style;
-                page.SelectionFont = new Font(Theme.Face, size, style);
+                int end = t.Text.IndexOf('\n', i);
+                end = end < 0 ? t.TextLength : end + 1;
+                t.Select(i, end - i);
+                FontStyle style = t.SelectionFont == null ? FontStyle.Regular : t.SelectionFont.Style;
+                t.SelectionFont = new Font(Theme.Face, FontSize(t), style);
                 i = end;
             }
-            page.ResumeLayout();
-            ScrollFrom(page.TextLength);
+            t.ResumeLayout();
         }
+
+        /// <summary>小游戏的说明区很矮，字号略小。</summary>
+        float FontSize(RichTextBox t) { return t == page ? size : Math.Max(9, size * 0.85f); }
 
         void ApplyFont()
         {
             input.Font = new Font(Theme.Face, size);
             prompt.Font = input.Font;
             page.Font = input.Font;
+            if (scene != null) scene.Font = new Font(Theme.Face, FontSize(scene));
             inputRow.Height = input.PreferredHeight + Dpi(24);
             prompt.Width = input.PreferredHeight + Dpi(26);
             PlaceInput();
@@ -455,6 +563,7 @@ namespace ZorkCN
         {
             english.Checked = !english.Checked;
             session.Text.English = english.Checked;
+            if (canvas != null) { session.Redraw(); canvas.Attach(session); }
             if (!KeyMode) Command(english.Checked ? "look" : "看");
         }
 
@@ -527,7 +636,7 @@ namespace ZorkCN
             using (var f = new Form { Text = "玩法说明", ClientSize = new Size(Dpi(680), Dpi(640)), StartPosition = FormStartPosition.CenterParent, BackColor = Theme.Page, MinimizeBox = false, MaximizeBox = false, ShowInTaskbar = false, ShowIcon = false, KeyPreview = true })
             {
                 var t = new RichTextBox { Dock = DockStyle.Fill, ReadOnly = true, LanguageOption = 0, BorderStyle = BorderStyle.None, BackColor = Theme.Page, ForeColor = Theme.Text, Font = new Font(Theme.Face, 11), Text = GameFiles.Help(game.Id) };
-                t.HandleCreated += delegate { Darken(t); };
+                t.HandleCreated += delegate { Darken(t, false); };
                 f.HandleCreated += delegate { DarkTitle(f); };
                 var p = new Panel { Dock = DockStyle.Fill, Padding = new Padding(Dpi(24), Dpi(18), Dpi(6), Dpi(12)) };
                 p.Controls.Add(t);

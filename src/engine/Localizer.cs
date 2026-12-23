@@ -45,7 +45,8 @@ namespace ZorkCN
                 case TextKind.Char:
                     {
                         string c;
-                        line.Append(data.Strings.TryGetValue(site, out c) ? (c == "=" ? text : c) : data.Tables.TryGetValue("char " + text, out c) ? c : text);
+                        if (data.Strings.TryGetValue(site, out c) && c.IndexOf('{') >= 0) { Template(site, text, false); break; }
+                        line.Append(c != null ? (c == "=" ? text : c) : data.Tables.TryGetValue("char " + text, out c) ? c : text);
                         break;
                     }
                 case TextKind.Ram:
@@ -154,6 +155,7 @@ namespace ZorkCN
                 if (prep && data.Preps.TryGetValue(key, out r)) return r;
                 if (data.Words.TryGetValue(key, out r) || data.Preps.TryGetValue(key, out r)) return r;
             }
+            foreach (var t in Typed.Values) if (t.Value.Length > 0 && string.Equals(t.Key, text.Trim(), System.StringComparison.OrdinalIgnoreCase)) return t.Value;
             return text;
         }
 

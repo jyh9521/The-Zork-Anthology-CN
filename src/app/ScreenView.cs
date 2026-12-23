@@ -36,21 +36,6 @@ namespace ZorkCN
 
         int Left0 { get { return (int)(Width - cw * Screen.Columns) / 2; } }
 
-        static Color Ink(int c)
-        {
-            switch (c)
-            {
-                case 2: return Theme.Page;
-                case 3: return Color.FromArgb(0xd8, 0x6a, 0x5c);
-                case 4: return Color.FromArgb(0x79, 0xb8, 0x6a);
-                case 5: return Color.FromArgb(0xe6, 0xc9, 0x5c);
-                case 6: return Color.FromArgb(0x2c, 0x4a, 0x7c);
-                case 7: return Color.FromArgb(0xb0, 0x7a, 0xc0);
-                case 8: return Color.FromArgb(0x5f, 0xb4, 0xb8);
-                default: return Theme.Text;
-            }
-        }
-
         protected override void OnPaint(PaintEventArgs e)
         {
             Graphics g = e.Graphics;
@@ -67,14 +52,14 @@ namespace ZorkCN
                     for (int c = 0; c < Screen.Columns; c++)
                     {
                         Cell x = screen.Cells[r, c];
-                        Color back = Ink((x.Style & 1) != 0 ? x.Fore : x.Back);
+                        Color back = CanvasView.Ink((x.Style & 1) != 0 ? x.Fore : x.Back);
                         if (back != BackColor) using (var b = new SolidBrush(back)) g.FillRectangle(b, Edge(c * cw), Edge(r * ch), Edge((c + 1) * cw) - Edge(c * cw), Edge((r + 1) * ch) - Edge(r * ch));
                     }
                     for (int c = 0; c < Screen.Columns; c++)
                     {
                         Cell x = screen.Cells[r, c];
                         if (x.Ch == 0 || x.Ch == ' ') continue;
-                        Color ink = Ink((x.Style & 1) != 0 ? x.Back : x.Fore);
+                        Color ink = CanvasView.Ink((x.Style & 1) != 0 ? x.Back : x.Fore);
                         if (x.Font == 3 && x.Ch < 128) { Glyph(g, x.Ch, c * cw, r * ch, ink); continue; }
                         bool wide = Screen.Wide(x.Ch);
                         using (var b = new SolidBrush(ink))

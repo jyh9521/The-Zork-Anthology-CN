@@ -103,7 +103,9 @@
     "zork2 str:11873",
     "zork2 str:11883",
     "zork2 str:11899",
-    "zork2 str:118af"
+    "zork2 str:118af",
+    "zorkzero str:17f50",
+    "zorkzero str:17f68"
    ]
   },
   {
@@ -218,7 +220,8 @@
    "en": "Dungeon Master",
    "target": "地下城主",
    "games": [
-    "zork3"
+    "zork3",
+    "zorkzero"
    ],
    "status": "proposed"
   },
@@ -266,7 +269,8 @@
    "en": "Santa Claus",
    "target": "圣诞老人",
    "games": [
-    "zork1"
+    "zork1",
+    "zorkzero"
    ],
    "status": "confirmed",
    "match": "Santa Claus"
@@ -348,7 +352,8 @@
    "en": "White Cliffs",
    "target": "白色悬崖",
    "games": [
-    "zork1"
+    "zork1",
+    "zorkzero"
    ],
    "status": "confirmed",
    "note": "房间名 White Cliffs Beach 译作“白崖河滩”",
@@ -409,11 +414,16 @@
    "en": "White House",
    "target": "白色房子",
    "games": [
-    "zork1"
+    "zork1",
+    "zorkzero"
    ],
    "status": "confirmed",
    "note": "指开场的房子，不译“白宫”",
-   "match": "white house"
+   "match": "white house",
+   "except": [
+    "zorkzero str:41874",
+    "zorkzero str:48c64"
+   ]
   },
   {
    "category": "地名",
@@ -521,7 +531,8 @@
    "games": [
     "zork1",
     "zork2",
-    "zork3"
+    "zork3",
+    "zorkzero"
    ],
    "status": "confirmed",
    "note": "句中 lamp 可简称“灯”或“提灯”",
@@ -593,7 +604,8 @@
    "en": "trap door",
    "target": "活板门",
    "games": [
-    "zork1"
+    "zork1",
+    "zorkzero"
    ],
    "status": "confirmed",
    "match": "trap door"
@@ -616,7 +628,8 @@
    "en": "sceptre",
    "target": "权杖",
    "games": [
-    "zork1"
+    "zork1",
+    "zorkzero"
    ],
    "status": "confirmed",
    "match": "sceptre"
@@ -772,7 +785,8 @@
    "games": [
     "zork1",
     "zork2",
-    "zork3"
+    "zork3",
+    "zorkzero"
    ],
    "status": "confirmed",
    "note": "得分头衔"
@@ -784,7 +798,8 @@
    "games": [
     "zork1",
     "zork2",
-    "zork3"
+    "zork3",
+    "zorkzero"
    ],
    "status": "confirmed",
    "note": "得分头衔"
@@ -877,7 +892,8 @@
    "target": "独角兽",
    "games": [
     "zork2",
-    "beyondzork"
+    "beyondzork",
+    "zorkzero"
    ],
    "status": "confirmed",
    "match": "unicorn"
@@ -887,7 +903,8 @@
    "en": "dragon",
    "target": "龙",
    "games": [
-    "zork2"
+    "zork2",
+    "zorkzero"
    ],
    "status": "confirmed",
    "match": "dragon"
@@ -937,7 +954,8 @@
    "en": "J. Pierpont Flathead",
    "target": "J·皮尔庞特·扁头",
    "games": [
-    "zork2"
+    "zork2",
+    "zorkzero"
    ],
    "status": "confirmed",
    "match": "J\\. Pierpont Flathead"
@@ -947,7 +965,8 @@
    "en": "Babe Flathead",
    "target": "贝比·扁头",
    "games": [
-    "zork2"
+    "zork2",
+    "zorkzero"
    ],
    "status": "confirmed",
    "match": "Babe Flathead"
@@ -987,7 +1006,8 @@
    "en": "volcano",
    "target": "火山",
    "games": [
-    "zork2"
+    "zork2",
+    "zorkzero"
    ],
    "status": "confirmed",
    "match": "volcano"
@@ -1007,7 +1027,8 @@
    "en": "magic wand",
    "target": "魔杖",
    "games": [
-    "zork2"
+    "zork2",
+    "zorkzero"
    ],
    "status": "confirmed",
    "match": "wand"
@@ -1093,7 +1114,8 @@
    "en": "Land of Shadow",
    "target": "阴影之地",
    "games": [
-    "zork3"
+    "zork3",
+    "zorkzero"
    ],
    "status": "confirmed",
    "match": "land of shadow"
@@ -1113,7 +1135,8 @@
    "en": "Royal Museum",
    "target": "皇家博物馆",
    "games": [
-    "zork3"
+    "zork3",
+    "zorkzero"
    ],
    "status": "confirmed",
    "match": "royal museum"
@@ -1123,7 +1146,8 @@
    "en": "Flathead Ocean",
    "target": "扁头海",
    "games": [
-    "zork3"
+    "zork3",
+    "zorkzero"
    ],
    "status": "confirmed",
    "match": "flathead ocean"
@@ -1176,7 +1200,8 @@
    "en": "Crown Jewels",
    "target": "皇室珠宝",
    "games": [
-    "zork3"
+    "zork3",
+    "zorkzero"
    ],
    "status": "confirmed",
    "match": "crown jewels"
@@ -1197,7 +1222,8 @@
    "target": "罗盘玫瑰",
    "games": [
     "zork3",
-    "beyondzork"
+    "beyondzork",
+    "zorkzero"
    ],
    "status": "confirmed",
    "match": "compass rose"
@@ -1207,12 +1233,14 @@
    "en": "FrobozzCo",
    "target": "弗罗博兹公司",
    "games": [
-    "zork3"
+    "zork3",
+    "zorkzero"
    ],
    "status": "confirmed",
    "match": "frobozzco",
    "except": [
-    "zork3 str:116b4"
+    "zork3 str:116b4",
+    "zorkzero str:4224c"
    ]
   },
   {
@@ -1321,7 +1349,8 @@
    "en": "Entharion",
    "target": "恩塔里昂",
    "games": [
-    "beyondzork"
+    "beyondzork",
+    "zorkzero"
    ],
    "status": "confirmed",
    "match": "entharion"
@@ -1381,7 +1410,8 @@
    "en": "bloodworm",
    "target": "血虫",
    "games": [
-    "beyondzork"
+    "beyondzork",
+    "zorkzero"
    ],
    "status": "confirmed",
    "match": "bloodworms?"
@@ -1471,7 +1501,8 @@
    "en": "hellhound",
    "target": "地狱犬",
    "games": [
-    "beyondzork"
+    "beyondzork",
+    "zorkzero"
    ],
    "status": "confirmed",
    "match": "hellhounds?"
@@ -1511,7 +1542,8 @@
    "en": "brogmoid",
    "target": "布罗格莫伊德",
    "games": [
-    "beyondzork"
+    "beyondzork",
+    "zorkzero"
    ],
    "status": "confirmed",
    "match": "brogmoids?"
@@ -1521,7 +1553,8 @@
    "en": "pterodactyl",
    "target": "翼手龙",
    "games": [
-    "beyondzork"
+    "beyondzork",
+    "zorkzero"
    ],
    "status": "confirmed",
    "match": "pterodactyls?"
@@ -1541,7 +1574,8 @@
    "en": "Thriff",
    "target": "斯里夫",
    "games": [
-    "beyondzork"
+    "beyondzork",
+    "zorkzero"
    ],
    "status": "confirmed",
    "match": "thriff"
@@ -1551,7 +1585,8 @@
    "en": "Gurth",
    "target": "古尔斯",
    "games": [
-    "beyondzork"
+    "beyondzork",
+    "zorkzero"
    ],
    "status": "confirmed",
    "match": "gurth"
@@ -1561,7 +1596,8 @@
    "en": "Accardi",
    "target": "阿卡迪",
    "games": [
-    "beyondzork"
+    "beyondzork",
+    "zorkzero"
    ],
    "status": "confirmed",
    "match": "accardi"
@@ -1571,7 +1607,8 @@
    "en": "Grubbo",
    "target": "格鲁博",
    "games": [
-    "beyondzork"
+    "beyondzork",
+    "zorkzero"
    ],
    "status": "confirmed",
    "match": "grubbo"
@@ -1581,7 +1618,8 @@
    "en": "Mizniaport",
    "target": "米兹尼亚港",
    "games": [
-    "beyondzork"
+    "beyondzork",
+    "zorkzero"
    ],
    "status": "confirmed",
    "match": "mizniaport"
@@ -1591,7 +1629,8 @@
    "en": "Miznia",
    "target": "米兹尼亚",
    "games": [
-    "beyondzork"
+    "beyondzork",
+    "zorkzero"
    ],
    "status": "confirmed",
    "match": "miznia"
@@ -1601,7 +1640,8 @@
    "en": "Pheebor",
    "target": "菲博尔",
    "games": [
-    "beyondzork"
+    "beyondzork",
+    "zorkzero"
    ],
    "status": "confirmed",
    "match": "pheebor"
@@ -1611,7 +1651,8 @@
    "en": "Borphee",
    "target": "博菲",
    "games": [
-    "beyondzork"
+    "beyondzork",
+    "zorkzero"
    ],
    "status": "confirmed",
    "match": "borphee"
@@ -1621,7 +1662,8 @@
    "en": "Fields of Frotzen",
    "target": "弗罗岑田野",
    "games": [
-    "beyondzork"
+    "beyondzork",
+    "zorkzero"
    ],
    "status": "confirmed",
    "match": "fields of frotzen"
@@ -1642,7 +1684,8 @@
    "en": "Antharia",
    "target": "安塔里亚",
    "games": [
-    "beyondzork"
+    "beyondzork",
+    "zorkzero"
    ],
    "status": "confirmed",
    "match": "antharian?"
@@ -1652,7 +1695,8 @@
    "en": "granola mines",
    "target": "格兰诺拉矿场",
    "games": [
-    "beyondzork"
+    "beyondzork",
+    "zorkzero"
    ],
    "status": "confirmed",
    "match": "granola mines?"
@@ -1662,7 +1706,8 @@
    "en": "Egreth",
    "target": "埃格雷斯",
    "games": [
-    "beyondzork"
+    "beyondzork",
+    "zorkzero"
    ],
    "status": "confirmed",
    "match": "egreth"
@@ -1672,7 +1717,8 @@
    "en": "Mareilon",
    "target": "梅雷隆",
    "games": [
-    "beyondzork"
+    "beyondzork",
+    "zorkzero"
    ],
    "status": "confirmed",
    "match": "mareilon"
@@ -1793,7 +1839,8 @@
    "en": "spenseweed",
    "target": "斯彭斯草",
    "games": [
-    "beyondzork"
+    "beyondzork",
+    "zorkzero"
    ],
    "status": "confirmed",
    "match": "spenseweed"
@@ -1813,7 +1860,8 @@
    "en": "morgia",
    "target": "莫尔吉亚",
    "games": [
-    "beyondzork"
+    "beyondzork",
+    "zorkzero"
    ],
    "status": "confirmed",
    "match": "morgia"
@@ -1843,7 +1891,8 @@
    "en": "Grueslayer",
    "target": "格鲁怪克星",
    "games": [
-    "beyondzork"
+    "beyondzork",
+    "zorkzero"
    ],
    "status": "confirmed",
    "match": "grueslayer"
@@ -1863,10 +1912,14 @@
    "en": "bloit",
    "target": "布洛特",
    "games": [
-    "beyondzork"
+    "beyondzork",
+    "zorkzero"
    ],
    "status": "confirmed",
-   "match": "bloits?"
+   "match": "bloits?",
+   "except": [
+    "zorkzero str:3bd4c"
+   ]
   },
   {
    "category": "咒语",
@@ -1927,6 +1980,880 @@
    ],
    "status": "confirmed",
    "match": "guncho"
+  },
+  {
+   "category": "人物",
+   "en": "jester",
+   "target": "弄臣",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "jester",
+   "except": [
+    "zorkzero str:29b81"
+   ]
+  },
+  {
+   "category": "人物",
+   "en": "Barbazzo Fernap",
+   "target": "巴巴佐·弗纳普",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "barbazzo fernap"
+  },
+  {
+   "category": "人物",
+   "en": "Wurb Flathead",
+   "target": "沃布·扁头",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "wurb flathead"
+  },
+  {
+   "category": "人物",
+   "en": "Idwit Oogle Flathead",
+   "target": "伊德维特·乌格尔·扁头",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "idwit oogle flathead"
+  },
+  {
+   "category": "人物",
+   "en": "Ursula Flathead",
+   "target": "厄休拉·扁头",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "ursula flathead"
+  },
+  {
+   "category": "人物",
+   "en": "Leonardo Flathead",
+   "target": "莱昂纳多·扁头",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "leonardo flathead"
+  },
+  {
+   "category": "人物",
+   "en": "John D. Flathead",
+   "target": "约翰·D·扁头",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "john d\\. flathead"
+  },
+  {
+   "category": "人物",
+   "en": "John Paul Flathead",
+   "target": "约翰·保罗·扁头",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "john paul flathead"
+  },
+  {
+   "category": "人物",
+   "en": "Johann Sebastian Flathead",
+   "target": "约翰·塞巴斯蒂安·扁头",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "johann sebastian flathead"
+  },
+  {
+   "category": "人物",
+   "en": "Stonewall Flathead",
+   "target": "石墙·扁头",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "stonewall flathead"
+  },
+  {
+   "category": "人物",
+   "en": "Thomas Alva Flathead",
+   "target": "托马斯·阿尔瓦·扁头",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "thomas alva flathead"
+  },
+  {
+   "category": "人物",
+   "en": "Lucrezia Flathead",
+   "target": "卢克雷齐娅·扁头",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "lucrezia flathead"
+  },
+  {
+   "category": "人物",
+   "en": "Ralph Waldo Flathead",
+   "target": "拉尔夫·沃尔多·扁头",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "ralph waldo flathead"
+  },
+  {
+   "category": "人物",
+   "en": "Frank Lloyd Flathead",
+   "target": "弗兰克·劳埃德·扁头",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "frank lloyd flathead"
+  },
+  {
+   "category": "人物",
+   "en": "Boswell Barwell",
+   "target": "博斯韦尔·巴韦尔",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "boswell barwell"
+  },
+  {
+   "category": "人物",
+   "en": "Frobesius Fublius",
+   "target": "弗罗贝修斯·福布里乌斯",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "frobesius fublius"
+  },
+  {
+   "category": "人物",
+   "en": "Zilbeetha",
+   "target": "齐尔比莎",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "zilbeetha"
+  },
+  {
+   "category": "人物",
+   "en": "Korboz",
+   "target": "科尔博兹",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "korboz"
+  },
+  {
+   "category": "人物",
+   "en": "Gumboz",
+   "target": "冈博兹",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "gumboz"
+  },
+  {
+   "category": "人物",
+   "en": "Quizbo Frotzwit",
+   "target": "奎兹博·弗罗茨维特",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "quizbo frotzwit"
+  },
+  {
+   "category": "人物",
+   "en": "Otto",
+   "target": "奥托",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "otto"
+  },
+  {
+   "category": "人物",
+   "en": "Duncanthrax",
+   "target": "邓肯斯拉克斯",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "duncanthrax"
+  },
+  {
+   "category": "人物",
+   "en": "Saint Foobus",
+   "target": "圣福布斯",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "saint foobus"
+  },
+  {
+   "category": "人物",
+   "en": "Zilbo",
+   "target": "齐尔博",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "zilbo"
+  },
+  {
+   "category": "人物",
+   "en": "Mumberthrax",
+   "target": "蒙伯斯拉克斯",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "mumberthrax"
+  },
+  {
+   "category": "人物",
+   "en": "Zorbius Blattus",
+   "target": "佐比乌斯·布拉图斯",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "zorbius blattus"
+  },
+  {
+   "category": "人物",
+   "en": "Zylo Pickthorn",
+   "target": "齐洛·皮克索恩",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "zylo pickthorn"
+  },
+  {
+   "category": "人物",
+   "en": "Davmar",
+   "target": "达夫马",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "davmar"
+  },
+  {
+   "category": "人物",
+   "en": "Belwit the Flat",
+   "target": "扁平者贝尔维特",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "belwit the flat"
+  },
+  {
+   "category": "人物",
+   "en": "Wishyfoo",
+   "target": "威希福",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "wishyfoo"
+  },
+  {
+   "category": "人物",
+   "en": "Prevaricon",
+   "target": "普雷瓦里孔",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "prevaricon"
+  },
+  {
+   "category": "人物",
+   "en": "Veritassi",
+   "target": "维里塔西",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "veritassi"
+  },
+  {
+   "category": "生物",
+   "en": "Polar Gumffbeast",
+   "target": "极地冈弗兽",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "polar gumffbeast"
+  },
+  {
+   "category": "地点",
+   "en": "Flatheadia",
+   "target": "扁头城堡",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "flatheadia",
+   "except": [
+    "zorkzero str:36b9c"
+   ]
+  },
+  {
+   "category": "地点",
+   "en": "Lake Flathead",
+   "target": "扁头湖",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "lake flathead"
+  },
+  {
+   "category": "地点",
+   "en": "Flathead Fjord",
+   "target": "扁头峡湾",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "flathead fjord"
+  },
+  {
+   "category": "地点",
+   "en": "Flathead Stadium",
+   "target": "扁头体育场",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "flathead stadium"
+  },
+  {
+   "category": "地点",
+   "en": "Gray Mountains",
+   "target": "灰色群山",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "gray mountains"
+  },
+  {
+   "category": "地点",
+   "en": "Fublio Valley",
+   "target": "弗布里奥山谷",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "fublio valley"
+  },
+  {
+   "category": "地点",
+   "en": "Port Foozle",
+   "target": "福兹尔港",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "port foozle"
+  },
+  {
+   "category": "地点",
+   "en": "Fenshire",
+   "target": "芬郡",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "fenshire"
+  },
+  {
+   "category": "地点",
+   "en": "Quilbozza Beach",
+   "target": "奎尔博扎海滩",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "quilbozza beach"
+  },
+  {
+   "category": "地点",
+   "en": "Zorbel Pass",
+   "target": "佐贝尔山口",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "zorbel pass"
+  },
+  {
+   "category": "地点",
+   "en": "Anthar",
+   "target": "安塔尔",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "anthar"
+  },
+  {
+   "category": "地点",
+   "en": "Famathria",
+   "target": "法马斯里亚",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "famathria",
+   "except": [
+    "zorkzero str:2d01b"
+   ]
+  },
+  {
+   "category": "地点",
+   "en": "Rockville Estates",
+   "target": "洛克维尔庄园",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "rockville estates"
+  },
+  {
+   "category": "地点",
+   "en": "Galepath",
+   "target": "加勒帕斯",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "galepath"
+  },
+  {
+   "category": "地点",
+   "en": "Largoneth",
+   "target": "拉尔戈内斯",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "largoneth"
+  },
+  {
+   "category": "地点",
+   "en": "Mount Foobia",
+   "target": "福比亚山",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "mount foobia"
+  },
+  {
+   "category": "地点",
+   "en": "Froblo Park",
+   "target": "弗罗布洛公园",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "froblo park"
+  },
+  {
+   "category": "地点",
+   "en": "Jerrimore",
+   "target": "杰里莫尔",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "jerrimore"
+  },
+  {
+   "category": "地点",
+   "en": "Oubliette",
+   "target": "地下土牢",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "oubliette",
+   "except": [
+    "zorkzero str:30bf0"
+   ]
+  },
+  {
+   "category": "地点",
+   "en": "Barbican",
+   "target": "瓮城",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "barbican"
+  },
+  {
+   "category": "地点",
+   "en": "Donjon",
+   "target": "主楼",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "donjon"
+  },
+  {
+   "category": "地点",
+   "en": "Perimeter Wall",
+   "target": "外围城墙",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "perimeter wall"
+  },
+  {
+   "category": "地点",
+   "en": "secret wing",
+   "target": "密翼",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "secret wing"
+  },
+  {
+   "category": "地点",
+   "en": "Underground Revenue Service (URS)",
+   "target": "地下税务局",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "underground revenue service \\(urs\\)"
+  },
+  {
+   "category": "机构",
+   "en": "Inquisition",
+   "target": "宗教裁判所",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "inquisition",
+   "check": [
+    "宗教裁判所",
+    "宗教裁判"
+   ]
+  },
+  {
+   "category": "事件",
+   "en": "Diablo Massacre",
+   "target": "迪亚布洛大屠杀",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "diablo massacre"
+  },
+  {
+   "category": "事件",
+   "en": "Zucchini Wars",
+   "target": "西葫芦战争",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "zucchini wars"
+  },
+  {
+   "category": "事件",
+   "en": "Treaty of Znurg",
+   "target": "《兹努格条约》",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "treaty of znurg",
+   "check": "兹努格条约"
+  },
+  {
+   "category": "事件",
+   "en": "Battle of Ragweed Gulch",
+   "target": "豚草谷战役",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "battle of ragweed gulch"
+  },
+  {
+   "category": "事件",
+   "en": "Endless Fire",
+   "target": "无尽之火",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "endless fire"
+  },
+  {
+   "category": "事件",
+   "en": "Curse Day",
+   "target": "诅咒日",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "curse day"
+  },
+  {
+   "category": "游戏",
+   "en": "Double Fanucci",
+   "target": "双重法努奇",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "double fanucci"
+  },
+  {
+   "category": "游戏",
+   "en": "fromp",
+   "target": "弗罗普",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "fromp"
+  },
+  {
+   "category": "游戏",
+   "en": "Snarfem",
+   "target": "斯纳菲姆",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "snarfem"
+  },
+  {
+   "category": "游戏",
+   "en": "Peggleboz",
+   "target": "佩格尔博兹",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "peggleboz"
+  },
+  {
+   "category": "游戏",
+   "en": "Tower of Bozbar",
+   "target": "博兹巴之塔",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "tower of bozbar"
+  },
+  {
+   "category": "物品",
+   "en": "Encyclopedia Frobozzica",
+   "target": "《弗罗博兹百科全书》",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "encyclopedia frobozzica",
+   "check": "弗罗博兹百科全书"
+  },
+  {
+   "category": "物品",
+   "en": "The Lives of the Twelve Flatheads",
+   "target": "《十二扁头列传》",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "the lives of the twelve flatheads",
+   "check": "十二扁头列传"
+  },
+  {
+   "category": "物品",
+   "en": "borphbelly stew",
+   "target": "博夫贝利炖菜",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "borphbelly stew"
+  },
+  {
+   "category": "物品",
+   "en": "granola",
+   "target": "格兰诺拉",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "granola"
+  },
+  {
+   "category": "物品",
+   "en": "Oracle of Bargth",
+   "target": "巴尔格斯神谕像",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "oracle of bargth"
+  },
+  {
+   "category": "物品",
+   "en": "ring of ineptitude",
+   "target": "无能之戒",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "ring of ineptitude"
+  },
+  {
+   "category": "物品",
+   "en": "toboggan",
+   "target": "平底雪橇",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "toboggan",
+   "check": "雪橇"
+  },
+  {
+   "category": "物品",
+   "en": "bathysphere",
+   "target": "潜水球",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "bathysphere"
+  },
+  {
+   "category": "物品",
+   "en": "waldo",
+   "target": "机械手",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "waldo",
+   "except": [
+    "zorkzero str:47e7c",
+    "zorkzero str:47ec8"
+   ]
+  },
+  {
+   "category": "物品",
+   "en": "dirigible",
+   "target": "飞艇",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "dirigible"
+  },
+  {
+   "category": "宗教",
+   "en": "Brogmoidism",
+   "target": "布罗格莫伊德学说",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "brogmoidism"
+  },
+  {
+   "category": "单位",
+   "en": "ugh",
+   "target": "阿格",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "ugh"
+  },
+  {
+   "category": "单位",
+   "en": "gloop",
+   "target": "咕噜",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "gloop"
+  },
+  {
+   "category": "历法",
+   "en": "Mumberbur",
+   "target": "蒙伯伯月",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "mumberbur"
+  },
+  {
+   "category": "历法",
+   "en": "Suspendur",
+   "target": "苏斯潘杜尔月",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "suspendur"
+  },
+  {
+   "category": "历法",
+   "en": "Ottobur",
+   "target": "奥托伯",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "ottobur"
   }
  ]
 }

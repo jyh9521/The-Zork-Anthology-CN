@@ -23,8 +23,11 @@ namespace ZorkCN
         void Screen(ScreenOp op, int a, int b);
         /// <summary>游戏开始或停止把文本写进内存。停止时可以按内存地址记下对应的中文。</summary>
         void StreamOpen(int table);
-        void StreamClose(int table);
+        /// <summary>返回这段文本显示出来的宽度。</summary>
+        int StreamClose(int table);
         void PrintTable(int site, int address, int width, int height, int skip);
+        /// <summary>第 6 版作品在当前窗口画一张图片。</summary>
+        void DrawPicture(int id, int y, int x);
         /// <summary>Hooks 里的例程即将运行。返回 true 时，它运行期间的输出不显示，但照常写内存。</summary>
         bool Called(int routine, int[] args);
     }
@@ -79,7 +82,7 @@ namespace ZorkCN
             frames.Clear();
             frames.Add(new Frame { Locals = new ushort[0], Store = -1 });
             streams.Clear();
-            muteDepth = 0;
+            muteDepth = newLineRoutine = timeTenths = 0;
             InitHeader();
             pc = W(6);
             State = ZState.Running;
@@ -222,6 +225,7 @@ namespace ZorkCN
                 foreach (char c in t) m[st[0] + 2 + st[1]++ & 0xFFFF] = (byte)(c == '\n' ? 13 : c);
             }
             if (!Muted) host.Print(k, insAddr, id, t);
+            if (ver == 6 && k == TextKind.NewLine) PrintedNewLine();
         }
         void OutputStream(int n, int table)
         {
@@ -232,7 +236,7 @@ namespace ZorkCN
                 int[] st = streams[streams.Count - 1];
                 streams.RemoveAt(streams.Count - 1);
                 SetW(st[0], st[1]);
-                if (!Muted) host.StreamClose(st[0]);
+                if (!Muted) { int width = host.StreamClose(st[0]); if (ver == 6) SetW(0x30, width); }
             }
             else if (n == 2) { SetW(16, W(16) | 1); host.Transcript(true); }
             else if (n == -2) { SetW(16, W(16) & ~1); host.Transcript(false); }
@@ -268,7 +272,7 @@ namespace ZorkCN
             return 0;
         }
         public bool Knows(string word) { return Lookup(word.ToLowerInvariant(), W(8)) != 0; }
-        public int MaxInput { get { return ver == 3 ? m[textBuffer] - 1 : m[textBuffer]; } }
+        public int MaxInput { get { return ver == 6 ? 60 : ver == 3 ? m[textBuffer] - 1 : m[textBuffer]; } }
         /// <summary>输入缓冲区里第一个字符的偏移。</summary>
         public int InputBase { get { return ver == 3 ? 1 : 2; } }
 
@@ -389,6 +393,12 @@ namespace ZorkCN
 
         void Step()
         {
+            if (newLineRoutine != 0)
+            {
+                int call = newLineRoutine;
+                newLineRoutine = 0;
+                Call(call, new List<int> { call }, -1);
+            }
             insAddr = pc;
             int op = m[pc++];
             a.Clear();
@@ -467,7 +477,11 @@ namespace ZorkCN
                 case 24: Store(S(a[0]) % S(a[1])); break;
                 case 25: { int store = m[pc++]; Call(a[0], new List<int>(a), store); break; }
                 case 26: Call(a[0], new List<int>(a), -1); break;
-                case 27: Scr(ScreenOp.Colour, a[0], a[1]); break;
+                case 27: Scr(ScreenOp.Colour, S(a[0]), S(a[1])); break;
+                case 28:
+                    while (frames.Count > a[1]) { stack.RemoveRange(Top.Base, stack.Count - Top.Base); frames.RemoveAt(frames.Count - 1); }
+                    Return(a[0]);
+                    break;
                 default: throw Bad();
             }
         }
@@ -576,7 +590,7 @@ namespace ZorkCN
                 case 18: Scr(ScreenOp.Buffer, a[0], 0); break;
                 case 20: break;
                 case 21: if (a.Count > 0) Scr(ScreenOp.Sound, a[0], 0); break;
-                case 22: WaitSite = insAddr; State = ZState.WaitingKey; break;
+                case 22: WaitSite = insAddr; State = ZState.WaitingKey; timeTenths = a.Count > 2 ? a[1] : 0; timeRoutine = a.Count > 2 ? a[2] : 0; break;
                 case 23:
                     {
                         int form = a.Count > 3 ? a[3] : 0x82, p = a[1], hit = 0;
@@ -651,6 +665,17 @@ namespace ZorkCN
         /// <summary>读一段内存，界面用来取地图和各项数值。</summary>
         public byte[] Memory(int address, int length) { var r = new byte[length]; Array.Copy(m, address, r, 0, length); return r; }
         public int Word(int address) { return W(address); }
+        /// <summary>游戏预先放进输入缓冲区的文字，例如功能键的内容。</summary>
+        public string Preset
+        {
+            get
+            {
+                if (ver != 6 || State != ZState.WaitingInput) return "";
+                var b = new StringBuilder();
+                for (int i = 0; i < m[textBuffer + 1]; i++) b.Append((char)m[textBuffer + 2 + i]);
+                return b.ToString();
+            }
+        }
 
         void Store(int v) { SetVar(m[pc++], v); }
         Exception Bad() { return new InvalidOperationException(string.Format("不支持的指令，地址 {0:x5}", insAddr)); }
@@ -677,7 +702,7 @@ namespace ZorkCN
             InitHeader();
             SetW(16, W(16) & ~1 | flags);
             streams.Clear();
-            muteDepth = 0;
+            muteDepth = newLineRoutine = timeTenths = 0;
             stack.Clear();
             frames.Clear();
             foreach (Quetzal.Frame f in q.Frames)

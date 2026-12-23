@@ -14,17 +14,23 @@ namespace ZorkCN
     static class Program
     {
         static readonly System.Text.RegularExpressions.Regex Fail = new System.Text.RegularExpressions.Regex(
-            "你没有那个东西|这里看不到|你不能往那边走|你带的东西太重|你上不去|你提到的东西不在这里|撞到了墙|四周一片漆黑|听不懂|看不懂|不认识|太多东西");
+            "你没有那个东西|这里看不到|你不能往那边走|你带的东西太重|哪儿也去不了|多得不能再多|你上不去|你提到的东西不在这里|撞到了墙|四周一片漆黑|听不懂|看不懂|不认识|太多东西");
 
         static int screen = -1;
         /// <summary>运行到下一次输入。设置了 ZORK_SCREEN 时，上部窗口有变化就一起输出。</summary>
         static string Show(GameSession g)
         {
-            string o = System.Text.RegularExpressions.Regex.Replace(g.Run(), "[\ue000-\ue00f]", "");
+            string o = System.Text.RegularExpressions.Regex.Replace(g.Run(), "[\ue000-\ue012]", "");
+            o = System.Text.RegularExpressions.Regex.Replace(o, "[\uf000-\uf1ff]", delegate(System.Text.RegularExpressions.Match m) { return "[图 " + (m.Value[0] - GameSession.PictureBase) + "]"; });
             if (g.Screen != null && Environment.GetEnvironmentVariable("ZORK_SCREEN") != null && g.Screen.Revision != screen)
             {
                 screen = g.Screen.Revision;
                 o += "\n" + g.Screen.Dump();
+            }
+            if (g.Canvas != null && Environment.GetEnvironmentVariable("ZORK_SCREEN") != null && g.Canvas.Revision != screen)
+            {
+                screen = g.Canvas.Revision;
+                o += "\n" + g.Canvas.Dump();
             }
             return o;
         }
@@ -35,7 +41,9 @@ namespace ZorkCN
             LocaleData data = LocaleData.Parse(File.ReadAllText(a[1], Encoding.UTF8));
             int seed = a.Length > 4 ? int.Parse(a[4]) : 1;
             byte[] saved = null;
-            var g = new GameSession(story, data, seed);
+            string pic;
+            byte[] pictures = data.Info.TryGetValue("pictures", out pic) ? File.ReadAllBytes(Path.Combine(Path.GetDirectoryName(Path.GetFullPath(a[0])), pic)) : null;
+            var g = new GameSession(story, data, seed, pictures);
             g.Text.English = a.Length > 5 && a[5] == "en";
             g.SaveRequested = delegate(byte[] q) { saved = q; return true; };
             g.RestoreRequested = delegate { return saved; };
@@ -81,6 +89,15 @@ namespace ZorkCN
                             foreach (string k in line.Substring(5).Split(' ')) { if (g.State == ZState.WaitingKey) g.Key(int.Parse(k)); else g.Terminate(int.Parse(k)); Log(log, "@key " + k); w.Write(Show(g)); }
                             continue;
                         }
+                        // “@type 1R 2L”逐个提交字母和数字键，空格不算
+                        if (line.StartsWith("@type "))
+                        {
+                            w.WriteLine(line);
+                            foreach (char k in line.Substring(6).Replace(" ", "")) { if (g.State != ZState.WaitingKey) break; g.Key(k); Log(log, "@key " + (int)k); w.Write(Show(g)); }
+                            continue;
+                        }
+                        // 允许失败的行：游戏在等按键时先回答“否”或继续
+                        for (int k = 0; optional && k < 40 && g.State == ZState.WaitingKey; k++) { g.Key(k % 2 == 0 ? 'n' : 32); Log(log, "@key " + (k % 2 == 0 ? 110 : 32)); w.Write(Show(g)); }
                         if (g.State == ZState.WaitingKey) { w.WriteLine("\n!! 游戏在等按键，不能输入：" + line); return 2; }
                         string reply = g.Submit(line);
                         if (reply == null) Log(log, "~" + g.LastEnglish);

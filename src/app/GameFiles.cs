@@ -14,7 +14,7 @@ namespace ZorkCN
     {
         public LocaleData Data;
         public string Root;
-        public byte[] Story;
+        public byte[] Story, Pictures;
         public string Id { get { return Data.Info["id"]; } }
         public string Title { get { return Data.Info["title"]; } }
     }
@@ -75,10 +75,23 @@ namespace ZorkCN
 
         static InstalledGame Open(LocaleData d, string root, ref string problem)
         {
-            string p = Path.Combine(root, d.Info["story"].Replace('/', '\\'));
-            if (!File.Exists(p)) return null;
-            byte[] story;
-            try { story = File.ReadAllBytes(p); }
+            if (!File.Exists(Path.Combine(root, d.Info["story"].Replace('/', '\\')))) return null;
+            byte[] story = Checked(d, root, "story", ref problem), pictures = null;
+            if (story == null) return null;
+            if (d.Info.ContainsKey("pictures"))
+            {
+                pictures = Checked(d, root, "pictures", ref problem);
+                if (pictures == null) return null;
+            }
+            return new InstalledGame { Data = d, Root = root, Story = story, Pictures = pictures };
+        }
+
+        /// <summary>读取原版文件并核对校验值，不符时返回 null。</summary>
+        static byte[] Checked(LocaleData d, string root, string role, ref string problem)
+        {
+            string p = Path.Combine(root, d.Info[role].Replace('/', '\\'));
+            byte[] file;
+            try { file = File.ReadAllBytes(p); }
             catch (Exception e)
             {
                 if (!(e is IOException) && !(e is UnauthorizedAccessException)) throw;
@@ -86,12 +99,12 @@ namespace ZorkCN
                 return null;
             }
             using (var h = SHA256.Create())
-                if (BitConverter.ToString(h.ComputeHash(story)).Replace("-", "").ToLowerInvariant() != d.Info["story_sha256"])
+                if (BitConverter.ToString(h.ComputeHash(file)).Replace("-", "").ToLowerInvariant() != d.Info[role + "_sha256"])
                 {
                     problem = p + "\n与支持的版本不一致，请在 GOG GALAXY 中验证并修复游戏。";
                     return null;
                 }
-            return new InstalledGame { Data = d, Root = root, Story = story };
+            return file;
         }
 
         static string GogPath(string id)

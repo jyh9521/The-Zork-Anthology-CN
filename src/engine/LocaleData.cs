@@ -19,6 +19,8 @@ namespace ZorkCN
         public readonly List<KeyValuePair<Regex, string>> Rewrites = new List<KeyValuePair<Regex, string>>();
         /// <summary>游戏存在内存里的文字（卷轴名、属性名等），英文小写 → 中文。</summary>
         public readonly Dictionary<string, string> Tables = new Dictionary<string, string>();
+        /// <summary>图片里的文字怎样换成中文：图片编号 → 若干步操作，格式见 pictures.tsv。</summary>
+        public readonly Dictionary<int, List<string[]>> PictureText = new Dictionary<int, List<string[]>>();
         public readonly HashSet<int> PrepSites = new HashSet<int>();
 
         /// <summary>按英文宽度居中的打印位置。</summary>
@@ -40,6 +42,15 @@ namespace ZorkCN
                     case "P": d.Preps[f[1]] = f[2]; break;
                     case "M": d.Tables[f[1]] = f[2]; break;
                     case "T": foreach (string z in f[2].Split('|')) d.Nouns[z] = f[1]; break;
+                    case "I":
+                        {
+                            int id = int.Parse(f[1]);
+                            if (!d.PictureText.ContainsKey(id)) d.PictureText[id] = new List<string[]>();
+                            var op = new string[f.Length - 2];
+                            Array.Copy(f, 2, op, 0, op.Length);
+                            d.PictureText[id].Add(op);
+                            break;
+                        }
                     case "C": d.Commands.Add(new KeyValuePair<string, string>(f[1], f[2])); break;
                     case "R": d.Rewrites.Add(new KeyValuePair<Regex, string>(new Regex(f[1], RegexOptions.CultureInvariant), f[2])); break;
                     default: throw new InvalidDataException("未知的记录类型 " + f[0]);

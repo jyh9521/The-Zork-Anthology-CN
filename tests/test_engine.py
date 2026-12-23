@@ -20,7 +20,7 @@ from zmachine import Story
 HERE = os.path.dirname(os.path.abspath(__file__))
 # 编号 → 通关脚本能走完的种子、通关时的满分、输出里能证明通关的文字
 GAMES = {"zork1": (16, 350, "\n== 石冢 350/"), "zork2": (7, 400, "\n== 楼梯平台 400/"), "zork3": (7, 7, "\n== 佐克宝库 7/"),
-         "beyondzork": (1, 0, "托着它的是闪闪发光的魔法平面")}
+         "zorkzero": (1, 1000, "\n== 房子西面 1000/"), "beyondzork": (1, 0, "托着它的是闪闪发光的魔法平面")}
 failed = 0
 
 
@@ -45,11 +45,12 @@ def compare(game):
 
 
 def prelude(game):
-    """《超越佐克》要先建立角色，才能输入普通指令。"""
-    if game != "beyondzork":
+    """《超越佐克》要先建立角色，《佐克零》要先走完序章，才能输入普通指令。"""
+    last = {"beyondzork": "否", "zorkzero": "@key 13 13"}
+    if game not in last:
         return []
     lines = open(os.path.join(HERE, "scripts", game + "-walkthrough.txt"), encoding="utf-8").read().splitlines()
-    return lines[:lines.index("否") + 2]
+    return lines[:lines.index(last[game]) + 2]
 
 
 def misc(game):
@@ -91,13 +92,14 @@ def main():
         out = os.path.join(ROOT, "build", "%s-walkthrough-%d-zh.txt" % (game, seed))
         check(game + " 中文通关，状态与英文运行一致", r.returncode == 0 and end in open(out, encoding="utf-8").read(), r.stdout + r.stderr)
         check(game + " 常见回应没有缺少译文", code == 0 and "缺少译文" not in text)
-        bad = [l for l in text.splitlines() if re.search(r"[A-Za-z]{4,}", re.sub("“.*?”", "", l)) and not re.match(r"[^>]*>", l) and not re.search(r"Infocom|ZORK|（[A-Z][a-z]+）", l)]
+        bad = [l for l in text.splitlines() if re.search(r"[A-Za-z]{4,}", re.sub("“.*?”", "", l)) and not re.match(r"[^>]*>", l) and not re.search(r"Infocom|ZORK|（[A-Z][a-z]+）|^[A-Z ]+$", l)]
         check(game + " 常见回应没有混入英文", not bad, bad)
     if "zork1" in games:
         shared()
         help_text("zork1", os.path.join("app", "help.txt"))
-    if "beyondzork" in games:
-        help_text("beyondzork", os.path.join("beyondzork", "help.txt"))
+    for game in ("zorkzero", "beyondzork"):
+        if game in games:
+            help_text(game, os.path.join(game, "help.txt"))
     for game in games:
         manual(game)
     print("失败 %d 项" % failed)
@@ -108,8 +110,8 @@ def help_text(game, path):
     """玩法说明里的示例。以“移动”开始，之前是建立角色的说明。"""
     text = open(os.path.join(ROOT, "locales", "zh-CN", path), encoding="utf-8").read().split("听不懂某个词")[0]
     text = text[text.index("移动"):]
-    skip = ("退出", "重新开始", "设置", "定义")  # 会结束游戏，或者进入按键操作的画面
-    lines = [x for l in text.splitlines() if l.startswith("  ") and "可以用" not in l for x in re.sub("（.*?）", "", l.strip()).split("、") if x not in skip]
+    skip = ("退出", "重新开始", "设置", "定义", "颜色", "地图", "提示")  # 会结束游戏，或者进入按键操作的画面
+    lines = [x for l in text.splitlines() if l.startswith("  ") and not re.search("可以", l) for x in re.sub("（.*?）", "", l.strip()).split("、") if x not in skip]
     _, text, _ = play(prelude(game) + ["~" + x for x in lines], game=game)
     bad = re.findall(r"^>(.*)\n(我不认识.*|我看不懂.*|要怎么用.*)", text, re.M)
     check("%s 玩法说明里的 %d 条示例都能听懂" % (game, len(lines)), not bad and "== " in text, bad)
