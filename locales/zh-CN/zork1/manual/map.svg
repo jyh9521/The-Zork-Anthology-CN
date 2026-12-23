@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" font-family="KaiTi, DengXian, Microsoft YaHei" font-size="16" fill="#24211d" text-anchor="middle">
+<g fill="none" stroke="#24211d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 42L82 40 84 106 11 107Z"/><path d="M134 40L206 41 204 107 133 105Z"/><path d="M10 178L82 176 83 245 11 243Z"/><path d="M212 178L286 180 284 246 211 244Z"/><path d="M108 276L180 274 182 342 110 341Z"/><path d="M226 275L300 277 299 342 227 340Z"/>
+<path d="M83 74L133 73M204 42L238 10M47 107L46 177M40 244C38 300 46 312 109 310M180 275L213 243M181 309L227 308M300 309L388 307"/>
+<path d="M335 92V152M304 122H366"/>
+</g>
+<text x="47" y="70">怪物</text><text x="47" y="90">巢穴</text><text x="169" y="80">橙子林</text><text x="47" y="217">木工房</text><text x="248" y="207">工头</text><text x="248" y="227">办公室</text><text x="145" y="314">木料场</text><text x="263" y="304">苔藓</text><text x="263" y="324">隧道</text>
+<text x="335" y="86">北</text><text x="335" y="169">南</text><text x="294" y="128">西</text><text x="376" y="128">东</text>
+<g font-size="13"><text x="47" y="32">雪怪</text><text x="60" y="122">下</text><text x="60" y="172">上</text>
+<g text-anchor="start"><text x="56" y="146">（用梯子）</text><text x="212" y="58">告示牌</text><text x="212" y="75">毒橙子</text><text x="90" y="240">地精</text><text x="306" y="298">（乘卡丁车）</text>
+<text x="110" y="359">木料</text><text x="110" y="376">纸箱</text><text x="110" y="393">钉子</text><text x="227" y="359">镶宝石的活动扳手</text><text x="227" y="376">生锈的活动扳手</text></g></g>
+</svg>

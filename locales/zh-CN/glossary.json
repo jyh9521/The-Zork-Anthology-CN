@@ -825,6 +825,35 @@
    "status": "confirmed"
   },
   {
+   "category": "人物与生物",
+   "en": "gnome",
+   "target": "地精",
+   "games": [
+    "zork1",
+    "zork2",
+    "zork3",
+    "zorkzero",
+    "beyondzork"
+   ],
+   "status": "proposed",
+   "note": "出自第一部说明书的游戏实录"
+  },
+  {
+   "category": "物品",
+   "en": "Frobozz Magic",
+   "target": "弗罗博兹魔法",
+   "games": [
+    "zork1",
+    "zork2",
+    "zork3",
+    "zorkzero",
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "note": "系列里各种产品和公司名的前缀",
+   "match": "Frobozz Magic"
+  },
+  {
    "category": "系统与头衔",
    "en": "Hello, sailor",
    "target": "你好，水手",

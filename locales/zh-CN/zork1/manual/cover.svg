@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 725 900" font-family="Microsoft YaHei">
+<defs><radialGradient id="g" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#fff3b8"/><stop offset=".55" stop-color="#ffc93a"/><stop offset="1" stop-color="#8a5200"/></radialGradient></defs>
+<rect width="725" height="900" fill="#6c655c"/>
+<g stroke="#e8a33a" stroke-width="2"><path d="M0 40H725M0 120H725M0 200H725M0 280H725M0 360H725M0 440H725M0 520H725M0 600H725M0 680H725M0 760H725M0 805H725M0 850H725"/></g>
+<rect x="38" y="24" width="650" height="716" fill="#26231f"/>
+<text x="363" y="92" text-anchor="middle" font-size="25" font-weight="bold" fill="#f4eee2">最艰巨的挑战，就在前方，也在脚下。</text>
+<text x="363" y="232" text-anchor="middle" font-size="118" font-weight="bold" letter-spacing="24" fill="#f4eee2">佐克</text>
+<text x="363" y="290" text-anchor="middle" font-size="34" letter-spacing="8" fill="#ffcf4a">地下大帝国</text>
+<g stroke="#26231f" stroke-width="3">
+<path d="M133 700V640H593V700Z" fill="#d9d2c4"/><path d="M168 640V584H558V640Z" fill="#bdb5a6"/><path d="M203 584V532H523V584Z" fill="#9f9788"/><path d="M236 532V484H490V532Z" fill="#7f786b"/>
+<path d="M264 484V350H462V484Z" fill="#5e584e"/>
+<path d="M250 640V700M365 640V700M480 640V700M300 584V640M425 584V640M255 532V584M363 532V584M470 532V584M320 484V532M410 484V532M264 395H310M264 440H310M416 395H462M416 440H462"/>
+</g>
+<path d="M310 484V400a53 53 0 0 1 106 0V484Z" fill="url(#g)"/>
+<path d="M310 484V400a53 53 0 0 1 22-43V500Z" fill="#6a3c17" stroke="#26231f" stroke-width="3"/>
+<path d="M310 484L133 700H593L416 484Z" fill="#ffc93a" opacity=".13"/>
+<text x="38" y="791" font-size="19" font-weight="bold" fill="#f4eee2">说明书　简体中文版</text>
+<text x="688" y="791" text-anchor="end" font-size="16" fill="#f4eee2">互动小说</text><text x="688" y="835" text-anchor="end" font-size="16" fill="#f4eee2">奇幻</text><text x="688" y="880" text-anchor="end" font-size="16" fill="#f4eee2">标准难度</text>
+<text x="38" y="880" font-size="13" fill="#d9d2c4">非官方翻译</text>
+</svg>

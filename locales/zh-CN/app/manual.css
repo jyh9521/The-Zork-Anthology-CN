@@ -1,0 +1,40 @@
+@page { size: 7.25in 9in; margin: 0.72in 0.5in 0.62in; background: #fff;
+  @top-left-corner { content: ""; background: linear-gradient(#ffdb00 0.32in, transparent 0.32in); }
+  @top-center { content: ""; background: linear-gradient(#ffdb00 0.32in, transparent 0.32in); width: 100%; }
+  @top-right-corner { content: ""; background: linear-gradient(#ffdb00 0.32in, transparent 0.32in); }
+  @bottom-right { content: "说明书　" counter(page); font: 8.5pt "Microsoft YaHei"; color: #6b655c; } }
+@page cover { margin: 0; @top-left-corner { content: none; } @top-center { content: none; } @top-right-corner { content: none; } @bottom-right { content: none; } }
+* { box-sizing: border-box; }
+html { font: 9.3pt/1.72 "Microsoft YaHei", sans-serif; color: #24211d; }
+body { margin: 0; }
+.cover { page: cover; position: relative; width: 7.25in; height: 9in; break-after: page; overflow: hidden; z-index: 2; }
+.cover svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+section { break-before: page; columns: 2; column-gap: 0.32in; }
+section.flow { break-before: auto; margin-top: 7mm; }
+h1 { font-size: 15pt; line-height: 1.3; margin: 0 0 3mm; column-span: all; padding-bottom: 1.6mm; border-bottom: 1.5pt solid #24211d; }
+h2 { font-size: 10.6pt; margin: 4mm 0 1mm; break-after: avoid; }
+p { margin: 0 0 2mm; text-align: justify; orphans: 2; widows: 2; }
+ol, ul { margin: 0 0 2mm; padding-left: 5mm; }
+li { margin-bottom: 1.4mm; }
+li::marker { font-weight: bold; }
+.play { margin: 1.4mm 0 2.6mm; padding: 1.6mm 2.4mm; background: #f5f2ea; border-left: 2pt solid #e0bd00; font-size: 8.8pt; line-height: 1.6; box-decoration-break: clone; }
+.play b { display: block; color: #7a5200; break-after: avoid; }
+.play b:not(:first-child) { margin-top: 1mm; }
+.play b.only, .play b + b { margin-top: 0; break-after: auto; }
+.play.short { break-inside: avoid; }
+.play span { display: block; min-height: 0.8em; white-space: pre-wrap; }
+dt { font-weight: bold; break-after: avoid; margin-top: 1.6mm; }
+dl { margin: 0; }
+dd { margin: 0; text-align: justify; break-inside: avoid; }
+code { font-family: Consolas, monospace; font-size: 95%; }
+em { font-style: normal; font-family: Georgia, serif; }
+.note { border: 0.75pt solid #b9b1a2; padding: 2mm 3mm; margin: 3mm 0; break-inside: avoid; font-size: 8.8pt; }
+.note strong:first-child { display: block; }
+.note p { margin: 0; text-align: left; overflow-wrap: anywhere; }
+.toc { break-inside: avoid; break-before: column; }
+.toc h2 { margin-top: 0; font-size: 12pt; }
+.toc a { display: flex; color: inherit; text-decoration: none; padding: 0.9mm 0; border-bottom: 0.5pt dotted #a59d8e; }
+.toc a i { margin-left: auto; font-style: normal; }
+.verbs { column-span: all; display: grid; grid-template-columns: repeat(7, 1fr); gap: 1.2mm 0; margin-top: 2mm; }
+.map { break-inside: avoid; margin: 1mm 0 3mm; }
+.map svg { width: 100%; }

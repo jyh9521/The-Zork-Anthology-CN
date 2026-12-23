@@ -155,6 +155,8 @@ namespace ZorkCN
             v.DropDownItems.Add(new ToolStripSeparator());
             english = Item(v, "显示英文原文(&E)", Keys.F2, "F2", delegate { ToggleEnglish(); });
             Item(h, "玩法说明(&H)", Keys.F1, "F1", delegate { ShowHelp(); });
+            string manual = game == null ? null : Path.Combine(game.Root, "manual-zh-CN.pdf");
+            if (File.Exists(manual)) Item(h, "说明书(&M)", Keys.None, null, delegate { OpenManual(manual); });
             Item(h, "关于(&A)", Keys.None, null, delegate { About(); });
             return m;
         }
@@ -398,6 +400,12 @@ namespace ZorkCN
             }
             else { transcript.Dispose(); transcript = null; }
             transcriptItem.Checked = on;
+        }
+
+        void OpenManual(string path)
+        {
+            try { System.Diagnostics.Process.Start(path); }
+            catch (Exception e) { MessageBox.Show(this, "打不开说明书：\n" + path + "\n" + e.Message, Text, MessageBoxButtons.OK, MessageBoxIcon.Warning); }
         }
 
         void ShowHelp()

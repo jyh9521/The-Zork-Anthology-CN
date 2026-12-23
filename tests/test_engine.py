@@ -10,6 +10,9 @@ import tempfile
 
 from run_script import ROOT, run
 
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+from build_manual import commands
+
 SEED = 16  # 通关脚本能走完的种子
 failed = 0
 
@@ -57,6 +60,14 @@ def main():
     _, text, _ = play(["~" + x for x in lines])
     bad = re.findall(r"^>(.*)\n(我不认识.*|我看不懂.*|要怎么用.*)", text, re.M)
     check("玩法说明里的 %d 条示例都能听懂" % len(lines), not bad, bad)
+
+    text = open(os.path.join(ROOT, "locales", "zh-CN", "zork1", "manual", "manual.md"), encoding="utf-8").read()
+    lines = [x for _, x in commands(text) if x]
+    _, text, _ = play(["~" + x for x in lines])
+    bad = re.findall(r"^>(.*)\n(我不认识.*|我看不懂.*|要怎么用.*)", text, re.M)
+    check("说明书里的 %d 条示例都能听懂" % len(lines), not bad, bad)
+    _, text, _ = play(["~" + x for x in ("拿提灯，开灯", "巨魔，把斧头给我", "让盗贼往北走", "拿提灯，剑", "活板门")])
+    check("逗号和对人物说话的句子换成正确的英文", re.findall(r"\[(.*?)\]", text) == ["take lantern. turn on lantern", "troll, give axe to me", "thief, north", "take lantern and sword", "trap door"] and "“”" not in text, text)
     print("失败 %d 项" % failed)
     sys.exit(1 if failed else 0)
 

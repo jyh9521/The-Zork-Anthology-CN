@@ -29,6 +29,11 @@ def tsv(path):
             yield line.split("\t")
 
 
+def longest_first(pattern):
+    """把 (?:杀|杀死) 这样的并列按长度排成“杀死|杀”，否则“杀死巨魔”会先被拆成“杀 + 死巨魔”。"""
+    return re.sub(r"\(\?:([^()\[\]?]+)\)", lambda m: "(?:%s)" % "|".join(sorted(m.group(1).split("|"), key=len, reverse=True)), pattern)
+
+
 def games():
     r = [json.load(open(p, encoding="utf-8")) for p in glob.glob(os.path.join(ROOT, "games", "*.json"))]
     return sorted(r, key=lambda g: g["number"])
@@ -56,7 +61,7 @@ def locale_data(g):
     out += [("T", r[0], r[1]) for r in tsv(os.path.join(d, "nouns.tsv"))]
     for path in (os.path.join(d, "commands.tsv"), os.path.join(LOCALE, "parser", "commands.tsv")):
         if os.path.exists(path):  # 单部作品的指令优先于共用指令
-            out += [("C", r[0], r[1]) for r in tsv(path)]
+            out += [("C", longest_first(r[0]), r[1]) for r in tsv(path)]
     out += [("R", r[0], r[1]) for r in tsv(os.path.join(d, "rewrites.tsv"))]
     return "\n".join("\t".join(r) for r in out) + "\n"
 
@@ -102,6 +107,10 @@ def main():
             f.write("\t".join([g["id"], g["title_zh"], g["gog_id"], i["story"]["path"], i["story"]["sha256"],
                                i["launcher"]["path"], i["launcher"]["sha256"]]) + "\n")
     embed = ["/resource:%s,ZorkCN.exe" % app, "/resource:%s,games.txt" % os.path.join(OUT, "games.txt")]
+    for g in games():
+        manual = os.path.join(LOCALE, g["id"], "manual.pdf")
+        if g["stage"] != "not_started" and os.path.exists(manual):
+            embed.append("/resource:%s,manual.%s" % (manual, g["id"]))
     csc("winexe", setup, src("setup") + [info], "/win32manifest:" + os.path.join(ROOT, "src", "setup", "app.manifest"), *embed)
     # 自动测试用：同样的代码，不要求管理员权限
     csc("exe", os.path.join(OUT, "setup-test.exe"), src("setup") + [info], manifest, *embed)

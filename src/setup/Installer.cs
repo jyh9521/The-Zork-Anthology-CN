@@ -30,16 +30,16 @@ namespace ZorkCN.Setup
     }
 
     /// <summary>
-    /// 安装：备份原版 DOSBox.exe，换成中文版程序，并在游戏目录放一份 ZorkCN.exe。
+    /// 安装：备份原版 DOSBox.exe，换成中文版程序，并在游戏目录放入 ZorkCN.exe 和中文说明书。
     /// 卸载：还原备份并删除自己放进去的文件。story 文件从不修改。
     /// </summary>
     public sealed class Installer
     {
-        public const string BackupFolder = "zh-CN-backup", AppName = "ZorkCN.exe", ManifestName = "install.txt";
+        public const string BackupFolder = "zh-CN-backup", AppName = "ZorkCN.exe", ManualName = "manual-zh-CN.pdf", ManifestName = "install.txt";
         public readonly string Root;
         public readonly SupportedGame Game;
-        readonly byte[] payload;
-        readonly string payloadHash, version, launcher, app, backupDir, backup, manifest;
+        readonly byte[] payload, guide;
+        readonly string payloadHash, guideHash, version, launcher, app, guidePath, backupDir, backup, manifest;
 
         Installer(string root, SupportedGame game)
         {
@@ -47,13 +47,26 @@ namespace ZorkCN.Setup
             Game = game;
             launcher = Path.Combine(root, game.Launcher.Replace('/', '\\'));
             app = Path.Combine(root, AppName);
+            guidePath = Path.Combine(root, ManualName);
             backupDir = Path.Combine(root, BackupFolder);
             backup = Path.Combine(backupDir, Path.GetFileName(launcher));
             manifest = Path.Combine(backupDir, ManifestName);
-            using (Stream s = Assembly.GetExecutingAssembly().GetManifestResourceStream(AppName))
-            using (var m = new MemoryStream()) { s.CopyTo(m); payload = m.ToArray(); }
+            payload = Resource(AppName);
             payloadHash = Hash(payload);
+            guide = Resource("manual." + game.Id);
+            guideHash = guide == null ? "" : Hash(guide);
             version = Assembly.GetExecutingAssembly().GetName().Version.ToString(3);
+        }
+
+        static byte[] Resource(string name)
+        {
+            using (Stream s = Assembly.GetExecutingAssembly().GetManifestResourceStream(name))
+            using (var m = new MemoryStream())
+            {
+                if (s == null) return null;
+                s.CopyTo(m);
+                return m.ToArray();
+            }
         }
 
         /// <summary>按 story 文件识别目录里的游戏。</summary>
@@ -89,12 +102,26 @@ namespace ZorkCN.Setup
             if (m == null) return now == Game.LauncherHash ? InstallState.Original : InstallState.Interrupted;
             if (m["state"] != "installed") return InstallState.Interrupted;
             if (now == Game.LauncherHash) return InstallState.Interrupted;   // GOG GALAXY 修复过游戏
+            if (guide != null && (Value(m, "manual") != guideHash || !File.Exists(guidePath))) return InstallState.OtherVersion;
             return now == payloadHash && File.Exists(app) && Hash(File.ReadAllBytes(app)) == payloadHash ? InstallState.Installed : InstallState.OtherVersion;
         }
 
         bool Ours(Dictionary<string, string> m, string hash)
         {
             return hash == payloadHash || m != null && (hash == m["payload"] || hash == m["previous"]);
+        }
+
+        static string Value(Dictionary<string, string> m, string key)
+        {
+            string v;
+            return m != null && m.TryGetValue(key, out v) ? v : "";
+        }
+
+        /// <summary>说明书是安装程序放进去的，而且没有被改过（例如加了批注）。</summary>
+        bool OurGuide(Dictionary<string, string> m)
+        {
+            string h = Hash(File.ReadAllBytes(guidePath));
+            return h == guideHash || h == Value(m, "manual") || h == Value(m, "manual_previous");
         }
 
         public string InstalledVersion { get { var m = ReadManifest(); return m == null ? null : m["version"]; } }
@@ -104,13 +131,16 @@ namespace ZorkCN.Setup
         {
             if (State() == InstallState.Installed) return false;
             Unlocked();
-            Directory.CreateDirectory(backupDir);
             Dictionary<string, string> old = ReadManifest();
+            if (guide != null && File.Exists(guidePath) && !OurGuide(old))
+                throw new SetupException("游戏文件夹里的 " + ManualName + " 不是安装程序放入的，或者已被修改，没有做任何改动。\n请先移走它，然后重试。");
+            Directory.CreateDirectory(backupDir);
             if (Hash(File.ReadAllBytes(launcher)) == Game.LauncherHash) Put(backup, File.ReadAllBytes(launcher), Game.LauncherHash);
-            WriteManifest("installing", old == null ? "" : old["payload"]);
+            WriteManifest("installing", old == null ? "" : old["payload"], Value(old, "manual"));
             Put(app, payload, payloadHash);
+            if (guide != null) Put(guidePath, guide, guideHash);
             Put(launcher, payload, payloadHash);
-            WriteManifest("installed", "");
+            WriteManifest("installed", "", "");
             return true;
         }
 
@@ -119,9 +149,10 @@ namespace ZorkCN.Setup
             if (State() == InstallState.Original) throw new SetupException("还没有安装中文版。");
             Unlocked();
             Dictionary<string, string> m = ReadManifest();
-            if (m != null && m["state"] == "installed") WriteManifest("removing", m["payload"]);
+            if (m != null && m["state"] == "installed") WriteManifest("removing", m["payload"], Value(m, "manual"));
             if (Hash(File.ReadAllBytes(launcher)) != Game.LauncherHash) Put(launcher, File.ReadAllBytes(backup), Game.LauncherHash);
             if (File.Exists(app)) File.Delete(app);
+            if (File.Exists(guidePath) && OurGuide(m)) File.Delete(guidePath);   // 玩家改过的说明书留下
             if (File.Exists(backup)) File.Delete(backup);
             if (File.Exists(manifest)) File.Delete(manifest);
             if (Directory.GetFileSystemEntries(backupDir).Length == 0) Directory.Delete(backupDir);
@@ -129,10 +160,10 @@ namespace ZorkCN.Setup
 
         void Unlocked()
         {
-            foreach (string p in new[] { launcher, app })
+            foreach (string p in new[] { launcher, app, guidePath })
                 if (File.Exists(p))
                     try { using (new FileStream(p, FileMode.Open, FileAccess.ReadWrite, FileShare.None)) { } }
-                    catch (IOException) { throw new SetupException("游戏正在运行，请先关闭游戏，然后重试。"); }
+                    catch (IOException) { throw new SetupException(p == guidePath ? "中文说明书正被打开，请先关闭它，然后重试。" : "游戏正在运行，请先关闭游戏，然后重试。"); }
         }
 
         /// <summary>先写临时文件并校验，再替换目标。</summary>
@@ -146,10 +177,11 @@ namespace ZorkCN.Setup
             if (Hash(File.ReadAllBytes(path)) != hash) throw new SetupException("安装后的文件校验失败：\n" + path);
         }
 
-        void WriteManifest(string state, string previous)
+        void WriteManifest(string state, string previous, string previousGuide)
         {
             string body = "game=" + Game.Id + "\nversion=" + version + "\nlocale=zh-CN\nstate=" + state + "\npayload=" + payloadHash + "\nprevious=" + previous +
-                "\nadd=" + AppName + "\nreplace=" + Game.Launcher + "\noriginal=" + Game.LauncherHash + "\nbackup=" + BackupFolder + "/" + Path.GetFileName(launcher) + "\n";
+                "\nadd=" + AppName + "\nreplace=" + Game.Launcher + "\noriginal=" + Game.LauncherHash + "\nbackup=" + BackupFolder + "/" + Path.GetFileName(launcher) +
+                "\nmanual=" + guideHash + "\nmanual_previous=" + previousGuide + "\n";
             byte[] b = new UTF8Encoding(false).GetBytes(body);
             Put(manifest, b, Hash(b));
         }

@@ -75,7 +75,7 @@ namespace ZorkCN
                 if (s.Length == 0) continue;
                 unknown = null;
                 if (tokens.Count > 0) tokens.Add(new Token { Word = "." });
-                List<Token> t = Command(s, 0) ?? Sequence(s);
+                List<Token> t = Sequence(s, true) ?? Command(s, 0) ?? Sequence(s, false);
                 if (t == null)
                 {
                     r.Error = unknown != null ? "我不认识“" + unknown + "”这个词。" : "我看不懂“" + s + "”这句话。";
@@ -100,8 +100,8 @@ namespace ZorkCN
             return r;
         }
 
-        /// <summary>逗号隔开的多条指令，例如“拿剑，开灯”。</summary>
-        List<Token> Sequence(string s)
+        /// <summary>逗号隔开的多条指令，例如“拿剑，开灯”。verbs 为真时每一段都要有动作，“拿剑，提灯”这样的并列不算。</summary>
+        List<Token> Sequence(string s, bool verbs)
         {
             string[] parts = s.Split('，', ',');
             if (parts.Length < 2) return null;
@@ -111,7 +111,9 @@ namespace ZorkCN
             {
                 if (p.Trim().Length == 0) continue;
                 unknown = null;
+                if (verbs && IsChinese(p) && Noun(p) != null) return null;
                 List<Token> t = Command(p.Trim(), 0);
+                if (verbs && t != null && t.Count > 0 && t[0].Word == "!use") return null;
                 if (t == null) { unknown = unknown ?? first; return null; }
                 if (r.Count > 0) r.Add(new Token { Word = "." });
                 r.AddRange(t);

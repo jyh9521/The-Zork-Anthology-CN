@@ -16,6 +16,16 @@ python tools/build.py
 
 `build/` 不提交。只改了译文时可以用 `python tools/build.py --data` 只生成语言数据。
 
+## 说明书
+
+说明书的正文在 `locales/zh-CN/<编号>/manual/manual.md`，封面和地图是同一文件夹里的 SVG。改完后重新排版，再构建安装程序：
+
+```powershell
+python tools/build_manual.py zork1
+```
+
+需要 `pip install pymupdf`，以及 Edge、Chrome 或 Chromium。正文用微软雅黑，已嵌入 PDF。排好的 `manual.pdf` 要一起提交。
+
 ## 检查
 
 ```powershell

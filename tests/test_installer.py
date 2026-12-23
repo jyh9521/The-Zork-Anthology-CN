@@ -17,6 +17,12 @@ FILES = [i["path"] for i in json.load(open(os.path.join(ROOT, "games", "zork1.js
 failed = 0
 
 
+def source(f):
+    """游戏已经装了中文版时，原版启动程序在备份文件夹里。"""
+    saved = os.path.join(GAME, "zh-CN-backup", os.path.basename(f))
+    return saved if os.path.exists(saved) else os.path.join(GAME, f)
+
+
 def tree(d):
     return {os.path.relpath(os.path.join(p, f), d): hashlib.sha256(open(os.path.join(p, f), "rb").read()).hexdigest()
             for p, _, fs in os.walk(d) for f in fs}
@@ -44,7 +50,7 @@ def main():
         d = os.path.join(base, "佐克 1")
         for f in FILES:
             os.makedirs(os.path.dirname(os.path.join(d, f)), exist_ok=True)
-            shutil.copy(os.path.join(GAME, f), os.path.join(d, f))
+            shutil.copy(source(f), os.path.join(d, f))
         launcher, app = os.path.join(d, "DOSBOX", "DOSBox.exe"), os.path.join(d, "ZorkCN.exe")
         backup, record = os.path.join(d, "zh-CN-backup", "DOSBox.exe"), os.path.join(d, "zh-CN-backup", "install.txt")
         original = tree(d)
@@ -52,8 +58,11 @@ def main():
         check("未安装时拒绝卸载", run("uninstall", d) == 1 and tree(d) == original)
         check("安装", run("install", d) == 0 and run("state", d) == 21)
         installed = tree(d)
-        check("安装内容", set(installed) - set(original) == {"ZorkCN.exe", os.path.join("zh-CN-backup", "DOSBox.exe"), os.path.join("zh-CN-backup", "install.txt")}
+        check("安装内容", set(installed) - set(original) == {"ZorkCN.exe", "manual-zh-CN.pdf", os.path.join("zh-CN-backup", "DOSBox.exe"), os.path.join("zh-CN-backup", "install.txt")}
               and installed["ZorkCN.exe"] == installed[os.path.join("DOSBOX", "DOSBox.exe")] and installed[os.path.join("DATA", "ZORK1.DAT")] == original[os.path.join("DATA", "ZORK1.DAT")])
+        manual = os.path.join(d, "manual-zh-CN.pdf")
+        pdf = os.path.join(ROOT, "locales", "zh-CN", "zork1", "manual.pdf")
+        check("说明书内容", installed["manual-zh-CN.pdf"] == hashlib.sha256(open(pdf, "rb").read()).hexdigest())
         check("重复安装不改动", run("install", d) == 10 and tree(d) == installed)
 
         shutil.copy(backup, launcher)
@@ -61,6 +70,22 @@ def main():
 
         old = "0" * 64
         text = open(record, encoding="utf-8").read()
+        os.remove(manual)
+        with open(record, "w", encoding="utf-8", newline="\n") as f:
+            f.write(text.split("manual=")[0])
+        check("从没有说明书的 0.9.0 更新", run("state", d) == 22 and run("install", d) == 0 and tree(d) == installed)
+        os.remove(manual)
+        check("说明书丢失后可以重装", run("state", d) == 22 and run("install", d) == 0 and tree(d) == installed)
+        with open(manual, "rb"):
+            check("说明书被打开时拒绝卸载", run("uninstall", d) == 1 and tree(d) == installed)
+        append(manual)
+        noted = tree(d)
+        check("加了批注的说明书不影响安装状态", run("state", d) == 21 and run("install", d) == 10 and tree(d) == noted)
+        check("卸载时留下加了批注的说明书", run("uninstall", d) == 0 and tree(d) == dict(original, **{"manual-zh-CN.pdf": noted["manual-zh-CN.pdf"]}))
+        left = tree(d)
+        check("有同名未知说明书时拒绝安装", run("install", d) == 1 and tree(d) == left)
+        os.remove(manual)
+        check("移走后可以安装", run("install", d) == 0 and tree(d) == installed)
         append(launcher)
         append(app)
         check("安装后被改动时拒绝卸载", run("uninstall", d) == 1)
@@ -85,13 +110,13 @@ def main():
         append(backup)
         broken = tree(d)
         check("备份损坏时拒绝卸载", run("uninstall", d) == 1 and tree(d) == broken)
-        shutil.copy(os.path.join(GAME, "DOSBOX", "DOSBox.exe"), backup)
+        shutil.copy(source("DOSBOX/DOSBox.exe"), backup)
         check("卸载后与原版一致", run("uninstall", d) == 0 and tree(d) == original and not os.path.exists(os.path.dirname(record)))
 
         append(launcher)
         changed = tree(d)
         check("启动程序不是原版时拒绝安装", run("install", d) == 1 and tree(d) == changed)
-        shutil.copy(os.path.join(GAME, "DOSBOX", "DOSBox.exe"), launcher)
+        shutil.copy(source("DOSBOX/DOSBox.exe"), launcher)
         with open(app, "wb") as f:
             f.write(b"other")
         changed = tree(d)

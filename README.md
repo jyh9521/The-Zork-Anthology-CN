@@ -56,9 +56,13 @@ Infocom 文字冒险 *The Zork Anthology* 的非官方简体中文版，针对 G
 | Ctrl+加号 / Ctrl+减号 | 调整字号 |
 | ↑ / ↓ | 翻看输入过的指令 |
 
+## 说明书
+
+[中文说明书](locales/zh-CN/zork1/manual.pdf)根据 GOG 版附带的英文说明书翻译，安装后在游戏文件夹里，文件名是 `manual-zh-CN.pdf`，也可以从游戏的“帮助”菜单打开。英文的 `manual.pdf` 保持不变。
+
 ## 没有翻译的部分
 
-- 附带的 `manual.pdf`
+- 说明书里的法律条款、保修和客户支持
 - 标题里的商标 ZORK 和公司名 Infocom
 
 其余见[已知问题](docs/KNOWN_ISSUES.md)。

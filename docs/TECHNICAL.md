@@ -16,7 +16,7 @@ GOG 版用 DOSBox 运行 Infocom 的 DOS 解释器，story 文件是 Z-machine �
 | `locales/zh-CN/glossary.json` | 五部共用的名词表 |
 | `locales/zh-CN/parser/` | 五部共用的中文指令语法 |
 | `locales/zh-CN/<编号>/` | 单部作品的译文、量词、名词和语序调整 |
-| `locales/zh-CN/app/` | 玩法说明 |
+| `locales/zh-CN/app/` | 玩法说明和说明书的排版样式 |
 | `src/engine/` | 解释器、译文替换、中文指令、存档 |
 | `src/app/` | 游戏窗口 |
 | `src/setup/` | 安装程序 |
@@ -47,7 +47,8 @@ GOG 的启动项和快捷方式都运行 `DOSBOX\DOSBox.exe`，安装程序把�
 |---|---|
 | `DOSBOX\DOSBox.exe` | 备份后替换成中文程序 |
 | `ZorkCN.exe` | 新增，同一个程序 |
+| `manual-zh-CN.pdf` | 新增，中文说明书 |
 | `zh-CN-backup\DOSBox.exe` | 原版备份 |
 | `zh-CN-backup\install.txt` | 安装记录：版本、状态和校验值 |
 
-写入前核对 story 文件和 `DOSBox.exe` 的 SHA-256。每个文件先写成临时文件，校验后再替换。安装记录先写成 `installing`，全部完成后才改成 `installed`，中途断开时重新运行即可继续或还原。启动程序被别的补丁改过、备份损坏、文件夹是链接时都会停下，不做改动。
+写入前核对 story 文件和 `DOSBox.exe` 的 SHA-256。每个文件先写成临时文件，校验后再替换。安装记录先写成 `installing`，全部完成后才改成 `installed`，中途断开时重新运行即可继续或还原。卸载时，玩家加过批注的说明书会留下。启动程序被别的补丁改过、备份损坏、文件夹是链接时都会停下，不做改动。
