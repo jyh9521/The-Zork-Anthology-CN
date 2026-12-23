@@ -34,14 +34,14 @@ python tools/check_docs.py
 python tools/check_doc_voice.py
 ```
 
-下面几项需要先构建，并且安装了 GOG 版《Zork I》。它们只读取游戏文件，安装测试在临时副本里进行。
+下面几项需要先构建，并且安装了 GOG 版的对应游戏。它们只读取游戏文件，安装测试在临时副本里进行。
 
 ```powershell
 python tests/test_engine.py
 python tests/test_installer.py
 ```
 
-游戏不在默认位置时，把 story 文件的路径写进环境变量 `ZORK_STORY`，并把游戏文件夹作为 `test_installer.py` 的参数。
+游戏不在默认位置时，把各部游戏所在的上级文件夹写进环境变量 `ZORK_GAMES`，并把游戏文件夹作为 `test_installer.py` 的参数。
 
 战斗结果是随机的，通关脚本只在部分随机种子下能走完。改动脚本后重新找种子：
 

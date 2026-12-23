@@ -14,7 +14,7 @@ def main():
     sys.stdout.reconfigure(encoding="utf-8")
     script, seed = sys.argv[1], int(sys.argv[2])
     game = game_of(script)
-    b = lambda n: os.path.join(ROOT, "build", n)
+    b = lambda n: os.path.join(ROOT, "build", "%s-%d-%s" % (os.path.basename(script)[:-4], seed, n))
     code = run(script, b("zh.txt"), seed, "zh", b("zh.mem"), game)
     if code:
         sys.exit("中文运行没有走完，代码 %d" % code)

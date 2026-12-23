@@ -1063,6 +1063,155 @@
    ],
    "status": "confirmed",
    "match": "trophy cabinet"
+  },
+  {
+   "category": "人物",
+   "en": "Guardians of Zork",
+   "target": "佐克守卫",
+   "games": [
+    "zork3"
+   ],
+   "status": "confirmed",
+   "match": "guardians of zork"
+  },
+  {
+   "category": "人物",
+   "en": "hooded figure",
+   "target": "戴兜帽的人影",
+   "games": [
+    "zork3"
+   ],
+   "status": "confirmed",
+   "match": "hooded figure",
+   "except": [
+    "zork3 str:0e9ce"
+   ]
+  },
+  {
+   "category": "地点",
+   "en": "Land of Shadow",
+   "target": "阴影之地",
+   "games": [
+    "zork3"
+   ],
+   "status": "confirmed",
+   "match": "land of shadow"
+  },
+  {
+   "category": "地点",
+   "en": "Royal Puzzle",
+   "target": "皇家谜题",
+   "games": [
+    "zork3"
+   ],
+   "status": "confirmed",
+   "match": "royal puzzle"
+  },
+  {
+   "category": "地点",
+   "en": "Royal Museum",
+   "target": "皇家博物馆",
+   "games": [
+    "zork3"
+   ],
+   "status": "confirmed",
+   "match": "royal museum"
+  },
+  {
+   "category": "地点",
+   "en": "Flathead Ocean",
+   "target": "扁头海",
+   "games": [
+    "zork3"
+   ],
+   "status": "confirmed",
+   "match": "flathead ocean"
+  },
+  {
+   "category": "地点",
+   "en": "Scenic Vista",
+   "target": "观景点",
+   "games": [
+    "zork3"
+   ],
+   "status": "confirmed",
+   "match": "scenic vista"
+  },
+  {
+   "category": "地点",
+   "en": "Treasury of Zork",
+   "target": "佐克宝库",
+   "games": [
+    "zork3"
+   ],
+   "status": "confirmed",
+   "match": "treasury of zork",
+   "except": [
+    "zork3 str:0c400"
+   ]
+  },
+  {
+   "category": "地点",
+   "en": "aqueduct",
+   "target": "输水道",
+   "games": [
+    "zork3"
+   ],
+   "status": "confirmed",
+   "match": "aqueduct"
+  },
+  {
+   "category": "物品",
+   "en": "waybread",
+   "target": "行路面包",
+   "games": [
+    "zork3"
+   ],
+   "status": "confirmed",
+   "match": "waybread"
+  },
+  {
+   "category": "物品",
+   "en": "Crown Jewels",
+   "target": "皇室珠宝",
+   "games": [
+    "zork3"
+   ],
+   "status": "confirmed",
+   "match": "crown jewels"
+  },
+  {
+   "category": "物品",
+   "en": "sundial",
+   "target": "日晷",
+   "games": [
+    "zork3"
+   ],
+   "status": "confirmed",
+   "match": "sundial"
+  },
+  {
+   "category": "物品",
+   "en": "compass rose",
+   "target": "罗盘玫瑰",
+   "games": [
+    "zork3"
+   ],
+   "status": "confirmed",
+   "match": "compass rose"
+  },
+  {
+   "category": "机构",
+   "en": "FrobozzCo",
+   "target": "弗罗博兹公司",
+   "games": [
+    "zork3"
+   ],
+   "status": "confirmed",
+   "match": "frobozzco",
+   "except": [
+    "zork3 str:116b4"
+   ]
   }
  ]
 }

@@ -26,7 +26,7 @@ namespace ZorkCN
 
         const string Determiner = "^(?:这里的|那里的|地上的|我的|他的|它的|身上的|手里的|手中的)?(?:[这那]?[一两]?(?:个|把|张|只|盏|根|扇|本|支|瓶|块|颗|条|件|份|些|座|棵|具|枚|对|堆|台|艘|面|幅)|[这那])?";
         static readonly Regex Cjk = new Regex(@"[\u3400-\u9fff]");
-        static readonly Regex Ascii = new Regex(@"^[a-z][a-z' \-]*$");
+        static readonly Regex Ascii = new Regex(@"^[a-z0-9$][a-z0-9' \-]*$");
         readonly LocaleData data;
         readonly List<Pattern> patterns = new List<Pattern>();
         string unknown;
@@ -171,6 +171,12 @@ namespace ZorkCN
                     if (c == null) return null;
                     r.AddRange(c);
                 }
+                else if (w == "{N}")
+                {
+                    int n = Number(m.Groups["N"].Value);
+                    if (n < 0) return null;
+                    r.Add(new Token { Word = n.ToString(), Chinese = n.ToString() });
+                }
                 else if (w[0] == '{')
                 {
                     List<Token> n = Noun(m.Groups[w.Substring(1, 1)].Value);
@@ -180,6 +186,28 @@ namespace ZorkCN
                 else r.Add(new Token { Word = w });
             }
             return r;
+        }
+
+        /// <summary>阿拉伯数字或中文数字（一千以内），认不出时返回 -1。</summary>
+        static int Number(string s)
+        {
+            int n;
+            if (int.TryParse(s, out n)) return n;
+            int sum = 0, digit = -1;
+            bool units = false;
+            foreach (char c in s)
+            {
+                int d = "零一二三四五六七八九".IndexOf(c);
+                if (c == '两') d = 2;
+                if (c == '〇') d = 0;
+                if (d >= 0) { digit = units || digit < 0 ? d : digit * 10 + d; continue; }
+                int u = c == '十' ? 10 : c == '百' ? 100 : 0;
+                if (u == 0) return -1;
+                sum += (digit < 0 ? 1 : digit) * u;
+                digit = 0;
+                units = true;
+            }
+            return digit < 0 ? -1 : sum + digit;
         }
 
         static List<Token> Words(string english, string chinese)

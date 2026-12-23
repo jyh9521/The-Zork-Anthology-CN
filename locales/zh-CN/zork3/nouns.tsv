@@ -1,0 +1,150 @@
+# 玩家可以输入的中文名词 → 送进游戏的英文。第一列是英文短语，后面是同义说法，用 | 分隔。
+# —— 通用 ——
+all	全部|所有东西|所有|一切|所有物品|全部东西|全部物品|每样东西
+it	它|他|她|那个东西|这个东西|这个|那个
+me	我|自己|我自己
+hands	手|双手|空手|徒手|赤手空拳|拳头|两手
+ground	地面|地|地板|泥土|土地|地上
+sand	沙子|沙|沙地|湖底|沙滩
+grue	格鲁怪|格鲁|潜伏的格鲁怪|阴险的格鲁怪
+sailor	水手|年迈的水手|老水手
+passage	通道|小路|路|小径|窄道
+tunnel	隧道
+stairs	楼梯|台阶|阶梯|石阶
+door	门|房门
+wall	墙|墙壁
+north wall	北墙|北面的墙|北边的墙
+south wall	南墙|南面的墙|南边的墙
+east wall	东墙|东面的墙|东边的墙
+west wall	西墙|西面的墙|西边的墙
+water	水|一些水
+key	钥匙|奇怪的钥匙|怪钥匙
+button	按钮|小按钮
+# —— 起点、岔路口与悬崖 ——
+lamp	灯|提灯|黄铜灯|黄铜提灯|灯笼|油灯|灯光
+broken lantern	摔坏的提灯|破提灯|损坏的提灯|摔坏的黄铜提灯|破灯
+sword	剑|精灵剑|精灵之剑|宝剑|长剑
+great rock	岩石|巨大的岩石|巨石|大石头|石头|大岩石
+rocks	碎石|石块|岩石堆|小石子
+bread	面包|行路面包|行路干粮|一块面包|干粮
+tree	树|大树|树木|树干
+rope	绳子|绳|绳索|长绳
+cliff	悬崖|崖壁|峭壁
+ledge	岩架
+chest	箱子|大箱子|宝箱|上锁的箱子
+valuables	贵重物品|各种贵重物品|宝贝|宝物|财宝|财物|宝藏
+wooden staff	木杖|法杖|手杖|拐杖|杖
+broken staff	断掉的木杖|断木杖|折断的木杖
+man	男人|朋友|老人|老头|老头子|老人家|人
+hooded figure	戴兜帽的人影|兜帽人影|人影|兜帽人|戴兜帽的人|黑影|影子|对手|戴兜帽的对手
+hood	兜帽|帽子
+cloak	斗篷|披风
+# —— 海边 ——
+ocean	海|大海|海洋|扁头海
+ship	船|维京船|旧船|古船
+vial	小玻璃瓶|玻璃瓶|瓶子|小瓶子|小瓶|瓶
+liquid	液体|看不见的液体|药水|沉重而看不见的液体|沉重的液体
+mist	雾|雾气|薄雾|迷雾|浓雾
+quicksand	流沙
+beach	海滩|海边
+# —— 湖与观景室 ——
+lake	湖|湖水|小湖|湖面
+fish	鱼|大鱼
+shiny object	闪亮的东西|闪光的东西|发光的东西|发亮的东西|闪亮的小东西
+amulet	护身符|金护身符|金色护身符
+plants	植物|藻类|水草|植物和藻类
+reeds	芦苇
+swamp	沼泽
+torch	火炬|火把|燃烧的火炬
+burned-out torch	烧尽的火炬|湿火炬|湿的火炬
+viewing table	桌子|观景桌|桌|桌面|观景台
+indicator	指示器
+repellent	驱避剂|格鲁怪驱避剂|弗罗博兹魔法格鲁怪驱避剂|喷雾|喷雾罐|驱虫剂|罐子
+timber	木料|断裂的木料|碎木料
+coal	煤|煤堆
+# —— 输水道 ——
+aqueduct	输水道|渡槽|拱桥|桥|石桥
+channel	水渠|石渠|石槽|渠道
+chasm	深渊|峡谷|深谷
+waterfall	瀑布|干涸的瀑布
+cover	井盖|盖子|大井盖|沉重的井盖
+hole	洞|洞口|小洞|圆洞|凹坑|石孔
+moss	苔藓|地衣|苔藓和地衣
+debris	灰尘|灰尘和碎石
+# —— 皇家博物馆 ——
+iron door	铁门|大铁门|巨大的铁门
+cleft	裂口|裂缝|缺口|大口子
+stone door	石门
+wooden door	木门|大木门|大门|巨大的木门
+gold machine	机器|金色机器|金色的机器|金机器|时间机器|时间调整机
+grey machine	灰色机器|灰色的机器|灰机器|加压机
+black machine	黑色机器|黑色的机器|黑机器|旋转机|房间旋转机
+seat	座位|座椅|椅子
+dial	旋钮|刻度盘|转盘|拨盘|显示屏|控制台
+plaque	牌子|小牌子|铭牌
+bronze plaque	铜牌|小铜牌
+ring	戒指|金戒指|指环
+knife	刀|镶宝石的刀|小刀|宝石刀
+sceptre	权杖|皇家权杖
+jewels	珠宝|皇室珠宝|皇家珠宝|宝石
+cage	笼子|钢笼|铁笼
+pedestal	基座|底座|台座
+robot	机器人|装置
+voices	说话声|声音|人声
+guards	守卫|卫兵
+seal	印章|皇家印章
+crystals	水晶|晶体|石笋|岩石构造
+# —— 皇家谜题 ——
+note	便条|警告便条|字条|纸条|小便条|警告
+book	书|旧书|古书|古老的书|非常古老的书
+ladder	梯子|木梯
+steel door	钢门|金属门
+slot	窄槽|槽口|小槽口|狭槽|槽|投币口
+# —— 光束室与镜箱 ——
+beam	光束|红色光束|红光|红色的光束|光线
+red button	红色按钮|红按钮|红色的按钮
+runes	符文|文字|铭刻|雕花墙|雕刻
+secret door	暗门|密门|秘密的门
+mirror	镜子|大镜子|木箱|结构|镜箱|长方形木箱
+panel	面板|木板
+wooden wall	木墙
+red panel	红色面板|红面板|红墙|红色的面板|红色墙
+black panel	黑色面板|黑面板|黑墙|黑色的面板|黑色墙
+white panel	白色面板|白面板|白墙|白色的面板|白色墙
+yellow panel	黄色面板|黄面板|黄墙|黄色的面板|黄色墙
+pine panel	松木面板|松木墙|松木板|松木门|松木
+mahogany panel	桃花心木面板|桃花心木墙|桃花心木板|桃花心木|红木面板|红木墙
+short pole	短杆|短杆子|短木杆|把手
+long pole	长杆|长杆子|长木杆|中央的杆子
+pole	杆子|木杆|杆
+wooden bar	横杆|木横杆
+t-bar	t形杆|T形杆|丁字杆
+arrow	箭头|罗盘箭头
+compass rose	罗盘玫瑰|罗盘|指南针
+statue	石像|佐克守卫|雕像|守卫石像
+# —— 地下城 ——
+dungeon master	地下城主|城主|大师|主人|法师
+bronze door	青铜门|铜门
+cell door	牢房门|牢门|囚室门
+parapet	护墙|矮墙|平台
+pit	火坑|坑|火焰
+sundial	日晷|晷面|指针
+large button	大按钮
+north	北|北边|北面|北方
+south	南|南边|南面|南方
+east	东|东边|东面|东方
+west	西|西边|西面|西方
+# —— 单独回答形容词 ——
+red	红色|红色的|红
+yellow	黄色|黄色的|黄
+white	白色|白色的|白
+black	黑色|黑色的|黑
+gold	金色|金色的|金
+grey	灰色|灰色的|灰
+stone	石头的
+wooden	木制的|木头的
+bronze	青铜的|青铜
+iron	铁|铁的
+steel	钢|钢的
+short	短|短的
+long	长|长的
