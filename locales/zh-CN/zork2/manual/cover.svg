@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 725 900" font-family="Microsoft YaHei">
+<defs><radialGradient id="g" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#fff3b8"/><stop offset=".55" stop-color="#ffb347"/><stop offset="1" stop-color="#8a3f00"/></radialGradient>
+<radialGradient id="b" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#9fd6ff"/><stop offset="1" stop-color="#1d3f7a"/></radialGradient></defs>
+<rect width="725" height="900" fill="#6c655c"/>
+<g stroke="#e8a33a" stroke-width="2"><path d="M0 40H725M0 120H725M0 200H725M0 280H725M0 360H725M0 440H725M0 520H725M0 600H725M0 680H725M0 760H725M0 805H725M0 850H725"/></g>
+<rect x="38" y="24" width="650" height="716" fill="#26231f"/>
+<text x="363" y="92" text-anchor="middle" font-size="25" font-weight="bold" fill="#f4eee2">再往下一步，就是危险。</text>
+<text x="363" y="232" text-anchor="middle" font-size="118" font-weight="bold" letter-spacing="24" fill="#f4eee2">佐克</text>
+<text x="363" y="290" text-anchor="middle" font-size="34" letter-spacing="8" fill="#ffb347">弗罗博兹的巫师</text>
+<g stroke="#26231f" stroke-width="3">
+<path d="M133 700V652H593V700Z" fill="#d9d2c4"/><path d="M168 652V608H558V652Z" fill="#bdb5a6"/>
+<path d="M200 356V318H526V356Z" fill="#bdb5a6"/>
+<path d="M226 608V356H326V608Z" fill="#9f9788"/><path d="M400 608V356H500V608Z" fill="#9f9788"/>
+<path d="M326 608V356H400V608Z" fill="url(#g)"/>
+<path d="M250 652V700M365 652V700M480 652V700M300 608V652M425 608V652M270 318V356M363 318V356M456 318V356M226 406H326M226 456H326M226 506H326M226 556H326M400 406H500M400 456H500M400 506H500M400 556H500M276 356V406M260 406V456M290 456V506M262 506V556M286 556V608M450 356V406M436 406V456M466 456V506M438 506V556M462 556V608"/></g>
+<path d="M326 608L240 700H486L400 608Z" fill="#ffb347" opacity=".18"/>
+<path d="M338 608L346 566H380L388 608Z" fill="#6a3c17" stroke="#26231f" stroke-width="3"/>
+<circle cx="363" cy="536" r="33" fill="url(#b)" stroke="#26231f" stroke-width="3"/>
+<g fill="#fff3b8"><path d="M363 392l5 17 17 5-17 5-5 17-5-17-17-5 17-5zM345 462l3 9 9 3-9 3-3 9-3-9-9-3 9-3zM383 448l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></g>
+<text x="38" y="791" font-size="19" font-weight="bold" fill="#f4eee2">说明书　简体中文版</text>
+<text x="688" y="791" text-anchor="end" font-size="16" fill="#f4eee2">互动小说</text><text x="688" y="835" text-anchor="end" font-size="16" fill="#f4eee2">奇幻</text><text x="688" y="880" text-anchor="end" font-size="16" fill="#f4eee2">高级难度</text>
+<text x="38" y="880" font-size="13" fill="#d9d2c4">非官方翻译</text>
+</svg>

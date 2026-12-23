@@ -21,6 +21,8 @@ def exits(s):
         e = a + i * size
         words[s.s(e)[0]] = s.d[e + 4:e + size]
     for word, d in DIRECTIONS.items():
+        if word not in words:
+            continue
         flags, x, y = words[word][:3]
         # 标志的低两位为 3 时，属性编号在第一个数据字节，否则在第二个
         prop[x if flags & 3 == 3 else y] = d

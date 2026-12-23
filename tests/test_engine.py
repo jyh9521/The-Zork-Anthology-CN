@@ -21,6 +21,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 # 编号 → 通关脚本能走完的种子、通关时的满分、输出里能证明通关的文字
 GAMES = {"zork1": (16, 350, "\n== 石冢 350/"), "zork2": (7, 400, "\n== 楼梯平台 400/"), "zork3": (7, 7, "\n== 佐克宝库 7/"),
          "zorkzero": (1, 1000, "\n== 房子西面 1000/"), "beyondzork": (1, 0, "托着它的是闪闪发光的魔法平面")}
+# 攻略与通关脚本的步数不同，随机的事也不同，走得完的种子要另选
+GUIDE_SEEDS = {"zork2": 108, "zork3": 15}
 failed = 0
 
 
@@ -70,7 +72,7 @@ def manual(game):
     check("%s 说明书里的 %d 条示例都能听懂" % (game, len(lines)), not bad, bad)
     guide = open(os.path.join(folder, "walkthrough.md"), encoding="utf-8").read()
     lines = [x for _, x in commands(guide[guide.index("{#route}"):guide.index("{#more}")])]
-    code, text, _ = play(lines, seed, game)
+    code, text, _ = play(lines, GUIDE_SEEDS.get(game, seed), game)
     end = text.rstrip().splitlines()[-1]
     check("%s 攻略照着输入能通关并得到 %d 分" % (game, full), code == 0 and ending in text, end)
     maps, maze = read_maps(os.path.join(folder, "maps.txt"))

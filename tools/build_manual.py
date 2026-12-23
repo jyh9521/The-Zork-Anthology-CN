@@ -12,11 +12,15 @@ manual.md 的写法：
   [[编号]]            该章的页码
   !map !toc !note !verbs !table !end
   !maps !maze         攻略里的地图和迷宫表，数据在 maps.txt
+  !svg 名称 [宽度]    插入同一文件夹里的图片
+  !color #rrggbb      页眉和剧透警告页的颜色
+  !use 作品 编号      照搬另一部作品说明书里的这一章，后面的“~ 原文 => 改文”改掉不同的地方
 
 同一文件夹里有 walkthrough.md 时，接在 manual.md 后面。编号为 spoiler 的一章占满一整页。
 """
 import glob
 import html
+import json
 import os
 import re
 import subprocess
@@ -38,6 +42,22 @@ def commands(text):
     return r
 
 
+def load(game):
+    """读出一部作品的说明书和攻略，展开 !use。"""
+    folder = os.path.join(LOCALE, game, "manual")
+    text = "\n".join(open(p, encoding="utf-8").read() for p in (os.path.join(folder, n) for n in ("manual.md", "walkthrough.md")) if os.path.exists(p))
+
+    def use(m):
+        source = open(os.path.join(LOCALE, m.group(1), "manual", "manual.md"), encoding="utf-8").read()
+        part = re.search(r"^# [^\n]+ \{#%s\}\n.*?(?=^# |\Z)" % m.group(2), source, re.M | re.S).group(0)
+        for old, new in re.findall(r"^~ (.*?) => (.*)$", m.group(3), re.M):
+            if part.count(old) != 1:
+                sys.exit("%s 的 %s 章里“%s”应当正好出现一次，实际 %d 次" % (m.group(1), m.group(2), old, part.count(old)))
+            part = part.replace(old, new)
+        return part
+    return re.sub(r"^!use (\w+) (\w+)\n((?:~ .*\n)*)", use, text, flags=re.M)
+
+
 def inline(s, pages):
     s = html.escape(s, quote=False)
     s = re.sub(r"(?<=[。！]\*\*) ", "", s)
@@ -48,7 +68,7 @@ def inline(s, pages):
 
 
 COMPASS = {"n": (0, -1), "s": (0, 1), "e": (1, 0), "w": (-1, 0), "ne": (1, -1), "nw": (-1, -1), "se": (1, 1), "sw": (-1, 1)}
-CHINESE = {"n": "北", "s": "南", "e": "东", "w": "西", "ne": "东北", "nw": "西北", "se": "东南", "sw": "西南", "u": "上", "d": "下"}
+CHINESE = {"n": "北", "s": "南", "e": "东", "w": "西", "ne": "东北", "nw": "西北", "se": "东南", "sw": "西南", "u": "上", "d": "下", "in": "进", "out": "出"}
 
 
 def read_maps(path):
@@ -114,7 +134,8 @@ def body(text, folder, pages):
     out, state = [], None
     maps, maze = read_maps(os.path.join(folder, "maps.txt")) if os.path.exists(os.path.join(folder, "maps.txt")) else ([], {})
     zh = names(os.path.join(os.path.dirname(folder), "strings.json"))
-    svg = lambda n: open(os.path.join(folder, n), encoding="utf-8").read()
+    # 游戏实录的地图各部共用，放在第一部里
+    svg = lambda n: open(next(p for p in (os.path.join(folder, n), os.path.join(LOCALE, "zork1", "manual", n)) if os.path.exists(p)), encoding="utf-8").read()
 
     def to(new):
         nonlocal state
@@ -139,7 +160,7 @@ def body(text, folder, pages):
             to("table")
         elif state == "table":
             tag = "th" if out[-1] == "<table>" else "td"
-            out.append("<tr>%s</tr>" % "".join("<%s>%s</%s>" % (tag, t(c), tag) for c in line.split(" | ")))
+            out.append("<tr>%s</tr>" % "".join("<%s%s>%s</%s>" % (tag, ' class="short"' if len(c) < 5 else "", t(c), tag) for c in line.split(" | ")))
         elif line == "!maps":
             to(None)
             out += [draw(m, zh) for m in maps]
@@ -156,6 +177,12 @@ def body(text, folder, pages):
         elif line == "!map":
             to(None)
             out.append('<div class="map">%s</div>' % svg("map.svg"))
+        elif line.startswith("!svg "):
+            to(None)
+            name, width = (line.split() + ["100%"])[1:3]
+            out.append('<div class="picture" style="width:%s">%s</div>' % (width, svg(name + ".svg")))
+        elif line.startswith("!color "):
+            pass
         elif line == "!toc":
             to(None)
             out.append('<div class="toc"><h2>目录</h2>%s</div>' % "".join('<a href="#%s">%s<i>%s</i></a>' % (i, h, pages.get(i, 0)) for h, i in heads[1:]))
@@ -226,13 +253,15 @@ def main():
     game = sys.argv[1] if len(sys.argv) > 1 else "zork1"
     folder = os.path.join(LOCALE, game, "manual")
     pdf = os.path.join(LOCALE, game, "manual.pdf")
-    text = open(os.path.join(folder, "manual.md"), encoding="utf-8").read()
-    if os.path.exists(os.path.join(folder, "walkthrough.md")):
-        text += "\n" + open(os.path.join(folder, "walkthrough.md"), encoding="utf-8").read()
+    text = load(game)
+    title = json.load(open(os.path.join(ROOT, "games", game + ".json"), encoding="utf-8"))["title_zh"]
     css = open(os.path.join(LOCALE, "app", "manual.css"), encoding="utf-8").read()
+    color = re.search(r"^!color (#\w+)$", text, re.M)
+    if color:
+        css = css.replace("#ffdb00", color.group(1))
     pages = {}
     for _ in range(3):  # 页码要排版后才知道，排到不再变化为止
-        page = '<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><title>佐克：地下大帝国 说明书</title><style>%s</style>%s</html>' % (css, body(text, folder, pages))
+        page = '<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><title>%s 说明书</title><style>%s</style>%s</html>' % (title, css, body(text, folder, pages))
         render(page, pdf)
         with pymupdf.open(pdf) as d:
             new = {k: v["page"] + 1 for k, v in d.resolve_names().items()}

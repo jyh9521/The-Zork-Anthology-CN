@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 400" font-family="Microsoft YaHei">
+<rect x="4" y="4" width="322" height="392" fill="#fffdf5" stroke="#7a2f2a" stroke-width="6"/>
+<rect x="14" y="14" width="302" height="104" fill="#cfe6f2"/><path d="M14 118V92Q80 76 165 90T316 88V118Z" fill="#8fbb6b"/>
+<g fill="#e6bf6a" stroke="#7a4a1c" stroke-width="1.6"><path d="M90 104V62H240V104Z"/><path d="M142 104V44H188V104Z"/><path d="M82 62L90 50H142V62ZM188 62V50H240L248 62Z" fill="#a5442f"/><path d="M136 44L165 26L194 44Z" fill="#a5442f"/><path d="M157 104V84a8 8 0 0 1 16 0V104Z" fill="#5a2c12"/></g>
+<g fill="#5b86a8"><path d="M100 70h10v14h-10zM120 70h10v14h-10zM200 70h10v14h-10zM220 70h10v14h-10zM160 54h10v14h-10z"/></g>
+<text x="165" y="144" text-anchor="middle" font-size="17" font-weight="bold" fill="#7a2f2a">费斯特伦镇图书馆</text>
+<g stroke="#b06a62" stroke-width="1.2" fill="none"><path d="M24 156H306V356H24ZM118 156V356M212 156V356M24 184.6H306M24 213.2H306M24 241.8H306M24 270.4H306M24 299H306M24 327.6H306"/></g>
+<g font-size="14" text-anchor="middle" fill="#24457a"><text x="71" y="176" fill="#a03028">03/35/874</text><text x="165" y="176">07/07/876</text><text x="259" y="176" fill="#a03028">03/02/881</text>
+<text x="71" y="204">05/11/874</text><text x="165" y="204" fill="#a03028">09/02/876</text><text x="259" y="204">06/14/883</text>
+<text x="71" y="233">09/01/874</text><text x="165" y="233">02/13/877</text><text x="259" y="233" fill="#a03028">04/22/917</text>
+<text x="71" y="261" fill="#a03028">01/29/875</text><text x="165" y="261" fill="#a03028">03/09/878</text><text x="259" y="261">02/21/948</text>
+<text x="71" y="290">04/34/875</text><text x="165" y="290">07/35/878</text><text x="71" y="319" fill="#a03028">06/10/875</text><text x="165" y="319">01/03/879</text>
+<text x="71" y="347">04/21/876</text><text x="165" y="347" fill="#a03028">08/06/879</text></g>
+<text x="165" y="380" text-anchor="middle" font-size="12" fill="#7a2f2a">请爱护图书，它们属于每一个人。</text>
+</svg>

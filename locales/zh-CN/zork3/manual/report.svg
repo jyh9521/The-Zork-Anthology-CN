@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 460" font-family="Microsoft YaHei" text-anchor="middle">
+<rect width="700" height="460" fill="#7a3a1c"/>
+<g fill="none" stroke="#5a2612" stroke-width="3" opacity=".7"><path d="M120 60Q380 20 700 70M120 130Q300 170 700 120M120 210Q420 170 700 220M120 300Q340 350 700 290M120 390Q460 350 700 410"/><ellipse cx="620" cy="360" rx="50" ry="26"/><ellipse cx="620" cy="360" rx="28" ry="13"/></g>
+<rect width="112" height="460" fill="#2b2119"/><path d="M112 0V460" stroke="#15100b" stroke-width="5"/>
+<g fill="#4a3c2c" stroke="#15100b" stroke-width="3"><path d="M20 70H150L190 100L150 130H20Z"/><path d="M20 330H150L190 360L150 390H20Z"/></g>
+<g fill="#a08a5a"><circle cx="50" cy="100" r="8"/><circle cx="100" cy="100" r="8"/><circle cx="146" cy="100" r="8"/><circle cx="50" cy="360" r="8"/><circle cx="100" cy="360" r="8"/><circle cx="146" cy="360" r="8"/></g>
+<path d="M320 60H540V270H320Z" fill="#4a1e0c" stroke="#2a0f05" stroke-width="7"/><path d="M336 76H524V254H336Z" fill="none" stroke="#2a0f05" stroke-width="4"/>
+<path d="M372 100H492V136H414V152H470V184H414V232H372Z" fill="#d9a05a" stroke="#2a0f05" stroke-width="4"/>
+<g fill="#e8c08a"><text x="430" y="322" font-size="34" font-weight="bold">弗罗博兹国际公司</text><text x="430" y="368" font-size="30">年度报告</text><text x="430" y="414" font-size="28" letter-spacing="2">地下大帝国 778 年</text></g>
+</svg>

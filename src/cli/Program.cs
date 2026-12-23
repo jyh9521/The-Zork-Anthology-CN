@@ -64,7 +64,7 @@ namespace ZorkCN
                 foreach (string raw in lines)
                 {
                     if (g.State == ZState.Finished) break;
-                    bool rooms = Environment.GetEnvironmentVariable("ZORK_ROOMS") != null;  // 显示输入指令时所在房间的编号
+                    bool rooms = Environment.GetEnvironmentVariable("ZORK_ROOMS") != null;  // 显示输入指令时所在房间的编号和得分
                     string line = raw.Trim();
                     if (line.Length == 0 || line[0] == '#') continue;
                     string stop = null;
@@ -101,7 +101,7 @@ namespace ZorkCN
                         if (g.State == ZState.WaitingKey) { w.WriteLine("\n!! 游戏在等按键，不能输入：" + line); return 2; }
                         string reply = g.Submit(line);
                         if (reply == null) Log(log, "~" + g.LastEnglish);
-                        w.WriteLine(line + (reply == null && g.LastEnglish != line ? "   [" + g.LastEnglish + "]" : "") + (rooms ? "   #" + g.Room : ""));
+                        w.WriteLine(line + (reply == null && g.LastEnglish != line ? "   [" + g.LastEnglish + "]" : "") + (rooms ? "   #" + g.Room + " " + g.Score + "分" : ""));
                         string o = reply != null ? reply + "\n\n>" : Show(g);
                         w.Write(o);
                         if (!optional && o.Contains("  ****  ")) { w.WriteLine("!! 死亡"); w.WriteLine("== {0} {1}/{2}", g.Location, g.Score, g.Moves); return 3; }
