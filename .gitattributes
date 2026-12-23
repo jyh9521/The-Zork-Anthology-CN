@@ -5,3 +5,8 @@
 *.sh text eol=lf
 *.bin binary
 *.zip binary
+*.tsv text eol=lf
+*.txt text eol=lf
+*.cs text eol=lf
+*.manifest text eol=lf
+*.png binary
