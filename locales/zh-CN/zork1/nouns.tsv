@@ -1,0 +1,167 @@
+# 玩家可以输入的中文名词 → 送进游戏的英文。第一列是英文短语，后面是同义说法，用 | 分隔。
+# —— 通用 ——
+all	全部|所有东西|所有|一切|所有物品|全部东西|全部物品|每样东西
+it	它|他|那个东西|这个东西|这个|那个
+me	我|自己|我自己
+hands	手|双手|空手|徒手|赤手空拳|拳头|两手
+ground	地面|地|地板|泥土|土地|地上
+air	空气|气|肺
+grue	格鲁怪|格鲁|潜伏的格鲁怪|阴险的格鲁怪
+zorkmid	佐克币
+sailor	水手
+treasure	宝物|财宝|宝藏
+teeth	牙|牙齿
+tools	工具
+walls	墙|墙壁|四周的墙壁|四壁
+granite wall	花岗岩墙|花岗岩
+passage	通道|小路|路|小径|窄道
+# —— 地面与森林 ——
+mailbox	邮箱|小邮箱|信箱|邮筒
+leaflet	传单|小传单|宣传单|小册子|信
+house	房子|白房子|白色房子|房屋|屋子|白色的房子
+boards	木板|板子
+front door	前门|大门|正门
+window	窗|窗户|小窗|窗子|小窗户
+kitchen window	厨房窗户|厨房的窗户
+forest	森林|树林|树木|松树|铁杉
+tree	树|大树|树枝
+nest	鸟巢|鸟窝|巢
+egg	蛋|宝石蛋|镶宝石的蛋|镶嵌宝石的蛋|大蛋|鸟蛋
+clockwork canary	金丝雀|发条金丝雀|黄金金丝雀|黄金发条金丝雀|金丝雀玩具
+broken canary	损坏的金丝雀|坏金丝雀|损坏的发条金丝雀
+broken egg	损坏的蛋|坏蛋|破蛋|损坏的镶宝石的蛋
+bauble	饰球|黄铜饰球|精美的黄铜饰球|铜球
+songbird	鸟|鸣禽|小鸟|鸟儿
+leaves	树叶|树叶堆|叶子|落叶|一堆树叶
+grating	格栅|铁格栅|栅栏|铁栅|栅格
+mountains	山|山脉|群山|扁头山脉
+cliff	悬崖|峭壁|岩壁|岩架
+white cliffs	白色悬崖|白崖
+barrow	石冢|坟墓|墓穴
+stone door	石门
+# —— 房子里 ——
+kitchen table	厨房餐桌|餐桌
+table	桌子|桌
+chimney	烟囱
+sack	袋子|棕色袋子|棕袋|褐色袋子|棕色的袋子
+lunch	午餐|三明治|辣椒三明治|食物|辣椒
+garlic	大蒜|蒜|蒜瓣
+bottle	瓶子|玻璃瓶|水瓶
+water	水|一些水
+trophy case	奖杯陈列柜|陈列柜|奖杯柜|柜子|展示柜|奖品柜
+wooden door	木门|哥特式木门|旧木门
+lettering	文字|哥特式文字|刻文
+lantern	灯|提灯|黄铜灯|黄铜提灯|灯笼|油灯|灯光
+sword	剑|精灵剑|精灵之剑|宝剑|长剑
+rug	地毯|东方地毯|毯子|毛毯
+trap door	活板门|暗门|地板门|陷阱门|活门
+map	地图|古老的地图|羊皮纸|旧地图
+rope	绳子|绳|绳索|一卷绳子|麻绳
+nasty knife	凶险的刀|险恶的刀|小刀
+knife	刀|刀子
+stairs	楼梯|台阶|阶梯|石阶
+# —— 地下 ——
+troll	巨魔|山怪
+axe	斧头|斧子|斧|染血的斧头|血斧
+painting	画|油画|画作|名画|画布
+manual	手册|用户手册|佐克用户手册|说明书|纸
+paint	油漆|颜料
+chasm	深渊
+skeleton	骷髅|骨头|骸骨|尸骨|白骨
+rusty knife	生锈的刀|锈刀|生锈小刀
+bag of coins	钱袋|皮制钱袋|皮袋|钱袋子|旧皮袋
+coins	硬币|金币|钱币
+skeleton key	钥匙|万能钥匙
+burned-out lantern	燃尽的提灯|无用的提灯|坏灯|燃尽的灯|旧提灯
+broken lantern	摔坏的提灯|破提灯|损坏的提灯
+cyclops	独眼巨人|巨人|独眼怪
+thief	盗贼|小偷|贼|强盗
+stiletto	匕首|短剑|盗贼的匕首
+large bag	大袋子|盗贼的袋子|盗贼的大袋子
+chalice	圣杯|银圣杯|银杯|杯子|银质圣杯
+platinum bar	铂金条|白金条|铂金|金属条|铂条
+mirror	镜子|倒影
+trident	三叉戟|水晶三叉戟|叉子
+pedestal	基座|底座|大理石基座
+torch	火炬|火把|象牙火炬
+railing	栏杆|木栏杆
+dome	穹顶
+prayer	祷文|祷告文|祈祷文|铭文
+altar	祭坛
+candles	蜡烛|一对蜡烛
+book	书|黑书|黑色的书|黑色大书|经书
+guidebook	旅游手册|导游手册|指南|旅游指南|导游书
+page	书页|第569页
+bell	铃|黄铜铃|铃铛|铜铃|钟
+hot bell	烧红的铃|烧红的黄铜铃|热铃
+ghosts	幽灵|鬼魂|鬼|恶灵|一群幽灵|幽灵们|亡灵
+gate	大门口|闸门|泄洪闸|地狱之门
+bodies	尸体|尸体堆|残骸
+skull	骷髅头|水晶骷髅头|水晶骷髅|头骨|头颅|水晶头骨
+coffin	棺材|黄金棺材|金棺材|金棺|棺木
+sceptre	权杖|古老的权杖|埃及权杖
+engravings	雕刻|石刻|刻有图案的墙壁|图案|浮雕
+crack	裂缝|缝隙
+# —— 大坝与河流 ——
+dam	大坝|水坝|坝|三号防洪大坝
+control panel	控制面板|面板|控制板
+bolt	螺栓|金属螺栓|螺母|螺丝
+bubble	圆罩|绿色圆罩|绿色塑料圆罩|气泡|泡泡
+matchbook	火柴夹|火柴盒|火柴本
+match	火柴|一根火柴
+blue button	蓝色按钮|蓝按钮|蓝钮
+red button	红色按钮|红按钮|红钮
+yellow button	黄色按钮|黄按钮|黄钮
+brown button	棕色按钮|棕按钮|褐色按钮|棕钮
+button	按钮
+wrench	扳手|扳子
+screwdriver	螺丝刀|改锥|起子
+tool chests	工具箱|一组工具箱
+tube	软管|牙膏|牙膏管|管子
+gunk	黏稠物质|黏胶|胶水|胶|万能黏胶|粘胶
+leak	漏水处|漏洞|漏水|水管|管道|漏水的地方
+trunk	箱子|珠宝箱|旧箱子|大箱子
+jewels	珠宝
+pump	气泵|手动气泵|打气筒|泵|充气泵
+plastic	塑料|塑料堆|一堆塑料|折叠的塑料|折叠船
+valve	阀门
+magic boat	船|魔法船|小船|橡皮艇|充气船|皮艇
+punctured boat	破船|破了洞的船|破洞的船|漏气的船
+tan label	标签|棕褐色标签
+river	河|河流|寒冰河|河水
+stream	溪流|小溪|溪水
+lake	湖|湖水|水库
+buoy	浮标|红色浮标|红浮标
+emerald	绿宝石|大块绿宝石|祖母绿
+shovel	铲子|铁锹|铁铲|锹|铲
+sand	沙子|沙|沙堆|沙地
+scarab	圣甲虫|宝石圣甲虫|精美的宝石圣甲虫|甲虫
+rainbow	彩虹
+pot of gold	一罐黄金|黄金罐|金罐|罐子|黄金|金子
+# —— 煤矿 ——
+bat	蝙蝠|吸血蝙蝠
+jade figurine	翡翠雕像|雕像|玉像|翡翠小雕像|翡翠
+basket	篮子|笼子|升降篮
+chain	链条|铁链|链子
+bracelet	手镯|蓝宝石手镯|镯子
+coal	煤|煤炭|煤堆|小煤堆|煤块
+timber	木料|断裂的木料|木头|木材|断木
+ladder	梯子|木梯
+machine	机器|干衣机
+lid	盖子|机器盖子|机器的盖子
+switch	开关|机器开关|机器的开关
+diamond	钻石|巨大的钻石|大钻石
+slag	熔渣|一小块玻璃状熔渣|渣
+slide	滑道|滑梯|坡道|金属滑道|斜坡
+gas	煤气|瓦斯|毒气
+# —— 单独回答形容词 ——
+blue	蓝色|蓝色的|蓝
+red	红色|红色的|红
+yellow	黄色|黄色的|黄
+brown	棕色|棕色的|棕
+black	黑色|黑色的|黑
+rusty	生锈的
+nasty	凶险的
+brass	黄铜|黄铜的
+broken	损坏的|坏的|摔坏的
+door	门|房门

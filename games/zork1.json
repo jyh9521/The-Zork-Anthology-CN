@@ -1,0 +1,34 @@
+{
+  "id": "zork1",
+  "number": 1,
+  "title": "Zork - The Great Underground Empire",
+  "title_zh": "佐克：地下大帝国",
+  "title_status": "confirmed",
+  "gog_id": "1207661493",
+  "engine": {
+    "format": "Z-machine",
+    "version": 3,
+    "release": 88,
+    "serial": "840726",
+    "word_print": "5fda",
+    "prep_sites": [
+      "0639b",
+      "0649a"
+    ]
+  },
+  "inputs": [
+    {
+      "path": "DATA/ZORK1.DAT",
+      "size": 92160,
+      "sha256": "0ae5ac229e79094ff368b6669356444af0f35e21d862a1baaa546989085c15fd",
+      "role": "story"
+    },
+    {
+      "path": "DOSBOX/DOSBox.exe",
+      "size": 3802624,
+      "sha256": "8a7a7fedd222bf985b51191000557f9ee2ffb033be02c6c59594dbbec013cd41",
+      "role": "launcher"
+    }
+  ],
+  "stage": "testing"
+}

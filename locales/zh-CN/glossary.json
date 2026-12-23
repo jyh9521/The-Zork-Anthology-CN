@@ -1,0 +1,843 @@
+{
+ "schema_version": 1,
+ "locale": "zh-CN",
+ "note": "五部作品共用的唯一名词表，不为单部作品另建名词表。match 是在原文里查找的词，check 是译文必须包含的词（省略时用 target）。status 为 proposed 的译名还没有最终确定。except 列出不适用这一条的文本，例如头衔和拆成两段的句子。",
+ "terms": [
+  {
+   "category": "作品",
+   "en": "The Zork Anthology",
+   "target": "佐克选集",
+   "games": [
+    "zork1",
+    "zork2",
+    "zork3",
+    "zorkzero",
+    "beyondzork"
+   ],
+   "status": "confirmed"
+  },
+  {
+   "category": "作品",
+   "en": "ZORK",
+   "target": "佐克",
+   "games": [
+    "zork1",
+    "zork2",
+    "zork3",
+    "zorkzero",
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "note": "所有标题统一用“佐克”，与已定的第一部译名一致"
+  },
+  {
+   "category": "作品",
+   "en": "Zork I: The Great Underground Empire",
+   "target": "佐克：地下大帝国",
+   "games": [
+    "zork1"
+   ],
+   "status": "confirmed",
+   "note": "GOG 标题 Zork - The Great Underground Empire"
+  },
+  {
+   "category": "作品",
+   "en": "Zork II: The Wizard of Frobozz",
+   "target": "佐克II：弗罗博兹的巫师",
+   "games": [
+    "zork2",
+    "zork1"
+   ],
+   "status": "proposed",
+   "note": "暂定名；第一部结局会提到"
+  },
+  {
+   "category": "作品",
+   "en": "Zork III: The Dungeon Master",
+   "target": "佐克III：地下城主",
+   "games": [
+    "zork3",
+    "zork1"
+   ],
+   "status": "proposed",
+   "note": "暂定名；第一部结局会提到"
+  },
+  {
+   "category": "作品",
+   "en": "Zork Zero: The Revenge of Megaboz",
+   "target": "佐克零：梅加博兹的复仇",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "proposed",
+   "note": "暂定名"
+  },
+  {
+   "category": "作品",
+   "en": "Beyond Zork: The Coconut of Quendor",
+   "target": "超越佐克：昆多的椰子",
+   "games": [
+    "beyondzork"
+   ],
+   "status": "proposed",
+   "note": "暂定名"
+  },
+  {
+   "category": "人物与生物",
+   "en": "adventurer",
+   "target": "冒险者",
+   "games": [
+    "zork1",
+    "zork2",
+    "zork3",
+    "zorkzero",
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "adventurer",
+   "except": [
+    "zork1 str:105d4",
+    "zork1 str:1060a",
+    "zork1 str:1061a",
+    "zork1 str:10630",
+    "zork1 str:10646"
+   ]
+  },
+  {
+   "category": "人物与生物",
+   "en": "grue",
+   "target": "格鲁怪",
+   "games": [
+    "zork1",
+    "zork2",
+    "zork3",
+    "zorkzero",
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "note": "音译加“怪”，黑暗中吃人的怪物，系列标志",
+   "match": "grue"
+  },
+  {
+   "category": "人物与生物",
+   "en": "troll",
+   "target": "巨魔",
+   "games": [
+    "zork1",
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "troll"
+  },
+  {
+   "category": "人物与生物",
+   "en": "cyclops",
+   "target": "独眼巨人",
+   "games": [
+    "zork1",
+    "zorkzero",
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "cyclops"
+  },
+  {
+   "category": "人物与生物",
+   "en": "thief / robber",
+   "target": "盗贼",
+   "games": [
+    "zork1"
+   ],
+   "status": "confirmed",
+   "match": "thief"
+  },
+  {
+   "category": "人物与生物",
+   "en": "Odysseus / Ulysses",
+   "target": "奥德修斯 / 尤利西斯",
+   "games": [
+    "zork1"
+   ],
+   "status": "confirmed",
+   "note": "说出这个名字会吓跑独眼巨人"
+  },
+  {
+   "category": "人物与生物",
+   "en": "Lord Dimwit Flathead the Excessive",
+   "target": "挥霍者丁威特·扁头大人",
+   "games": [
+    "zork1",
+    "zork2",
+    "zork3",
+    "zorkzero",
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "Dimwit Flathead",
+   "check": "丁威特·扁头"
+  },
+  {
+   "category": "人物与生物",
+   "en": "Flathead",
+   "target": "扁头",
+   "games": [
+    "zork1",
+    "zork2",
+    "zork3",
+    "zorkzero",
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "note": "王室姓氏，也用于山脉名",
+   "match": "Flathead"
+  },
+  {
+   "category": "人物与生物",
+   "en": "Megaboz",
+   "target": "梅加博兹",
+   "games": [
+    "zorkzero"
+   ],
+   "status": "proposed"
+  },
+  {
+   "category": "人物与生物",
+   "en": "Wizard of Frobozz",
+   "target": "弗罗博兹的巫师",
+   "games": [
+    "zork2",
+    "zorkzero"
+   ],
+   "status": "proposed"
+  },
+  {
+   "category": "人物与生物",
+   "en": "Dungeon Master",
+   "target": "地下城主",
+   "games": [
+    "zork3"
+   ],
+   "status": "proposed"
+  },
+  {
+   "category": "人物与生物",
+   "en": "vampire bat",
+   "target": "吸血蝙蝠",
+   "games": [
+    "zork1"
+   ],
+   "status": "confirmed",
+   "match": "vampire bat"
+  },
+  {
+   "category": "人物与生物",
+   "en": "spirits / wraiths / ghosts",
+   "target": "幽灵",
+   "games": [
+    "zork1"
+   ],
+   "status": "confirmed"
+  },
+  {
+   "category": "人物与生物",
+   "en": "Ramses II",
+   "target": "拉美西斯二世",
+   "games": [
+    "zork1"
+   ],
+   "status": "confirmed",
+   "match": "Ramses"
+  },
+  {
+   "category": "人物与生物",
+   "en": "Poseidon",
+   "target": "波塞冬",
+   "games": [
+    "zork1"
+   ],
+   "status": "confirmed",
+   "match": "Poseidon"
+  },
+  {
+   "category": "人物与生物",
+   "en": "Santa Claus",
+   "target": "圣诞老人",
+   "games": [
+    "zork1"
+   ],
+   "status": "confirmed",
+   "match": "Santa Claus"
+  },
+  {
+   "category": "地名",
+   "en": "Great Underground Empire",
+   "target": "地下大帝国",
+   "games": [
+    "zork1",
+    "zork2",
+    "zork3",
+    "zorkzero",
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "Great Underground Empire"
+  },
+  {
+   "category": "地名",
+   "en": "Quendor",
+   "target": "昆多",
+   "games": [
+    "beyondzork",
+    "zorkzero"
+   ],
+   "status": "proposed"
+  },
+  {
+   "category": "地名",
+   "en": "Frobozz",
+   "target": "弗罗博兹",
+   "games": [
+    "zork1",
+    "zork2",
+    "zork3",
+    "zorkzero",
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "FROBOZZ"
+  },
+  {
+   "category": "地名",
+   "en": "Flood Control Dam #3 / FCD#3",
+   "target": "三号防洪大坝",
+   "games": [
+    "zork1",
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "Flood Control Dam #3"
+  },
+  {
+   "category": "地名",
+   "en": "Frigid River",
+   "target": "寒冰河",
+   "games": [
+    "zork1",
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "Frigid River"
+  },
+  {
+   "category": "地名",
+   "en": "Aragain Falls",
+   "target": "阿拉盖恩瀑布",
+   "games": [
+    "zork1",
+    "zorkzero",
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "Aragain Falls"
+  },
+  {
+   "category": "地名",
+   "en": "White Cliffs",
+   "target": "白色悬崖",
+   "games": [
+    "zork1"
+   ],
+   "status": "confirmed",
+   "note": "房间名 White Cliffs Beach 译作“白崖河滩”",
+   "match": "White Cliffs",
+   "check": "白"
+  },
+  {
+   "category": "地名",
+   "en": "Flathead Mountains",
+   "target": "扁头山脉",
+   "games": [
+    "zork1",
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "Flathead Mountains"
+  },
+  {
+   "category": "地名",
+   "en": "Land of the (Living) Dead",
+   "target": "活死人之地 / 亡者之地",
+   "games": [
+    "zork1",
+    "zork3"
+   ],
+   "status": "confirmed",
+   "note": "原文带 Living 时用“活死人之地”，否则用“亡者之地”",
+   "match": "Land of the Living Dead",
+   "check": "活死人之地"
+  },
+  {
+   "category": "地名",
+   "en": "Hades",
+   "target": "冥府",
+   "games": [
+    "zork1",
+    "zorkzero"
+   ],
+   "status": "confirmed",
+   "match": "Hades"
+  },
+  {
+   "category": "地名",
+   "en": "GUE Tech",
+   "target": "地下大帝国理工",
+   "games": [
+    "zork1",
+    "zork2",
+    "zork3",
+    "zorkzero",
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "GUE Tech"
+  },
+  {
+   "category": "地名",
+   "en": "White House",
+   "target": "白色房子",
+   "games": [
+    "zork1"
+   ],
+   "status": "confirmed",
+   "note": "指开场的房子，不译“白宫”",
+   "match": "white house"
+  },
+  {
+   "category": "地名",
+   "en": "Stone Barrow",
+   "target": "石冢",
+   "games": [
+    "zork1"
+   ],
+   "status": "confirmed",
+   "match": "Barrow"
+  },
+  {
+   "category": "地名",
+   "en": "Maze",
+   "target": "迷宫",
+   "games": [
+    "zork1",
+    "zork2",
+    "zork3",
+    "zorkzero",
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "maze"
+  },
+  {
+   "category": "地名",
+   "en": "Living Room",
+   "target": "客厅",
+   "games": [
+    "zork1"
+   ],
+   "status": "confirmed"
+  },
+  {
+   "category": "地名",
+   "en": "Loud Room",
+   "target": "喧闹的房间",
+   "games": [
+    "zork1"
+   ],
+   "status": "confirmed"
+  },
+  {
+   "category": "地名",
+   "en": "Round Room",
+   "target": "圆形房间",
+   "games": [
+    "zork1",
+    "zork2"
+   ],
+   "status": "confirmed"
+  },
+  {
+   "category": "地名",
+   "en": "Treasure Room",
+   "target": "宝藏室",
+   "games": [
+    "zork1",
+    "zork2"
+   ],
+   "status": "confirmed"
+  },
+  {
+   "category": "物品",
+   "en": "zorkmid",
+   "target": "佐克币",
+   "games": [
+    "zork1",
+    "zork2",
+    "zork3",
+    "zorkzero",
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "zorkmid"
+  },
+  {
+   "category": "物品",
+   "en": "mailbox",
+   "target": "邮箱",
+   "games": [
+    "zork1",
+    "zork2",
+    "zork3",
+    "zorkzero",
+    "beyondzork"
+   ],
+   "status": "confirmed"
+  },
+  {
+   "category": "物品",
+   "en": "leaflet",
+   "target": "传单",
+   "games": [
+    "zork1"
+   ],
+   "status": "confirmed",
+   "match": "leaflet"
+  },
+  {
+   "category": "物品",
+   "en": "brass lantern",
+   "target": "黄铜提灯",
+   "games": [
+    "zork1",
+    "zork2",
+    "zork3"
+   ],
+   "status": "confirmed",
+   "note": "句中 lamp 可简称“灯”或“提灯”",
+   "match": "brass lantern"
+  },
+  {
+   "category": "物品",
+   "en": "trophy case",
+   "target": "奖杯陈列柜",
+   "games": [
+    "zork1"
+   ],
+   "status": "confirmed",
+   "match": "trophy case"
+  },
+  {
+   "category": "物品",
+   "en": "elvish sword",
+   "target": "精灵剑",
+   "games": [
+    "zork1",
+    "zork2",
+    "zork3"
+   ],
+   "status": "confirmed"
+  },
+  {
+   "category": "物品",
+   "en": "nasty knife",
+   "target": "凶险的刀",
+   "games": [
+    "zork1"
+   ],
+   "status": "confirmed",
+   "match": "nasty knife"
+  },
+  {
+   "category": "物品",
+   "en": "rusty knife",
+   "target": "生锈的刀",
+   "games": [
+    "zork1"
+   ],
+   "status": "confirmed",
+   "match": "rusty knife"
+  },
+  {
+   "category": "物品",
+   "en": "stiletto",
+   "target": "匕首",
+   "games": [
+    "zork1"
+   ],
+   "status": "confirmed",
+   "match": "stiletto"
+  },
+  {
+   "category": "物品",
+   "en": "bloody axe",
+   "target": "染血的斧头",
+   "games": [
+    "zork1"
+   ],
+   "status": "confirmed",
+   "match": "bloody axe"
+  },
+  {
+   "category": "物品",
+   "en": "trap door",
+   "target": "活板门",
+   "games": [
+    "zork1"
+   ],
+   "status": "confirmed",
+   "match": "trap door"
+  },
+  {
+   "category": "物品",
+   "en": "grating / grate",
+   "target": "格栅",
+   "games": [
+    "zork1"
+   ],
+   "status": "confirmed",
+   "match": "grating",
+   "except": [
+    "zork1 str:0aeda"
+   ]
+  },
+  {
+   "category": "物品",
+   "en": "sceptre",
+   "target": "权杖",
+   "games": [
+    "zork1"
+   ],
+   "status": "confirmed",
+   "match": "sceptre"
+  },
+  {
+   "category": "物品",
+   "en": "chalice",
+   "target": "圣杯",
+   "games": [
+    "zork1"
+   ],
+   "status": "confirmed",
+   "match": "chalice"
+  },
+  {
+   "category": "物品",
+   "en": "scarab",
+   "target": "圣甲虫",
+   "games": [
+    "zork1"
+   ],
+   "status": "confirmed",
+   "match": "scarab"
+  },
+  {
+   "category": "物品",
+   "en": "clockwork canary",
+   "target": "发条金丝雀",
+   "games": [
+    "zork1"
+   ],
+   "status": "confirmed",
+   "match": "clockwork canary"
+  },
+  {
+   "category": "物品",
+   "en": "bauble",
+   "target": "饰球",
+   "games": [
+    "zork1"
+   ],
+   "status": "confirmed",
+   "match": "bauble"
+  },
+  {
+   "category": "物品",
+   "en": "magic boat",
+   "target": "魔法船",
+   "games": [
+    "zork1"
+   ],
+   "status": "confirmed",
+   "match": "magic boat"
+  },
+  {
+   "category": "物品",
+   "en": "all-purpose gunk",
+   "target": "万能黏胶",
+   "games": [
+    "zork1"
+   ],
+   "status": "confirmed",
+   "match": "All-Purpose Gunk"
+  },
+  {
+   "category": "物品",
+   "en": "sluice gates",
+   "target": "泄洪闸",
+   "games": [
+    "zork1"
+   ],
+   "status": "confirmed",
+   "match": "sluice gates"
+  },
+  {
+   "category": "物品",
+   "en": "treasure",
+   "target": "宝物",
+   "games": [
+    "zork1",
+    "zork2",
+    "zork3",
+    "zorkzero",
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "match": "treasures"
+  },
+  {
+   "category": "系统与头衔",
+   "en": "Beginner",
+   "target": "新手",
+   "games": [
+    "zork1",
+    "zork2",
+    "zork3"
+   ],
+   "status": "confirmed",
+   "note": "得分头衔"
+  },
+  {
+   "category": "系统与头衔",
+   "en": "Amateur Adventurer",
+   "target": "业余冒险家",
+   "games": [
+    "zork1",
+    "zork2",
+    "zork3"
+   ],
+   "status": "confirmed",
+   "note": "得分头衔"
+  },
+  {
+   "category": "系统与头衔",
+   "en": "Novice Adventurer",
+   "target": "初级冒险家",
+   "games": [
+    "zork1",
+    "zork2",
+    "zork3"
+   ],
+   "status": "confirmed",
+   "note": "得分头衔"
+  },
+  {
+   "category": "系统与头衔",
+   "en": "Junior Adventurer",
+   "target": "见习冒险家",
+   "games": [
+    "zork1",
+    "zork2",
+    "zork3"
+   ],
+   "status": "confirmed",
+   "note": "得分头衔"
+  },
+  {
+   "category": "系统与头衔",
+   "en": "Adventurer (rank)",
+   "target": "冒险家",
+   "games": [
+    "zork1",
+    "zork2",
+    "zork3"
+   ],
+   "status": "confirmed",
+   "note": "得分头衔"
+  },
+  {
+   "category": "系统与头衔",
+   "en": "Master",
+   "target": "大师",
+   "games": [
+    "zork1",
+    "zork2",
+    "zork3"
+   ],
+   "status": "confirmed",
+   "note": "得分头衔"
+  },
+  {
+   "category": "系统与头衔",
+   "en": "Wizard",
+   "target": "巫师",
+   "games": [
+    "zork1",
+    "zork2",
+    "zork3"
+   ],
+   "status": "confirmed",
+   "note": "得分头衔"
+  },
+  {
+   "category": "系统与头衔",
+   "en": "Master Adventurer",
+   "target": "冒险大师",
+   "games": [
+    "zork1",
+    "zork2",
+    "zork3"
+   ],
+   "status": "confirmed",
+   "note": "得分头衔"
+  },
+  {
+   "category": "系统与头衔",
+   "en": "score / moves",
+   "target": "得分 / 步数",
+   "games": [
+    "zork1",
+    "zork2",
+    "zork3",
+    "zorkzero",
+    "beyondzork"
+   ],
+   "status": "confirmed"
+  },
+  {
+   "category": "系统与头衔",
+   "en": "rank",
+   "target": "头衔",
+   "games": [
+    "zork1",
+    "zork2",
+    "zork3",
+    "zorkzero",
+    "beyondzork"
+   ],
+   "status": "confirmed"
+  },
+  {
+   "category": "系统与头衔",
+   "en": "Hello, sailor",
+   "target": "你好，水手",
+   "games": [
+    "zork1",
+    "zork2",
+    "zork3",
+    "zorkzero",
+    "beyondzork"
+   ],
+   "status": "confirmed",
+   "note": "系列固定笑话",
+   "match": "Hello, sailor"
+  }
+ ]
+}

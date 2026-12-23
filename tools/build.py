@@ -1,0 +1,114 @@
+"""生成语言数据、中文解释器和安装器。
+
+用法: python tools/build.py            全部
+      python tools/build.py --data     只生成 build/data/*.txt
+"""
+import glob
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LOCALE = os.path.join(ROOT, "locales", "zh-CN")
+OUT = os.path.join(ROOT, "build")
+CSC = os.path.join(os.environ.get("WINDIR", r"C:\Windows"), r"Microsoft.NET\Framework64\v4.0.30319\csc.exe")
+VERSION = open(os.path.join(ROOT, "VERSION"), encoding="utf-8").read().strip()
+
+
+def esc(t):
+    return t.replace("\\", "\\\\").replace("\n", "\\n").replace("\t", "\\t")
+
+
+def tsv(path):
+    for line in open(path, encoding="utf-8"):
+        line = line.rstrip("\n")
+        if line and not line.startswith("#"):
+            yield line.split("\t")
+
+
+def games():
+    r = [json.load(open(p, encoding="utf-8")) for p in glob.glob(os.path.join(ROOT, "games", "*.json"))]
+    return sorted(r, key=lambda g: g["number"])
+
+
+def locale_data(g):
+    d = os.path.join(LOCALE, g["id"])
+    out = [("H", "id", g["id"]), ("H", "title", g["title_zh"]), ("H", "gog_id", g["gog_id"])]
+    for i in g["inputs"]:
+        out += [("H", i["role"], i["path"]), ("H", i["role"] + "_sha256", i["sha256"])]
+    for k in ("word_print", "prep_sites"):
+        v = g["engine"].get(k)
+        if v:
+            out.append(("H", k, v if isinstance(v, str) else " ".join(v)))
+    classifier = {int(r[0]): r[1] for r in tsv(os.path.join(d, "classifiers.tsv"))}
+    for e in json.load(open(os.path.join(d, "strings.json"), encoding="utf-8"))["strings"]:
+        kind, key = e["id"].split(":")
+        if e["target"] is None:
+            continue
+        if kind == "str":
+            out.append(("S", key, esc(e["target"])))
+        else:
+            out.append(("O", str(int(key)), e["target"], classifier.get(int(key), "")))
+    out += [tuple(r) for r in tsv(os.path.join(d, "words.tsv"))]
+    out += [("T", r[0], r[1]) for r in tsv(os.path.join(d, "nouns.tsv"))]
+    for path in (os.path.join(d, "commands.tsv"), os.path.join(LOCALE, "parser", "commands.tsv")):
+        if os.path.exists(path):  # 单部作品的指令优先于共用指令
+            out += [("C", r[0], r[1]) for r in tsv(path)]
+    out += [("R", r[0], r[1]) for r in tsv(os.path.join(d, "rewrites.tsv"))]
+    return "\n".join("\t".join(r) for r in out) + "\n"
+
+
+def csc(target, out, sources, *extra):
+    cmd = [CSC, "/nologo", "/optimize+", "/warnaserror+", "/codepage:65001", "/platform:anycpu", "/target:" + target, "/out:" + out]
+    r = subprocess.run(cmd + list(extra) + sources, capture_output=True)
+    if r.returncode:
+        sys.exit(r.stdout.decode("mbcs", "replace"))
+
+
+def src(name):
+    return sorted(glob.glob(os.path.join(ROOT, "src", name, "*.cs")))
+
+
+def main():
+    os.makedirs(os.path.join(OUT, "data"), exist_ok=True)
+    res = ["/resource:%s,help.txt" % os.path.join(LOCALE, "app", "help.txt")]
+    for g in games():
+        if g["stage"] == "not_started":
+            continue
+        path = os.path.join(OUT, "data", g["id"] + ".txt")
+        with open(path, "w", encoding="utf-8", newline="\n") as f:
+            f.write(locale_data(g))
+        res.append("/resource:%s,data.%s" % (path, g["id"]))
+        print("语言数据", os.path.relpath(path, ROOT))
+    if "--data" in sys.argv:
+        return
+    info = os.path.join(OUT, "AssemblyInfo.cs")
+    with open(info, "w", encoding="utf-8") as f:
+        f.write('[assembly: System.Reflection.AssemblyTitle("佐克选集简体中文版")]\n'
+                '[assembly: System.Reflection.AssemblyVersion("%s")]\n' % VERSION)
+    manifest = "/win32manifest:" + os.path.join(ROOT, "src", "app", "app.manifest")
+    cli, app, setup = (os.path.join(OUT, n) for n in ("zork-cli.exe", "ZorkCN.exe", "ZorkCN-Setup.exe"))
+    csc("exe", cli, src("engine") + src("cli"))
+    if src("app"):
+        csc("winexe", app, src("engine") + src("app") + [info], manifest, *res)
+    with open(os.path.join(OUT, "games.txt"), "w", encoding="utf-8", newline="\n") as f:
+        for g in games():
+            if g["stage"] == "not_started":
+                continue
+            i = {x["role"]: x for x in g["inputs"]}
+            f.write("\t".join([g["id"], g["title_zh"], g["gog_id"], i["story"]["path"], i["story"]["sha256"],
+                               i["launcher"]["path"], i["launcher"]["sha256"]]) + "\n")
+    embed = ["/resource:%s,ZorkCN.exe" % app, "/resource:%s,games.txt" % os.path.join(OUT, "games.txt")]
+    csc("winexe", setup, src("setup") + [info], "/win32manifest:" + os.path.join(ROOT, "src", "setup", "app.manifest"), *embed)
+    # 自动测试用：同样的代码，不要求管理员权限
+    csc("exe", os.path.join(OUT, "setup-test.exe"), src("setup") + [info], manifest, *embed)
+    for p in (app, setup):
+        if os.path.exists(p):
+            print(os.path.relpath(p, ROOT), hashlib.sha256(open(p, "rb").read()).hexdigest())
+
+
+if __name__ == "__main__":
+    main()

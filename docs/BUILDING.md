@@ -1,0 +1,52 @@
+# 构建与检查
+
+需要 64 位 Windows 10 或 11、Python 3.9 或更新版本。C# 编译器用系统自带的 .NET Framework 4，不用另装任何包。以下命令都在仓库根目录运行。
+
+## 构建
+
+```powershell
+python tools/build.py
+```
+
+| 产物 | 用途 |
+|---|---|
+| `build/ZorkCN-Setup.exe` | 安装程序，已包含中文程序 |
+| `build/ZorkCN.exe` | 中文程序，可以直接运行，会自动寻找已安装的游戏 |
+| `build/zork-cli.exe`、`build/setup-test.exe` | 自动测试用 |
+
+`build/` 不提交。只改了译文时可以用 `python tools/build.py --data` 只生成语言数据。
+
+## 检查
+
+```powershell
+python tools/check.py
+python tools/check_docs.py
+python tools/check_doc_voice.py
+```
+
+下面几项需要先构建，并且安装了 GOG 版《Zork I》。它们只读取游戏文件，安装测试在临时副本里进行。
+
+```powershell
+python tests/test_engine.py
+python tests/test_installer.py
+```
+
+游戏不在默认位置时，把 story 文件的路径写进环境变量 `ZORK_STORY`，并把游戏文件夹作为 `test_installer.py` 的参数。
+
+战斗结果是随机的，通关脚本只在部分随机种子下能走完。改动脚本后重新找种子：
+
+```powershell
+python tests/run_script.py tests/scripts/zork1-walkthrough.txt 1 60
+```
+
+## 查看原文
+
+列出 story 文件里的全部文字、所在例程和物件表：
+
+```powershell
+python tools/dump_text.py "C:\Program Files\GOG Galaxy\Games\Zork\DATA\ZORK1.DAT" > build/zork1.txt
+```
+
+## 检查窗口
+
+`ZorkCN.exe --game 目录` 指定游戏文件夹，`--play 文件` 启动后依次输入文件里的指令。
