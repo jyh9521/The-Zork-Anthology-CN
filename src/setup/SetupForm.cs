@@ -46,7 +46,7 @@ namespace ZorkCN.Setup
                 if (!Found) return "没有找到这部游戏。\n如果已经安装，请用“选择位置”找到它的文件夹。";
                 if (!Ready) return Folder + "\n" + Problem;
                 string s = State == InstallState.Original ? "可以安装，装好以后照常从 GOG GALAXY 或快捷方式启动。" :
-                    State == InstallState.Installed ? "已安装中文版 " + Installer.InstalledVersion + "。照常启动游戏就会进入中文版。" :
+                    State == InstallState.Installed ? "已安装中文版 " + Installer.InstalledVersion + "，照常启动游戏就会进入中文版。" :
                     State == InstallState.OtherVersion ? "已安装中文版 " + Installer.InstalledVersion + "，可以直接更新，存档不受影响。" :
                     "上次的安装没有完成，或者游戏被修复过。可以修复，也可以卸载。";
                 return Folder + "\n" + s;
