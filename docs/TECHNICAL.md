@@ -13,7 +13,7 @@ GOG 版用 DOSBox 运行 Infocom 的 DOS 解释器，story 文件是 Z-machine �
 | 位置 | 内容 |
 |---|---|
 | `games/` | 每部作品的译名、GOG 编号、格式、文件校验值和阶段 |
-| `locales/zh-CN/glossary.json` | 五部共用的名词表 |
+| `locales/zh-CN/glossary.json` | 五部共用的名词表，包括人名、地名、房间名和物件名 |
 | `locales/zh-CN/parser/` | 五部共用的中文指令语法 |
 | `locales/zh-CN/<编号>/` | 单部作品的译文、量词、名词和语序调整 |
 | `locales/zh-CN/app/` | 玩法说明和说明书的排版样式 |

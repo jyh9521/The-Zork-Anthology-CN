@@ -77,7 +77,7 @@
 首府 | 博菲
 别称 | 工业省
 省花 | 罗盘玫瑰
-格言 | “Borphee—fixum rixa poo nastik”（“博菲，比你想的要好”）
+格言 | “Borphee, fixum rixa poo nastik”（“博菲，比你想的要好”）
 !end
 
 ## 寒冰河谷

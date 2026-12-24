@@ -14,6 +14,7 @@ import catalog
 from build import LOCALE, OUT, ROOT, games, tsv
 
 errors = []
+DASH = re.compile("—|(?<![-<])--(?![->])")
 
 
 def glossary_check(g, strings, terms):
@@ -30,6 +31,27 @@ def glossary_check(g, strings, terms):
                 if not any(w in e["target"] for w in want):
                     errors.append("%s %s 没有按名词表把 %s 译成 %s: %s" % (g["id"], e["id"], t["en"], "/".join(want), e["target"][:40]))
     return seen
+
+
+def object_check(g, strings, terms):
+    """同名的物件和房间在五部作品里用同一个译名。"""
+    names = {t["en"].lower(): re.split(r" / ", t["target"]) for t in terms if t.get("object") and g["id"] in t["games"]}
+    for e in strings:
+        want = names.get(e.get("source", "").strip().lower())
+        if want and e["id"].startswith("obj:") and e["target"] not in want:
+            errors.append("%s %s 与名词表里的物件名不同: %s，应为 %s" % (g["id"], e["id"], e["target"], "/".join(want)))
+
+
+def dash_check(g, strings):
+    """译文和说明书不用破折号。箭头和表格线不算。"""
+    for e in strings:
+        if e["disposition"] == "translated" and DASH.search(e["target"]):
+            errors.append("%s %s 用了破折号: %s" % (g["id"], e["id"], e["target"][:40]))
+    for name in ("manual.md", "walkthrough.md"):
+        path = os.path.join(LOCALE, g["id"], "manual", name)
+        for n, line in enumerate(open(path, encoding="utf-8") if os.path.exists(path) else [], 1):
+            if DASH.search(line):
+                errors.append("%s/manual/%s:%d 用了破折号: %s" % (g["id"], name, n, line.strip()[:40]))
 
 
 def main():
@@ -52,12 +74,14 @@ def main():
         d = os.path.join(LOCALE, g["id"])
         data = catalog.load(g["id"])
         strings = data["strings"]
+        dash_check(g, strings)
         path = catalog.path(g["id"])
         n = 0
         if "source" not in strings[0]:
             print("%s: 没有本地原文，跳过对照原文的检查。先运行 tools/new_catalog.py 取出原文" % g["id"])
         else:
             n = glossary_check(g, strings, terms)
+            object_check(g, strings, terms)
             if g["id"] in catalog.NO_SOURCE:
                 if '"source":' in open(path, encoding="utf-8").read():
                     errors.append("%s 的英文原文不能提交" % g["id"])

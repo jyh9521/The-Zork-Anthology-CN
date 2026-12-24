@@ -2,7 +2,7 @@
 
 五部作品放在一个仓库里，进度见 [docs/PROGRESS.md](docs/PROGRESS.md)。
 
-- **名词表只有一个**：`locales/zh-CN/glossary.json`。新译名先查它，再写进去，不为单部作品另建名词表。`status` 为 `proposed` 的译名没有定稿。
+- **名词表只有一个**：`locales/zh-CN/glossary.json`。新译名先查它，再写进去，不为单部作品另建名词表。`status` 为 `proposed` 的译名没有定稿，`object` 为 `true` 的是房间名和物件名，改名时要连同 `nouns.tsv`、说明书、攻略和测试脚本一起改。
 - 每部作品的事实写在 `games/<编号>.json`，译文放在 `locales/zh-CN/<编号>/`。
 - 中文指令语法是共用的，放在 `locales/zh-CN/parser/commands.tsv`。只适用于一部作品的说法放在该作品目录下的 `commands.tsv`。
 - `strings.json` 是译文的唯一来源，改译文后把 `review` 改回 `needs_review`，对照原文看过再标 `reviewed`。
