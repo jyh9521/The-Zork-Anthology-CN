@@ -88,7 +88,7 @@ def main():
                 path = os.path.join(OUT, "source", g["id"] + "-merged.json")  # 校验程序需要原文，合并成不提交的临时文件
                 with open(path, "w", encoding="utf-8") as f:
                     json.dump(data, f, ensure_ascii=False)
-        r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "baseline", "validate_catalog.py"), "--release", path],
+        r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "validate_catalog.py"), "--release", path],
                            capture_output=True, encoding="utf-8", env=dict(os.environ, PYTHONIOENCODING="utf-8"))
         if r.returncode and "source" in strings[0]:
             errors.append(r.stdout + r.stderr)

@@ -2,7 +2,7 @@
 
 | 内容 | 位置 | 许可 | 随仓库分发 |
 |---|---|---|---|
-| 中文程序、安装程序、工具和文档 | `src`、`tools`、`tests`、`docs` | [MIT](LICENSE) | 是 |
+| 中文程序、安装程序、图标、工具和文档 | `src`、`assets`、`tools`、`tests`、`docs` 和根目录的文档 | [MIT](LICENSE) | 是 |
 | 简体中文译文、名词表和中文指令 | `locales/zh-CN` | [CC BY-SA 4.0](LICENSE-translations.md) | 是 |
 | 《Zork I》英文原文 | `locales/zh-CN/zork1/strings.json` 的 `source` 字段 | [MIT，Microsoft](third_party/zork1/LICENSE) | 是 |
 | 《Zork II》英文原文 | `locales/zh-CN/zork2/strings.json` 的 `source` 字段 | [MIT，Microsoft](third_party/zork2/LICENSE) | 是 |

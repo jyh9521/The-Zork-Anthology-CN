@@ -143,7 +143,7 @@ def main():
         if g["stage"] in READY and os.path.exists(manual):
             embed.append("/resource:%s,manual.%s" % (manual, g["id"]))
     ico = os.path.join(OUT, "setup.ico")
-    icon(os.path.join(ROOT, "src", "setup", "icon.txt"), ico)
+    icon(os.path.join(ROOT, "assets", "icon.txt"), ico)
     embed += ["/win32icon:" + ico, "/resource:%s,setup.ico" % ico]
     csc("winexe", setup, src("setup") + [info], "/win32manifest:" + os.path.join(ROOT, "src", "setup", "app.manifest"), *embed)
     # 自动测试用：同样的代码，不要求管理员权限

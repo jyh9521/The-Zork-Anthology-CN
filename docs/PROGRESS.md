@@ -23,6 +23,6 @@
 1. 用 `python tools/dump_text.py` 查看 story 文件，把文件的大小和 SHA-256 写进 `games/<编号>.json`
 2. 建立 `locales/zh-CN/<编号>/`，文件与 `zork1` 目录相同
 3. 先从共用名词表取译名，新名词加进去，在 `games` 里注明作品
-4. 翻译、对照原文校对，运行全部检查
+4. 按[翻译与校对](../TRANSLATING.md)的步骤翻译、对照原文校对，运行全部检查
 5. 翻译说明书，写在该作品的 `manual/manual.md`，用 `python tools/build_manual.py <编号>` 排版
 6. 写一份能通关的中文指令脚本放进 `tests/scripts`
