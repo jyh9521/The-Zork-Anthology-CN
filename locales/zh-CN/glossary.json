@@ -15957,6 +15957,21 @@
    ],
    "status": "confirmed",
    "object": true
+  },
+  {
+   "category": "系统与头衔",
+   "en": "Release / Revision / Version",
+   "target": "修订版",
+   "games": [
+    "zork1",
+    "zork2",
+    "zork3",
+    "zorkzero",
+    "beyondzork"
+   ],
+   "status": "proposed",
+   "match": "(?:Release|Revision)(?= $)|trademark of Infocom, Inc\\.\\nVersion(?= $)",
+   "note": "开场的版本号，写成“修订版 88”。五部原文用词不同，译文统一。解释器和图片的版本仍译“版本”"
   }
  ]
 }

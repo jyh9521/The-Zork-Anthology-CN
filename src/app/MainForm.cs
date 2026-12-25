@@ -233,7 +233,7 @@ namespace ZorkCN
             over = false;
             dirty = false;
             Step(null);
-            if (!english.Checked && canvas == null) Write(game.Story[0] == 3 ? "输入中文指令，例如“打开邮箱”“往北走”。按 F1 查看玩法说明\n\n" : "输入中文指令。按 Ctrl+H 查看玩法说明\n\n", Theme.Dim, FontStyle.Regular);
+            if (!english.Checked && canvas == null) Write(game.Story[0] == 3 ? "输入中文指令，例如" + (game.Id == "zork1" ? "“打开邮箱”“往北走”" : "“拿起提灯”“打开提灯”") + "。按 F1 查看玩法说明\n\n" : "输入中文指令。按 Ctrl+H 查看玩法说明\n\n", Theme.Dim, FontStyle.Regular);
         }
 
         /// <summary>执行一条指令，界面按钮和输入框共用。</summary>
