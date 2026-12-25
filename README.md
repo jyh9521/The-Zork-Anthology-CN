@@ -20,7 +20,7 @@ Infocom 文字冒险 *The Zork Anthology* 的非官方简体中文版，针对 G
 
 ## 安装
 
-目前还没有发布安装包，可以按[构建说明](BUILDING.md)自己生成 `ZorkCN-Setup.exe`。五部作品用同一个安装程序。
+到 [Releases](https://github.com/jyh9521/The-Zork-Anthology-CN/releases) 下载 `ZorkCN-Setup.exe`，五部作品用同一个安装程序。也可以按[构建说明](BUILDING.md)自己生成。
 
 ![安装程序](docs/images/setup.png)
 
