@@ -6,8 +6,8 @@
 
 | 文件 | SHA-256 |
 |---|---|
-| `ZorkCN-Setup.exe` | `0bd9942679170243ef4619265b5e7cc6b3ee90a20060fb27b401c6cd4a6a34f4` |
-| `ZorkCN.exe` | `3048ef65bcca1fb9d86cf521393b1ac5de532cd3a8c9cbeae41436cf05543f46` |
+| `ZorkCN-Setup.exe` | `b87931c257802b039343c002c5e6808e596566aaf318b7f99dc094cceeca4d82` |
+| `ZorkCN.exe` | `cd1fb5aa4dc86e6be0400c65b3418a8d1708f5c685adcb11092967441deb82b3` |
 
 重新编译会得到不同的校验值。
 
